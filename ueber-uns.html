@@ -130,23 +130,11 @@ a{color:#121212}a:hover{color:#C51415}
 @media (prefers-reduced-motion: reduce){.hs-track,.hs-lots{animation:none}.hs-lots-wrap{overflow-x:auto}.hs-lot{transition:none}}
 </style>
 <style>
-.ab-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:600;text-decoration:none}
-.ab-kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#C51415}
 .ab-h1{margin:18px 0 0;max-width:1000px;font-weight:700;font-size:clamp(42px,6.4vw,96px);line-height:.95;letter-spacing:-.04em}
 .ab-lead{margin:40px 0 0;max-width:860px;font-size:clamp(22px,2.2vw,30px);line-height:1.3;font-weight:500;letter-spacing:-.015em;color:#2B2925}
 .ab-lead span{color:#8A867D}
 .ab-sec{margin-top:clamp(96px,10vw,140px)}
 .ab-h2{margin:0;font-size:clamp(36px,4.2vw,60px);line-height:1;font-weight:600;letter-spacing:-.035em}
-.ab-founders{margin-top:48px;background:#FFFFFF;border-radius:24px;padding:clamp(20px,3vw,40px);display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:clamp(28px,4vw,64px);align-items:start;box-sizing:border-box}
-.ab-founders figure{margin:0}
-.ab-founders img{width:100%;height:auto;display:block;border-radius:16px}
-.ab-founders figcaption{margin-top:10px;font-size:13px;line-height:1.45;color:#5E5A52}
-.ab-people{display:flex;flex-direction:column;gap:36px}
-.ab-person h3{margin:0;font-size:clamp(26px,2.4vw,34px);font-weight:600;letter-spacing:-.025em;line-height:1.1}
-.ab-role{display:block;margin-top:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#C51415}
-.ab-person p{margin:14px 0 0;font-size:17px;line-height:1.6;color:#2B2925}
-.ab-quote{margin:0;padding-top:24px;border-top:2px solid #C51415;font-size:clamp(20px,1.8vw,24px);line-height:1.4;font-weight:500;letter-spacing:-.01em}
-.ab-quote cite{display:block;margin-top:10px;font-size:14px;font-style:normal;color:#5E5A52;font-weight:400}
 .ab-cards{margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .ab-card{background:#FFFFFF;border-radius:24px;padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;gap:14px;box-sizing:border-box}
 .ab-card .n{font-size:13px;font-weight:600;color:#C51415;letter-spacing:.1em}
@@ -165,9 +153,9 @@ a{color:#121212}a:hover{color:#C51415}
 .ab-btn{display:inline-flex;align-items:center;min-height:48px;box-sizing:border-box;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none}
 .ab-btn.red{background:#C51415;color:#FFFFFF}.ab-btn.red:hover{background:#A51011;color:#FFFFFF}
 .ab-btn.ghost{border:1px solid #4A4842;color:#F4F2EE}.ab-btn.ghost:hover{border-color:#F4F2EE;color:#FFFFFF}
-@media (max-width:800px){.ab-founders{grid-template-columns:1fr}.ab-time li{grid-template-columns:1fr}.ab-time a{justify-self:start}}
+@media (max-width:800px){.ab-time li{grid-template-columns:1fr}.ab-time a{justify-self:start}}
 </style>
-<link rel="stylesheet" href="ergaenzungen.css">
+<link rel="stylesheet" href="ergaenzungen.css?v=journal">
 <script src="js/gemeinsam.js" defer></script>
 </head>
 <body>
@@ -183,6 +171,7 @@ a{color:#121212}a:hover{color:#C51415}
         <a href="index.html#vorschau-2027">Vorschau 2027</a>
         <a href="top-verkaeufe.html">Top Verkäufe</a>
         <a href="einlieferung.html">Einlieferung</a>
+        <a href="journal.html">Journal</a>
         <a href="ueber-uns.html" aria-current="page">Über uns</a>
         <a href="#kontakt">Kontakt</a>
       </div>
@@ -191,35 +180,11 @@ a{color:#121212}a:hover{color:#C51415}
   </div>
 
   <main class="ab-wrap" style="padding-top: clamp(40px, 5vw, 64px)">
-    <a class="ab-back" href="index.html">← Zur Startseite</a>
-    <header style="margin-top: 40px">
+    <header>
       <span class="ab-kicker">Über uns</span>
       <h1 class="ab-h1">Spielzeug mit Geschichte – aus der Heimat von Märklin.</h1>
       <p class="ab-lead">Das Auktionshaus Hohenstaufen wurde 2013 in Göppingen gegründet. In der Rosenstrasse 15 versteigern wir historisches Blechspielzeug, alte Eisenbahnen und Dampfmaschinen – <span>rund 80&nbsp;% davon aus dem Hause Märklin, an Sammler in aller Welt.</span></p>
     </header>
-
-    <section class="ab-sec" aria-labelledby="ab-gruender">
-      <h2 class="ab-h2" id="ab-gruender">Die Gründer.</h2>
-      <div class="ab-founders">
-        <figure>
-          <img src="bilder/presse/2013-gaugele-grupp.jpg" width="421" height="368" alt="Roland Gaugele und Hans Georg Grupp an einer großen Märklin-Dampfmaschine" loading="lazy" decoding="async">
-          <figcaption>Roland Gaugele (links) und Hans Georg Grupp kurz vor der ersten Auktion, Dezember 2013.</figcaption>
-        </figure>
-        <div class="ab-people">
-          <div class="ab-person">
-            <h3>Hans Georg Grupp</h3>
-            <span class="ab-role">Geschäftsführer · Auktionator</span>
-            <p>Vereidigter Sachverständiger für Blechspielzeug und Eisenbahnen. Er prüft und bewertet die Einlieferungen, ordnet sie historisch ein und führt als Auktionator durch die Versteigerungen in der Rosenstrasse.</p>
-          </div>
-          <div class="ab-person">
-            <h3>Roland Gaugele</h3>
-            <span class="ab-role">Mitgründer · Auktionator</span>
-            <p>Bis 2009 dreißig Jahre bei Märklin – im Märklin-Museum, im historischen Produktarchiv, im Produktmanagement und in der Pressearbeit. Der „Spiegel“ nannte ihn „Mister Märklin“. Er gestaltete die ersten Pläne der heutigen Märklin-Erlebniswelt mit und arbeitete danach als Kurator und Gutachter für historisches Spielzeug.</p>
-          </div>
-          <blockquote class="ab-quote">„Ein Kundenstamm von über 1000 Adressen bietet für Sammler und Händler alter Spielsachen eine Plattform, Objekte zu marktgerechten Preisen zu veräußern oder zu erwerben.“<cite>Hans Georg Grupp zur Gründung, Dezember 2013</cite></blockquote>
-        </div>
-      </div>
-    </section>
 
     <section class="ab-sec" aria-labelledby="ab-arbeit">
       <h2 class="ab-h2" id="ab-arbeit">So arbeiten wir.</h2>
@@ -240,6 +205,7 @@ a{color:#121212}a:hover{color:#C51415}
         <li><span class="ab-year">Feb 2016</span><div><strong>440.000&nbsp;€ für die Dampfmaschinenfabrik</strong><span class="t">Das größte Objekt, das Märklin je gebaut hat, geht an einen Sammler aus den USA – Rekord für ein Märklin-Produkt.</span></div><a href="journal.html#rekord-2016">Zum Bericht →</a></li>
         <li><span class="ab-year">2015</span><div><strong>Die „Augusta Victoria“</strong><span class="t">Der 2005 aus dem Märklin-Museum geraubte und wiederbeschaffte Schnelldampfer kommt bei Hohenstaufen unter den Hammer.</span></div><a href="journal.html#faz-2015-01-19">Zum Bericht →</a></li>
         <li><span class="ab-year">Jan 2014</span><div><strong>Erste Auktion in der Rosenstrasse</strong><span class="t">Rund 100 Bieter im Saal. Märklins erstes Schiff, die „Resolution“, erzielt 86.000&nbsp;€.</span></div><a href="journal.html#stz-2014-01-28">Zum Bericht →</a></li>
+        <li><span class="ab-year">Dez 2013</span><div><strong>Die Gründer</strong><span class="t">Hans Georg Grupp und Roland Gaugele im Porträt, kurz vor der ersten Auktion.</span></div><a href="journal.html#gruender-2013">Zum Bericht →</a></li>
         <li><span class="ab-year">2013</span><div><strong>Gründung in Göppingen</strong><span class="t">Roland Gaugele und Hans Georg Grupp gründen das Auktionshaus Hohenstaufen. Erstes Glanzlicht: die Kutsche, mit der Eugen Märklin um 1895 unterwegs war.</span></div><a href="journal.html#pm-2013-12-17">Zum Bericht →</a></li>
       </ol>
     </section>
@@ -247,7 +213,11 @@ a{color:#121212}a:hover{color:#C51415}
     <section class="ab-cta" aria-labelledby="ab-cta">
       <div>
         <h2 id="ab-cta">Sie möchten verkaufen oder mitbieten?</h2>
-        <p>Rufen Sie uns an unter <a class="kontakt-telefon" href="tel:+4915774111181">+49 157 74 11 11 81</a> oder schreiben Sie an mail@auktion-hohenstaufen.de – oder besuchen Sie uns in der Rosenstrasse 15 in Göppingen.</p>
+        <p class="ab-kontakt">
+          <a href="mailto:mail@auktion-hohenstaufen.de">mail@auktion-hohenstaufen.de</a>
+          <span class="ab-tel">Tel. <a class="kontakt-telefon" href="tel:+4915774111181">+49 157 74 11 11 81</a></span>
+          <span class="ab-adresse">Rosenstraße&nbsp;15, 73033&nbsp;Göppingen</span>
+        </p>
       </div>
       <div class="ab-btns">
         <a class="ab-btn red" href="einlieferung.html">Objekt bewerten lassen</a>

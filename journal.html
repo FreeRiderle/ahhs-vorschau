@@ -130,9 +130,7 @@ a{color:#121212}a:hover{color:#C51415}
 @media (prefers-reduced-motion: reduce){.hs-track,.hs-lots{animation:none}.hs-lots-wrap{overflow-x:auto}.hs-lot{transition:none}}
 </style>
 <style>
-.j-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:600;text-decoration:none}
 .j-toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 48px;margin-top:72px;border-top:1px solid #121212;padding-top:32px}
-.j-year h2{margin:0 0 12px;font-size:14px;letter-spacing:.14em;color:#C51415;font-weight:600}
 .j-year ul{list-style:none;margin:0;padding:0}
 .j-year li a{display:flex;flex-direction:column;gap:4px;padding:14px 0;border-bottom:1px solid #CFCAC1;text-decoration:none}
 .j-toc-t{font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
@@ -140,7 +138,6 @@ a{color:#121212}a:hover{color:#C51415}
 .j-list{background:#FFFFFF;margin-top:96px;padding:24px 0 120px}
 .j-art{padding:96px var(--seitenrand) 0;scroll-margin-top:80px}
 .j-art+.j-art{border-top:1px solid #E2DED6;margin-top:96px}
-.j-kicker{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#C51415}
 .j-title{margin:18px 0 0;font-size:clamp(34px,4.4vw,56px);line-height:1.02;font-weight:700;letter-spacing:-.035em}
 .j-dek{margin:16px 0 0;font-size:22px;line-height:1.3;color:#5E5A52;font-weight:500}
 .j-by{margin:20px 0 0;font-size:14px;color:#4A463F}
@@ -151,6 +148,16 @@ a{color:#121212}a:hover{color:#C51415}
 .j-fig img{display:block;max-width:100%;height:auto;border-radius:12px;margin:0 auto}
 .j-fig-wide img{width:100%}
 .j-fig figcaption{margin-top:10px;font-size:14px;line-height:1.45;color:#5E5A52}
+.ab-founders{margin:32px 0 20px;display:grid;grid-template-columns:minmax(260px,420px) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start;box-sizing:border-box}
+.ab-founders figure{margin:0}
+.ab-founders img{width:100%;height:auto;display:block}
+.ab-founders figcaption{margin-top:10px;font-size:13px;line-height:1.45;color:#5E5A52}
+.ab-people{max-width:90ch;display:flex;flex-direction:column;gap:36px}
+.ab-person h3{margin:0;font-size:clamp(26px,2.4vw,34px);font-weight:600;letter-spacing:-.025em;line-height:1.1}
+.j-art .ab-person p{margin:14px 0 0;font-size:17px;line-height:1.6;color:#2B2925}
+.ab-quote{margin:0;padding-top:24px;border-top:2px solid #C51415;font-size:clamp(20px,1.8vw,24px);line-height:1.4;font-weight:500;letter-spacing:-.01em}
+.ab-quote cite{display:block;margin-top:10px;font-size:14px;font-style:normal;color:#5E5A52;font-weight:400}
+@media (max-width:800px){.ab-founders{grid-template-columns:1fr}.ab-founders figure{max-width:420px}}
 .j-media{margin:32px 0 0;padding:18px 20px;background:#E8E4DC;border-radius:16px;display:flex;flex-direction:column;gap:12px;font-size:14px;font-weight:600}
 .j-media audio{width:100%}
 .j-media video{width:100%;border-radius:10px;background:#000}
@@ -162,7 +169,7 @@ a{color:#121212}a:hover{color:#C51415}
 .j-ul{margin:22px 0 0;padding-left:1.2em;font-size:18px;line-height:1.7;color:#2B2925}
 @media (max-width:600px){.j-pages{grid-template-columns:1fr 1fr}.j-art p:not([class]){font-size:17px}}
 </style>
-<link rel="stylesheet" href="ergaenzungen.css">
+<link rel="stylesheet" href="ergaenzungen.css?v=journal">
 <script src="js/gemeinsam.js" defer></script>
 </head>
 <body>
@@ -178,6 +185,7 @@ a{color:#121212}a:hover{color:#C51415}
         <a href="index.html#vorschau-2027">Vorschau 2027</a>
         <a href="top-verkaeufe.html">Top Verkäufe</a>
         <a href="einlieferung.html">Einlieferung</a>
+        <a href="journal.html" aria-current="page">Journal</a>
         <a href="ueber-uns.html">Über uns</a>
         <a href="#kontakt">Kontakt</a>
       </div>
@@ -186,14 +194,15 @@ a{color:#121212}a:hover{color:#C51415}
   </div>
 
   <header class="j-wrap" id="uebersicht" style="padding-top: clamp(40px, 5vw, 64px)">
-    <a class="j-back" href="index.html">← Zur Startseite</a>
-    <div style="margin-top: 40px; display: flex; flex-direction: column; gap: 18px">
-      <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: #C51415">Journal</span>
+    <div style="display: flex; flex-direction: column; gap: 18px">
+      <span class="s-kick">Journal</span>
       <h1 style="margin: 0; font-weight: 700; font-size: clamp(34px, 6vw, 80px); line-height: 0.94; letter-spacing: -0.04em; text-transform: uppercase">Aus dem<br>Auktionshaus</h1>
       <p style="margin: 8px 0 0; font-size: clamp(22px, 2.4vw, 32px); color: #C51415">Neuigkeiten, Presseberichte, Rekorde &amp; Geschichten</p>
     </div>
     <nav class="j-toc" aria-label="Beiträge nach Jahr">
-      <div class="j-year"><h2>2019</h2><ul><li><a href="#brunsvik-2019"><span class="j-toc-t">Im Angebot: Das größte von Märklin jemals erbaute Schiff</span><span class="j-toc-m">Pressemitteilung · Februar 2019</span></a></li></ul></div><div class="j-year"><h2>2018</h2><ul><li><a href="#stz-2018-01-23"><span class="j-toc-t">Seltenes und heiß begehrtes Blechspielzeug</span><span class="j-toc-m">Stuttgarter Zeitung · 23. Januar 2018</span></a></li><li><a href="#nwz-2018-01-19"><span class="j-toc-t">Auktion mit Märklin-Raritäten</span><span class="j-toc-m">NWZ Göppingen · 19. Januar 2018</span></a></li></ul></div><div class="j-year"><h2>2016</h2><ul><li><a href="#rekord-2016"><span class="j-toc-t">Rekord: 440.000 Euro für ein Märklin-Produkt</span><span class="j-toc-m">Pressebericht · Februar 2016</span></a></li><li><a href="#stz-2016-01-21"><span class="j-toc-t">Eine komplette Fabrik unterm Hammer</span><span class="j-toc-m">Stuttgarter Zeitung · 21. Januar 2016</span></a></li><li><a href="#fabrik-2016"><span class="j-toc-t">Glanzpunkt ist eine große Märklin-Fabrik</span><span class="j-toc-m">Pressebericht · Januar 2016</span></a></li></ul></div><div class="j-year"><h2>2015</h2><ul><li><a href="#atw-2015"><span class="j-toc-t">February 2015 Auction Preview</span><span class="j-toc-m">Antique Toy World (USA) · Februar 2015</span></a></li><li><a href="#faz-2015-01-19"><span class="j-toc-t">Rififi in Göppingen</span><span class="j-toc-m">Frankfurter Allgemeine Zeitung · 19. Januar 2015</span></a></li><li><a href="#stz-2015-01-03"><span class="j-toc-t">Märklin-Dampfer unterm Hammer – Odyssee in die Unterwelt</span><span class="j-toc-m">Stuttgarter Zeitung · 3. Januar 2015</span></a></li></ul></div><div class="j-year"><h2>2014</h2><ul><li><a href="#stz-2014-08-23"><span class="j-toc-t">Gebote aus dem In- und Ausland bei der Sommerauktion</span><span class="j-toc-m">Stuttgarter Zeitung · 23. August 2014</span></a></li><li><a href="#nwz-2014-08-23"><span class="j-toc-t">Zweitägige Sommerauktion gut besucht</span><span class="j-toc-m">NWZ Göppingen · 23. August 2014</span></a></li><li><a href="#stz-2014-08-12"><span class="j-toc-t">Der Stuttgarter Hauptbahnhof in Blech</span><span class="j-toc-m">Stuttgarter Zeitung · 12. August 2014</span></a></li><li><a href="#stz-2014-01-28"><span class="j-toc-t">86 000 Euro für erstes Märklin-Schiff</span><span class="j-toc-m">Stuttgarter Zeitung · 28. Januar 2014</span></a></li><li><a href="#nwz-2014-01-27"><span class="j-toc-t">Spielzeug: „Resolution“ geht für 86.000 Euro weg</span><span class="j-toc-m">NWZ Göppingen · 27. Januar 2014</span></a></li></ul></div><div class="j-year"><h2>2013</h2><ul><li><a href="#stz-2013-12-30"><span class="j-toc-t">Jede Menge Märklin unterm Hammer</span><span class="j-toc-m">Stuttgarter Zeitung · 30. Dezember 2013</span></a></li><li><a href="#bild-2013-12-20"><span class="j-toc-t">Märklin-Kutsche unterm Hammer</span><span class="j-toc-m">Bild Stuttgart · 20. Dezember 2013</span></a></li><li><a href="#pm-2013-12-17"><span class="j-toc-t">Eugen Märklins Kutsche von 1895 wird versteigert</span><span class="j-toc-m">Auktionshaus Hohenstaufen · 17. Dezember 2013</span></a></li></ul></div>
+      <div class="j-year"><h2>2019</h2><ul><li><a href="#brunsvik-2019"><span class="j-toc-t">Im Angebot: Das größte von Märklin jemals erbaute Schiff</span><span class="j-toc-m">Pressemitteilung · Februar 2019</span></a></li></ul></div><div class="j-year"><h2>2018</h2><ul><li><a href="#stz-2018-01-23"><span class="j-toc-t">Seltenes und heiß begehrtes Blechspielzeug</span><span class="j-toc-m">Stuttgarter Zeitung · 23. Januar 2018</span></a></li><li><a href="#nwz-2018-01-19"><span class="j-toc-t">Auktion mit Märklin-Raritäten</span><span class="j-toc-m">NWZ Göppingen · 19. Januar 2018</span></a></li></ul></div><div class="j-year"><h2>2016</h2><ul><li><a href="#rekord-2016"><span class="j-toc-t">Rekord: 440.000 Euro für ein Märklin-Produkt</span><span class="j-toc-m">Pressebericht · Februar 2016</span></a></li><li><a href="#stz-2016-01-21"><span class="j-toc-t">Eine komplette Fabrik unterm Hammer</span><span class="j-toc-m">Stuttgarter Zeitung · 21. Januar 2016</span></a></li><li><a href="#fabrik-2016"><span class="j-toc-t">Glanzpunkt ist eine große Märklin-Fabrik</span><span class="j-toc-m">Pressebericht · Januar 2016</span></a></li></ul></div><div class="j-year"><h2>2015</h2><ul><li><a href="#atw-2015"><span class="j-toc-t">February 2015 Auction Preview</span><span class="j-toc-m">Antique Toy World (USA) · Februar 2015</span></a></li><li><a href="#faz-2015-01-19"><span class="j-toc-t">Rififi in Göppingen</span><span class="j-toc-m">Frankfurter Allgemeine Zeitung · 19. Januar 2015</span></a></li><li><a href="#stz-2015-01-03"><span class="j-toc-t">Märklin-Dampfer unterm Hammer – Odyssee in die Unterwelt</span><span class="j-toc-m">Stuttgarter Zeitung · 3. Januar 2015</span></a></li></ul></div><div class="j-year"><h2>2014</h2><ul><li><a href="#stz-2014-08-23"><span class="j-toc-t">Gebote aus dem In- und Ausland bei der Sommerauktion</span><span class="j-toc-m">Stuttgarter Zeitung · 23. August 2014</span></a></li><li><a href="#nwz-2014-08-23"><span class="j-toc-t">Zweitägige Sommerauktion gut besucht</span><span class="j-toc-m">NWZ Göppingen · 23. August 2014</span></a></li><li><a href="#stz-2014-08-12"><span class="j-toc-t">Der Stuttgarter Hauptbahnhof in Blech</span><span class="j-toc-m">Stuttgarter Zeitung · 12. August 2014</span></a></li><li><a href="#stz-2014-01-28"><span class="j-toc-t">86 000 Euro für erstes Märklin-Schiff</span><span class="j-toc-m">Stuttgarter Zeitung · 28. Januar 2014</span></a></li><li><a href="#nwz-2014-01-27"><span class="j-toc-t">Spielzeug: „Resolution“ geht für 86.000 Euro weg</span><span class="j-toc-m">NWZ Göppingen · 27. Januar 2014</span></a></li></ul></div><div class="j-year"><h2>2013</h2><ul>
+        <li><a href="#gruender-2013"><span class="j-toc-t">Die Gründer</span><span class="j-toc-m">Auktionshaus Hohenstaufen · Dezember 2013</span></a></li>
+        <li><a href="#stz-2013-12-30"><span class="j-toc-t">Jede Menge Märklin unterm Hammer</span><span class="j-toc-m">Stuttgarter Zeitung · 30. Dezember 2013</span></a></li><li><a href="#bild-2013-12-20"><span class="j-toc-t">Märklin-Kutsche unterm Hammer</span><span class="j-toc-m">Bild Stuttgart · 20. Dezember 2013</span></a></li><li><a href="#pm-2013-12-17"><span class="j-toc-t">Eugen Märklins Kutsche von 1895 wird versteigert</span><span class="j-toc-m">Auktionshaus Hohenstaufen · 17. Dezember 2013</span></a></li></ul></div>
     </nav>
   </header>
 
@@ -377,6 +386,30 @@ a{color:#121212}a:hover{color:#C51415}
 <p>Die Bieter sind scheue Wesen. Ein Teilnehmer aus dem Ostalbkreis verrät den Grund. Die wertvollen Eisenbahnen seien nicht nur für Liebhaber, sondern auch für Diebe höchst interessant. Gaugele weiß dies genau. Er trug maßgeblich zur Ergreifung der Täter des großen Raubs aus dem Märklinmuseum vor knapp zehn Jahren bei.</p>
 <p>Ziel des Auktionshauses ist es, Ansprechpartner für Sammler und Händler weltweit zu sein. "Ein Kundenstamm von über 1000 Adressen bietet für Sammler und Händler alter Spielsachen eine Plattform Objekte zu marktgerechten Preisen zu veräußern oder zu erwerben", betont Grupp. Um die angestrebte Rolle einnehmen zu können, solle das Marketing verstärkt werden. Die nächste Auktion ist für die Monate August/September geplant.</p>
 <p class="j-source">Quelle: NWZ Göppingen, 27. Januar 2014</p>
+<a class="j-top" href="#uebersicht">↑ Zur Übersicht</a>
+</article>
+<article class="j-art" id="gruender-2013">
+<p class="j-kicker">Porträt · Auktionshaus Hohenstaufen · Dezember 2013</p>
+<h2 class="j-title">Die Gründer.</h2>
+<div class="ab-founders">
+  <figure>
+    <img src="bilder/presse/2013-gaugele-grupp.jpg" width="421" height="368" alt="Roland Gaugele und Hans Georg Grupp an einer großen Märklin-Dampfmaschine" loading="lazy" decoding="async">
+    <figcaption>Roland Gaugele (links) und Hans Georg Grupp kurz vor der ersten Auktion, Dezember 2013.</figcaption>
+  </figure>
+  <div class="ab-people">
+    <div class="ab-person">
+      <h3>Hans Georg Grupp</h3>
+      <span class="ab-role">Geschäftsführer · Auktionator</span>
+      <p>Vereidigter Sachverständiger für Blechspielzeug und Eisenbahnen. Er prüft und bewertet die Einlieferungen, ordnet sie historisch ein und führt als Auktionator durch die Versteigerungen in der Rosenstrasse.</p>
+    </div>
+    <div class="ab-person">
+      <h3>Roland Gaugele</h3>
+      <span class="ab-role">Mitgründer · Auktionator</span>
+      <p>Bis 2009 dreißig Jahre bei Märklin – im Märklin-Museum, im historischen Produktarchiv, im Produktmanagement und in der Pressearbeit. Der „Spiegel“ nannte ihn „Mister Märklin“. Er gestaltete die ersten Pläne der heutigen Märklin-Erlebniswelt mit und arbeitete danach als Kurator und Gutachter für historisches Spielzeug.</p>
+    </div>
+    <blockquote class="ab-quote">„Ein Kundenstamm von über 1000 Adressen bietet für Sammler und Händler alter Spielsachen eine Plattform, Objekte zu marktgerechten Preisen zu veräußern oder zu erwerben.“<cite>Hans Georg Grupp zur Gründung, Dezember 2013</cite></blockquote>
+  </div>
+</div>
 <a class="j-top" href="#uebersicht">↑ Zur Übersicht</a>
 </article>
 <article class="j-art" id="stz-2013-12-30">
