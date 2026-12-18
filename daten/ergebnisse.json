@@ -1,0 +1,85 @@
+{
+  "hinweis": "Zuschläge inkl. Aufgeld",
+  "lose": [
+    {
+      "bild": "bilder/versteigert/los_0816.jpg",
+      "titel": "Dampf-Feuerwehrauto",
+      "details": "mit Figuren",
+      "zuschlag": "€ 14.007",
+      "datum": "2025-12-31",
+      "alt": "test123"
+    },
+    {
+      "bild": "bilder/versteigert/los_0012.jpg",
+      "titel": "Windmühle mit Mahlwerk",
+      "details": "Antriebsmodell",
+      "zuschlag": "€ 3.800",
+      "datum": "2026-01-17",
+      "alt": ""
+    },
+    {
+      "bild": "bilder/versteigert/los_1359.jpg",
+      "titel": "Bahnhofshalle mit Buffet",
+      "details": "Blech, handlackiert",
+      "zuschlag": "€ 11.000",
+      "datum": "2026-01-17",
+      "alt": ""
+    },
+    {
+      "bild": "bilder/versteigert/los_0048.jpg",
+      "titel": "Motoryacht",
+      "details": "Blech, Uhrwerk",
+      "zuschlag": "€ 6.500",
+      "datum": "2026-01-17",
+      "alt": ""
+    },
+    {
+      "bild": "bilder/versteigert/los_0090.jpg",
+      "titel": "Dampf-Feuerspritze",
+      "details": "mit Mannschaftswagen",
+      "zuschlag": "€ 9.000",
+      "datum": "2026-01-17",
+      "alt": ""
+    },
+    {
+      "bild": "bilder/versteigert/los_0952.jpg",
+      "titel": "Straßenbahn-Triebwagen Nr. 20",
+      "details": "Blech, handlackiert",
+      "zuschlag": "€ 7.500",
+      "datum": "2025-07-05",
+      "alt": ""
+    },
+    {
+      "bild": "bilder/versteigert/los_0737.jpg",
+      "titel": "Pferdedroschke",
+      "details": "mit Zugpferd",
+      "zuschlag": "€ 4.800",
+      "datum": "2025-07-05",
+      "alt": ""
+    },
+    {
+      "bild": "bilder/versteigert/los_2526.jpg",
+      "titel": "Eindecker-Flugzeug",
+      "details": "Blech",
+      "zuschlag": "€ 5.200",
+      "datum": "2025-07-05",
+      "alt": ""
+    },
+    {
+      "bild": "bilder/versteigert/los_8435.jpg",
+      "titel": "Dampflok mit Tender",
+      "details": "Spur 1",
+      "zuschlag": "€ 6.800",
+      "datum": "2025-07-05",
+      "alt": ""
+    },
+    {
+      "bild": "bilder/versteigert/los_8579.jpg",
+      "titel": "Dampfmaschine",
+      "details": "mit Kessel und Schornstein",
+      "zuschlag": "€ 1.900",
+      "datum": "2025-07-05",
+      "alt": ""
+    }
+  ]
+}

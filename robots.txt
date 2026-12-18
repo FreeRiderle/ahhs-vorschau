@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /verwaltung/
+
+Sitemap: https://freeriderle.github.io/ahhs-vorschau/sitemap.xml

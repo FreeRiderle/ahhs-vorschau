@@ -1,0 +1,68 @@
+{
+  "hero_kopf": "",
+  "auktion_titel": "Highlights- und Raritätenauktion",
+  "auktion_tage": "Freitag & Samstag",
+  "auktion_datum": "12. bis 13. März 2027",
+  "auktion_info": "Rosenstrasse 15, Göppingen",
+  "katalog_text": "Erscheint voraussichtlich 4 Wochen vor Auktionsbeginn.",
+  "katalog_pdf": "",
+  "dokumente": [],
+  "objekte": [
+    {
+      "bild": "/bilder/uploads/highlights/grau-logo/1-170-highlight.webp",
+      "titel": "Märklin Linienschiff 5121/74",
+      "details": "",
+      "los": "",
+      "preis": "",
+      "alt": ""
+    },
+    {
+      "bild": "/bilder/uploads/highlights/grau-logo/1-310-highlight.webp",
+      "titel": "Märklin Spur 1 Kaiserwagen 1843",
+      "details": "",
+      "los": "",
+      "preis": "",
+      "alt": ""
+    },
+    {
+      "bild": "/bilder/uploads/highlights/grau-logo/1-323-highlight.webp",
+      "titel": "Märklin Chauffeurlimousine",
+      "details": "",
+      "los": "",
+      "preis": "",
+      "alt": ""
+    },
+    {
+      "bild": "/bilder/uploads/highlights/grau-logo/2-1-highlight.webp",
+      "titel": "Märklin Bahnhof 2017",
+      "details": "",
+      "los": "",
+      "preis": "",
+      "alt": ""
+    },
+    {
+      "bild": "/bilder/uploads/highlights/grau-logo/2-3-highlight.webp",
+      "titel": "Märklin Raddampfer \"Rotterdam\"",
+      "details": "",
+      "los": "",
+      "preis": "",
+      "alt": ""
+    },
+    {
+      "bild": "/bilder/uploads/highlights/grau-logo/2-12-highlight.webp",
+      "titel": "Märklin Spur 3 Dampflok 4023",
+      "details": "",
+      "los": "",
+      "preis": "",
+      "alt": ""
+    },
+    {
+      "bild": "/bilder/uploads/highlights/grau-logo/2-13-highlight.webp",
+      "titel": "Märklin Spur 1 amerikanischer Panzerzug K 1021/2",
+      "details": "",
+      "los": "",
+      "preis": "",
+      "alt": ""
+    }
+  ]
+}

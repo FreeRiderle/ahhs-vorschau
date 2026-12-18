@@ -1,0 +1,499 @@
+/* Inhalte aus daten/*.json (gepflegt über /verwaltung/) in die Seiten einsetzen.
+   - Startseite: Highlights-Bildfolge (#vorschau), Nächste Auktion (vorschau.json),
+     Vorschau-Laufband + Bildraster mit Vergrößerung (katalog.json)
+   - top-verkaeufe.html: Laufband „Bereits versteigert“ (ergebnisse.json)
+   - journal.html: neue Beiträge oben in der Liste und im Inhaltsverzeichnis */
+(function () {
+  'use strict';
+  var MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  // Bildpfad aus dem CMS („/bilder/uploads/x.webp“) relativ zur Seite machen
+  function pfad(p) {
+    p = String(p || '').trim();
+    if (/^(https?:)?\/\//.test(p)) return p;
+    return p.replace(/^\/+/, '');
+  }
+  // Für eigene Bilder mit Endung -2000 gibt es -960/-1440-Varianten
+  function srcset(p) {
+    var m = /^(.*)-2000\.(jpe?g|webp)$/.exec(p);
+    return m ? m[1] + '-960.' + m[2] + ' 960w, ' + m[1] + '-1440.' + m[2] + ' 1440w, ' + p + ' 2000w' : '';
+  }
+  function datum(d, lang) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || '');
+    if (!m) return esc(d || '');
+    return lang ? (+m[3]) + '. ' + MONATE[m[2] - 1] + ' ' + m[1] : m[3] + '.' + m[2] + '.' + m[1];
+  }
+  function monat(d) {
+    var m = /^(\d{4})-(\d{2})/.exec(d || '');
+    return m ? MONATE[m[2] - 1] + ' ' + m[1] : '';
+  }
+  function slug(b) {
+    var t = String(b.titel || 'beitrag').toLowerCase()
+      .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+    return (b.datum ? String(b.datum).slice(0, 10) + '-' : '') + t;
+  }
+  // Kleiner Markdown-Wandler: Absätze, ## / ### Zwischenüberschriften, **fett**, *kursiv*, [Link](url), Listen
+  function inline(s) {
+    return esc(s)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, '$1<em>$2</em>')
+      .replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:|\/|[a-z0-9])[^)\s]*)\)/gi, function (_, t, u) {
+        var ext = /^https?:/i.test(u);
+        return '<a href="' + u + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + t + '</a>';
+      });
+  }
+  function md(s) {
+    var out = [], blocks = String(s || '').replace(/\r/g, '').split(/\n{2,}/);
+    blocks.forEach(function (b) {
+      b = b.trim();
+      if (!b) return;
+      var h = /^#{2,4}\s+(.*)$/.exec(b);
+      if (h && b.indexOf('\n') < 0) { out.push('<h3 class="j-sub">' + inline(h[1]) + '</h3>'); return; }
+      if (/^[-*]\s+/.test(b)) {
+        out.push('<ul class="j-ul">' + b.split(/\n(?=[-*]\s+)/).map(function (li) {
+          return '<li>' + inline(li.replace(/^[-*]\s+/, '')) + '</li>';
+        }).join('') + '</ul>');
+        return;
+      }
+      out.push('<p>' + inline(b).replace(/\n/g, '<br>') + '</p>');
+    });
+    return out.join('');
+  }
+  function setze(k, v) {
+    document.querySelectorAll('[data-v="' + k + '"]').forEach(function (el) { el.textContent = v; });
+  }
+  // Zum Vergrößern: zu „-600.jpg“ gibt es eine „-1200.jpg“
+  function gross(p) {
+    return /-600\.(jpe?g|webp)$/.test(p) ? p.replace(/-600\.(jpe?g|webp)$/, '-1200.$1') : p;
+  }
+  function laden(name) {
+    return fetch('daten/' + name + '.json', { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    });
+  }
+  function journalSortiert(d) {
+    return ((d && d.beitraege) || []).filter(function (b) { return b && b.titel; })
+      .sort(function (a, b) { return String(b.datum || '').localeCompare(String(a.datum || '')); });
+  }
+
+  function pdfLink(datei, titel) {
+    if (!datei || !/\.pdf(?:[?#].*)?$/i.test(datei)) return '';
+    var url = new URL(pfad(datei), document.baseURI);
+    if (!/^https?:$/.test(url.protocol)) return '';
+    return '<a class="ah-pdf" href="' + esc(url.href) + '" target="_blank" rel="noopener">' + esc(titel) + ' (PDF)</a>';
+  }
+
+  function termine(d) {
+    var vorschauSeite = !!document.getElementById('auktion');
+    var ziel = document.getElementById(vorschauSeite ? 'weitere-termine' : 'vergangene-auktionen');
+    var liste = (d.auktionen || []).filter(function (a) {
+      return a && a.titel && a.status === (vorschauSeite ? 'Vorschau' : 'Vergangen');
+    });
+    if (!ziel || !liste.length) return;
+    ziel.innerHTML = '<h2>' + (vorschauSeite ? 'Weitere Termine.' : 'Vergangene Auktionen.') + '</h2>' +
+      liste.map(function (a) {
+        var lose = (a.lose || []).map(function (l) {
+          return '<li>' + (l.bild ? '<img loading="lazy" src="' + esc(pfad(l.bild)) + '" alt="">' : '') +
+            (l.los ? '<span>Los ' + esc(l.los) + '</span>' : '') + esc(l.titel) +
+            (l.preis ? '<strong>' + (vorschauSeite ? 'Ausruf ' : 'Zuschlag ') + esc(l.preis) + '</strong>' : '') + '</li>';
+        }).join('');
+        return '<article><div class="ah-datum">' + esc(a.datum) + '</div><h3>' + esc(a.titel) + '</h3>' +
+          (a.info ? '<p>' + esc(a.info) + '</p>' : '') + pdfLink(a.katalog, 'Katalog') +
+          pdfLink(a.ergebnisse, 'Ergebnisse') + (lose ? '<ul>' + lose + '</ul>' : '') + '</article>';
+      }).join('');
+    ziel.hidden = false;
+  }
+
+  /* ---------- Startseite: Vorschau-Bildfolge ---------- */
+  function vorschau(d) {
+    var hero = document.getElementById('vorschau');
+    var objekte = ((d && d.objekte) || []).filter(function (o) { return o && o.bild; });
+    document.dispatchEvent(new CustomEvent('ahhs:termin', {detail: d}));
+    ['auktion_titel', 'auktion_tage', 'auktion_datum', 'auktion_info', 'katalog_text'].forEach(function (k) {
+      setze(k, d[k] || '');
+    });
+    var katalogHinweis = document.querySelector('[data-v="katalog_text"]');
+    if (katalogHinweis) {
+      var links = pdfLink(d.katalog_pdf, 'Katalog') + (d.dokumente || []).map(function (doc) {
+        return pdfLink(doc.datei, doc.titel);
+      }).join('');
+      if (links) katalogHinweis.insertAdjacentHTML('afterend', links);
+    }
+    if (!hero || !objekte.length) return;
+    var box = hero.querySelector('.hs-slides'), erstes = box.querySelector('img');
+    var kopf = [d.hero_kopf, d.auktion_titel, d.auktion_datum]
+      .map(function (wert) { return String(wert || '').trim(); })
+      .filter(Boolean).join(' · ');
+    hero.querySelector('[data-h="kopf"]').textContent = kopf;
+    // Bilder aufbauen (erstes vorhandenes Bild wiederverwenden, wenn es passt)
+    var imgs = objekte.map(function (o, k) {
+      var src = pfad(o.bild), img;
+      if (k === 0 && erstes && erstes.getAttribute('src').replace(/-\d+\.jpg$/, '') === src.replace(/-\d+\.jpg$/, '')) {
+        img = erstes;
+      } else {
+        img = document.createElement('img');
+        img.decoding = 'async';
+        img.dataset.src = src;
+        var ss = srcset(src);
+        if (ss) { img.dataset.srcset = ss; img.sizes = '100vw'; }
+        img.width = 2000; img.height = 1250;
+      }
+      var rahmen = document.createElement('div');
+      rahmen.className = 'hs-aufnahme' + (k === 0 ? ' is-on' : '');
+      rahmen.appendChild(img);
+      box.appendChild(rahmen);
+      function hintergrund() {
+        if (!img.naturalHeight) return;
+        rahmen.style.setProperty('--foto', 'url(' + JSON.stringify(img.currentSrc) + ')');
+      }
+      img.addEventListener('load', hintergrund);
+      if (img.complete) hintergrund();
+      img.className = 'hs-hero-img' + (k === 0 ? ' is-on' : '');
+      img.alt = o.alt || o.titel || '';
+      return img;
+    });
+    if (erstes && imgs.indexOf(erstes) < 0) erstes.remove();
+    if (imgs[0].dataset.src) laden1(imgs[0]);
+    var cap = hero.querySelector('.hs-hero-t'), los = hero.querySelector('[data-h="los"]');
+    var navi = hero.querySelector('.hs-hero-nav'), i = 0, n = objekte.length;
+    function laden1(img) {
+      if (!img.dataset.src) return;
+      if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+      img.src = img.dataset.src;
+      delete img.dataset.src;
+    }
+    function text(k) {
+      var o = objekte[k];
+      cap.innerHTML = '<span class="hs-hero-tt">' + esc(o.titel || '') + '</span>' + (o.details ? '<span class="hs-hero-td">' + esc(o.details) + '</span>' : '');
+      los.textContent = [o.los ? 'Los ' + o.los : '', o.preis || ''].filter(Boolean).join(' · ');
+    }
+    text(0);
+    if (n < 2) { navi.hidden = true; return; }
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function pfeil(richtung, label) {
+      var d = richtung < 0 ? 'M21 12H3M10 5l-7 7 7 7' : 'M3 12h18M14 5l7 7-7 7';
+      return '<button type="button" class="hs-hb" data-r="' + richtung + '" aria-label="' + label + '">' +
+        '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">' +
+        '<path d="' + d + '"/></svg></button>';
+    }
+    navi.innerHTML = pfeil(-1, 'Vorheriges Objekt') +
+      '<div class="hs-segs">' + objekte.map(function (o, k) {
+        return '<button type="button" class="hs-seg" aria-label="Objekt ' + (k + 1) + ' von ' + n + ': ' + esc(o.titel || '') + '"><i></i></button>';
+      }).join('') + '</div>' +
+      pfeil(1, 'Nächstes Objekt');
+    var segs = [].slice.call(navi.querySelectorAll('.hs-seg'));
+    function zeige(k) {
+      i = (k + n) % n;
+      laden1(imgs[i]); laden1(imgs[(i + 1) % n]);
+      imgs.forEach(function (im, j) {
+        im.classList.toggle('is-on', j === i);
+        im.parentElement.classList.toggle('is-on', j === i);
+      });
+      segs.forEach(function (s, j) {
+        s.classList.toggle('is-done', j < i);
+        s.classList.remove('is-on');
+        s.setAttribute('aria-current', j === i ? 'true' : 'false');
+      });
+      void segs[i].offsetWidth; // Animation neu starten
+      segs[i].classList.add('is-on');
+      text(i);
+    }
+    segs.forEach(function (s, j) {
+      s.addEventListener('click', function () { zeige(j); });
+      s.querySelector('i').addEventListener('animationend', function () { if (j === i) zeige(i + 1); });
+    });
+    navi.querySelectorAll('.hs-hb').forEach(function (b) {
+      b.addEventListener('click', function () { zeige(i + +b.dataset.r); });
+    });
+    if (still) hero.classList.add('is-still');
+    var pause = function (v) { hero.classList.toggle('is-paused', v); };
+    hero.addEventListener('mouseenter', function () { pause(true); });
+    hero.addEventListener('mouseleave', function () { pause(false); });
+    hero.addEventListener('focusin', function () { pause(true); });
+    hero.addEventListener('focusout', function () { pause(false); });
+    hero.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') zeige(i - 1);
+      if (e.key === 'ArrowRight') zeige(i + 1);
+    });
+    // Wischen (Finger/Maus) auf dem Bild
+    var sx = null, sy = 0;
+    box.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; });
+    box.addEventListener('pointerup', function (e) {
+      if (sx === null) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) zeige(i + (dx < 0 ? 1 : -1));
+    });
+    box.addEventListener('pointercancel', function () { sx = null; });
+    zeige(0);
+  }
+
+  /* ---------- Laufband: läuft links → rechts, mit Maus/Finger verschiebbar (mit Schwung), pausiert bei Hover ---------- */
+  var TEMPO = 0.037; // px pro ms, unabhängig von der Zahl der Bilder
+  function laufband(w) {
+    var t = w && w.querySelector('.hs-lots');
+    if (!t || !t.firstElementChild || w.classList.contains('is-js') || !window.requestAnimationFrame) return;
+    var auto = !matchMedia('(prefers-reduced-motion: reduce)').matches, half = 0, x = 0, hover = false, drag = null, v = 0, last = 0;
+    w.classList.add('is-js');
+    function measure() {
+      var h = t.firstElementChild.getBoundingClientRect().width;
+      if (!h) return;
+      // Nach einem ganzen Durchlauf muss immer noch die Fensterbreite gefüllt sein.
+      var anzahl = 1 + Math.max(1, Math.ceil(w.clientWidth / h));
+      while (t.children.length < anzahl) t.appendChild(t.lastElementChild.cloneNode(true));
+      while (t.children.length > anzahl) t.lastElementChild.remove();
+      x = half ? x * h / half : -h;
+      half = h;
+    }
+    function wrap() { if (!half) return; while (x > 0) x -= half; while (x <= -half) x += half; }
+    function draw() { t.style.transform = 'translate3d(' + x + 'px,0,0)'; }
+    function tick(now) {
+      var dt = Math.min(now - (last || now), 64); last = now;
+      if (!drag && half) {
+        if (Math.abs(v) > .02) { x += v * dt; v *= Math.pow(.94, dt / 16); } else { v = 0; if (auto && !hover) x += dt * TEMPO; }
+        wrap(); draw();
+      }
+      requestAnimationFrame(tick);
+    }
+    w.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+    w.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hover = false; });
+    w.addEventListener('pointerdown', function (e) { if (e.button > 0) return; drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x0: x, lx: e.clientX, lt: e.timeStamp, on: false }; v = 0; });
+    w.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.sx;
+      if (!drag.on) {
+        if (Math.abs(dx) < 6) return;
+        if (Math.abs(e.clientY - drag.sy) > Math.abs(dx)) { drag = null; return; }
+        drag.on = true; w.classList.add('is-drag');
+        try { w.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      var dt = e.timeStamp - drag.lt;
+      if (dt > 0) v = .8 * v + .2 * ((e.clientX - drag.lx) / dt);
+      drag.lx = e.clientX; drag.lt = e.timeStamp;
+      x = drag.x0 + dx; wrap(); draw(); e.preventDefault();
+    });
+    function end(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (drag.on) { w.dataset.gezogen = '1'; setTimeout(function () { delete w.dataset.gezogen; }, 0); }
+      if (!drag.on || e.timeStamp - drag.lt > 80) v = 0;
+      drag = null; w.classList.remove('is-drag');
+    }
+    w.addEventListener('pointerup', end);
+    w.addEventListener('pointercancel', end);
+    w.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+    measure(); draw(); requestAnimationFrame(tick);
+  }
+  function laufbandFuellen(track, html) {
+    // Eine für Screenreader und Tastatur ausgeblendete Kopie für die Wiederholung.
+    track.innerHTML = '<div class="hs-lots-set">' + html + '</div><div class="hs-lots-set" aria-hidden="true">' +
+      html.replace(/alt="[^"]*"/g, 'alt=""').replace(/<button /g, '<button tabindex="-1" ') + '</div>';
+    laufband(track.closest('.hs-lots-wrap'));
+  }
+
+  /* ---------- top-verkaeufe.html: Bereits versteigert ---------- */
+  function ergebnisse(d) {
+    var track = document.querySelector('.hs-lots[data-quelle="ergebnisse"]');
+    var lose = ((d && d.lose) || []).filter(function (l) { return l && l.bild; });
+    if (!track || !lose.length) return;
+    laufbandFuellen(track, lose.map(function (l) {
+      return '<figure class="hs-lot"><img src="' + esc(pfad(l.bild)) + '" alt="' + esc(l.alt || l.titel || '') + '" width="840" height="560" loading="lazy" decoding="async">' +
+        '<figcaption><span class="hs-lot-t">' + esc(l.titel || '') + '</span>' +
+        (l.details ? '<span class="hs-lot-d">' + esc(l.details) + '</span>' : '') +
+        '<span class="hs-lot-p"><strong>' + esc(l.zuschlag || '') + '</strong><span>' + (l.datum ? datum(l.datum) : '') + '</span></span></figcaption></figure>';
+    }).join(''));
+    if (d.hinweis) setze('ergebnis_hinweis', d.hinweis);
+  }
+
+  /* ---------- Startseite: Vorschau 2027 – Laufband (Bilder mit Bezeichnung) + Raster (alle Bilder) ---------- */
+  function katalog(d) {
+    var alle = ((d && d.bilder) || []).filter(function (b) { return b && b.bild; });
+    if (!alle.length) return;
+    if (d.hinweis) setze('katalog_hinweis', d.hinweis);
+    var track = document.querySelector('.hs-lots[data-quelle="katalog"]');
+    var mitText = alle.filter(function (b) { return b.titel; });
+    if (track && mitText.length) {
+      laufbandFuellen(track, mitText.map(function (l, k) {
+        return '<figure class="hs-lot"><button type="button" class="hs-lot-z" data-i="' + k + '" aria-label="Vergrößern: ' + esc(l.titel) + '">' +
+          '<img src="' + esc(pfad(l.bild)) + '" alt="' + esc(l.alt || l.titel) + '" width="600" height="450" loading="lazy" decoding="async"></button>' +
+          '<figcaption><span class="hs-lot-t">' + esc(l.titel) + '</span>' +
+          (l.details ? '<span class="hs-lot-d">' + esc(l.details) + '</span>' : '') +
+          '<span class="hs-lot-p"><strong>' + esc(l.preis || '') + '</strong><span>' + (l.los ? 'Los ' + esc(l.los) : '') + '</span></span></figcaption></figure>';
+      }).join(''));
+      zoomGruppe(track, mitText);
+    }
+    var raster = document.querySelector('[data-katalog-raster]');
+    if (raster) {
+      raster.innerHTML = alle.map(function (b, k) {
+        return '<button type="button" class="vg-i" data-i="' + k + '" aria-label="Bild ' + (k + 1) + ' von ' + alle.length + ' vergrößern' + (b.alt || b.titel ? ': ' + esc(b.alt || b.titel) : '') + '">' +
+          '<img src="' + esc(pfad(b.bild)) + '" alt="" width="600" height="450" loading="lazy" decoding="async"></button>';
+      }).join('');
+      zoomGruppe(raster, alle);
+    }
+  }
+
+  /* ---------- Vergrößerung (Lightbox): Zoom aus dem Vorschaubild, Pfeile, Wischen, Esc ---------- */
+  function zoomGruppe(box, items) {
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-i]'), w = box.closest('.hs-lots-wrap');
+      if (!b || !box.contains(b) || (w && w.dataset.gezogen)) return;
+      lightbox().open(items, +b.dataset.i, b.querySelector('img'));
+    });
+  }
+  var lb = null;
+  function lightbox() {
+    if (lb) return lb;
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var el = document.createElement('div');
+    el.className = 'lb';
+    el.hidden = true;
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.setAttribute('aria-label', 'Bildansicht');
+    el.innerHTML = '<div class="lb-top"><span class="lb-n"></span><button type="button" class="lb-x" aria-label="Schließen">✕</button></div>' +
+      '<div class="lb-stage"><img class="lb-img" alt=""><button type="button" class="lb-nav prev" aria-label="Vorheriges Bild">←</button><button type="button" class="lb-nav next" aria-label="Nächstes Bild">→</button></div>' +
+      '<div class="lb-cap" aria-live="polite"></div>';
+    document.body.appendChild(el);
+    var img = el.querySelector('.lb-img'), cap = el.querySelector('.lb-cap'), num = el.querySelector('.lb-n'), stage = el.querySelector('.lb-stage');
+    var items = [], i = 0, zurueck = null, timer = 0;
+    function show(k) {
+      i = (k + items.length) % items.length;
+      var it = items[i], klein = pfad(it.bild), gr = gross(klein);
+      img.src = klein;
+      img.alt = it.alt || it.titel || '';
+      if (gr !== klein) {
+        var pre = new Image();
+        pre.onload = function () { if (items[i] === it) img.src = gr; };
+        pre.src = gr;
+      }
+      num.textContent = (i + 1) + ' / ' + items.length;
+      var p = [it.los ? 'Los ' + it.los : '', it.preis ? 'Ausruf ' + it.preis : ''].filter(Boolean).join(' · ');
+      cap.innerHTML = it.titel ? '<span class="t">' + esc(it.titel) + '</span>' + (it.details ? '<span class="d">' + esc(it.details) + '</span>' : '') + (p ? '<span class="p">' + esc(p) + '</span>' : '') : '';
+      [items[(i + 1) % items.length], items[(i - 1 + items.length) % items.length]].forEach(function (n) { new Image().src = gross(pfad(n.bild)); });
+    }
+    function flip(thumb) {
+      var r = thumb.getBoundingClientRect(), b = img.getBoundingClientRect();
+      if (!r.width || !b.width) return;
+      var ar = (thumb.naturalWidth / thumb.naturalHeight) || (4 / 3);
+      var cw = Math.min(b.width, b.height * ar), s = r.width / cw;
+      var dx = (r.left + r.width / 2) - (b.left + b.width / 2), dy = (r.top + r.height / 2) - (b.top + b.height / 2);
+      img.style.transition = 'none';
+      img.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
+      img.getBoundingClientRect();
+      img.style.transition = 'transform .5s cubic-bezier(.2,.75,.2,1)';
+      img.style.transform = '';
+    }
+    function andere(v) {
+      [].forEach.call(document.body.children, function (c) { if (c !== el && c.tagName !== 'SCRIPT') { if (v) c.setAttribute('inert', ''); else c.removeAttribute('inert'); } });
+    }
+    function open(list, k, thumb) {
+      clearTimeout(timer);
+      items = list;
+      zurueck = document.activeElement;
+      el.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
+      andere(true);
+      show(k);
+      if (thumb && thumb.currentSrc) img.src = thumb.currentSrc;
+      requestAnimationFrame(function () {
+        el.classList.add('is-on');
+        if (thumb && !still) flip(thumb);
+      });
+      el.querySelector('.lb-x').focus({ preventScroll: true });
+    }
+    function close() {
+      el.classList.remove('is-on');
+      andere(false);
+      document.documentElement.style.overflow = '';
+      timer = setTimeout(function () { el.hidden = true; img.removeAttribute('src'); }, still ? 0 : 300);
+      if (zurueck && zurueck.focus) zurueck.focus({ preventScroll: true });
+    }
+    el.querySelector('.lb-x').addEventListener('click', close);
+    el.querySelector('.prev').addEventListener('click', function () { show(i - 1); });
+    el.querySelector('.next').addEventListener('click', function () { show(i + 1); });
+    var gewischt = false;
+    stage.addEventListener('click', function (e) { if (e.target === stage && !gewischt) close(); gewischt = false; });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') show(i - 1);
+      else if (e.key === 'ArrowRight') show(i + 1);
+      else if (e.key === 'Tab') {
+        var f = [].slice.call(el.querySelectorAll('button')), a = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(a + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      }
+    });
+    var sx = null, sy = 0;
+    stage.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; });
+    stage.addEventListener('pointerup', function (e) {
+      if (sx === null) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { gewischt = true; show(i + (dx < 0 ? 1 : -1)); }
+    });
+    stage.addEventListener('pointercancel', function () { sx = null; });
+    lb = { open: open, close: close };
+    return lb;
+  }
+
+  /* ---------- journal.html ---------- */
+  function journalSeite(d) {
+    var liste = document.querySelector('main.j-list'), toc = document.querySelector('.j-toc');
+    var neu = journalSortiert(d);
+    if (!liste || !neu.length) return;
+    var frag = document.createDocumentFragment();
+    neu.forEach(function (b) {
+      var a = document.createElement('article');
+      a.className = 'j-art';
+      a.id = slug(b);
+      var kicker = [b.rubrik, b.quelle, datum(b.datum, true)].filter(Boolean).join(' · ');
+      a.innerHTML = '<p class="j-kicker">' + esc(kicker) + '</p>' +
+        '<h2 class="j-title">' + esc(b.titel) + '</h2>' +
+        (b.untertitel ? '<p class="j-dek">' + esc(b.untertitel) + '</p>' : '') +
+        (b.autor ? '<p class="j-by">Von <strong>' + esc(b.autor) + '</strong></p>' : '') +
+        (b.kurztext ? '<p class="j-lead">' + esc(b.kurztext) + '</p>' : '') +
+        (b.bild ? '<figure class="j-fig j-fig-wide"><img src="' + esc(pfad(b.bild)) + '" alt="' + esc(b.bild_alt || '') + '" loading="lazy" decoding="async">' +
+          (b.bildunterschrift ? '<figcaption>' + esc(b.bildunterschrift) + '</figcaption>' : '') + '</figure>' : '') +
+        md(b.text) +
+        (b.quelle ? '<p class="j-source">Quelle: ' + esc(b.quelle) + (b.datum ? ', ' + datum(b.datum, true) : '') + '</p>' : '') +
+        '<a class="j-top" href="#uebersicht">↑ Zur Übersicht</a>';
+      frag.appendChild(a);
+
+      if (toc) {
+        var jahr = String(b.datum || '').slice(0, 4) || 'Neu';
+        var gruppe = [].slice.call(toc.querySelectorAll('.j-year')).filter(function (g) { return g.querySelector('h2').textContent.trim() === jahr; })[0];
+        if (!gruppe) {
+          gruppe = document.createElement('div');
+          gruppe.className = 'j-year';
+          gruppe.innerHTML = '<h2>' + esc(jahr) + '</h2><ul></ul>';
+          var vor = [].slice.call(toc.querySelectorAll('.j-year')).filter(function (g) { return g.querySelector('h2').textContent.trim() < jahr; })[0];
+          toc.insertBefore(gruppe, vor || null);
+        }
+        var li = document.createElement('li');
+        li.innerHTML = '<a href="#' + a.id + '"><span class="j-toc-t">' + esc(b.titel) + '</span><span class="j-toc-m">' + esc([b.rubrik || b.quelle, monat(b.datum)].filter(Boolean).join(' · ')) + '</span></a>';
+        li.dataset.neu = '1';
+        var ul = gruppe.querySelector('ul'), nach = [].slice.call(ul.children).filter(function (x) { return !x.dataset.neu; })[0];
+        ul.insertBefore(li, nach || null);
+      }
+    });
+    liste.insertBefore(frag, liste.firstChild);
+    if (location.hash) {
+      var ziel = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (ziel) ziel.scrollIntoView();
+    }
+  }
+
+  if (document.getElementById('vorschau') || document.querySelector('[data-v="auktion_datum"]')) laden('vorschau').then(vorschau).catch(function () {});
+  if (document.querySelector('[data-quelle="katalog"]') || document.querySelector('[data-katalog-raster]')) laden('katalog').then(katalog).catch(function () {});
+  if (document.querySelector('[data-quelle="ergebnisse"]')) laden('ergebnisse').then(ergebnisse).catch(function () {});
+  if (document.querySelector('main.j-list')) laden('journal').then(journalSeite).catch(function () {});
+  if (document.querySelector('.ah-termine')) laden('auktionen').then(termine).catch(function (error) {
+    console.error('Die Auktionen konnten nicht angezeigt werden.', error);
+  });
+})();
