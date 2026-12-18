@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 172" fill="#121212" stroke-linecap="round" stroke-linejoin="round" stroke="#dedbd3" stroke-width="1.45" aria-hidden="true">
+<defs>
+  <pattern id="kh-rost" patternUnits="userSpaceOnUse" width="4" height="6"><path d="M1 0v6" stroke="#7d7a74" stroke-width="1"/></pattern>
+  <pattern id="kh-stich" patternUnits="userSpaceOnUse" width="5" height="5"><path d="M0 5 5 0" stroke="#65625f" stroke-width="1"/></pattern>
+  <linearGradient id="kh-lack" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#181817"/><stop offset=".27" stop-color="#44433f"/><stop offset=".48" stop-color="#252524"/><stop offset=".78" stop-color="#111"/><stop offset="1" stop-color="#252524"/></linearGradient>
+  <g id="kh-rad">
+    <circle r="32.5" stroke-width="2.8"/><circle r="29" stroke="#eb4038" stroke-width="2.3"/>
+    <g stroke="#dc2a24" stroke-width="2.4"><path d="M-28 0H28" transform="rotate(0)"/><path d="M-28 0H28" transform="rotate(18)"/><path d="M-28 0H28" transform="rotate(36)"/><path d="M-28 0H28" transform="rotate(54)"/><path d="M-28 0H28" transform="rotate(72)"/><path d="M-28 0H28" transform="rotate(90)"/><path d="M-28 0H28" transform="rotate(108)"/><path d="M-28 0H28" transform="rotate(126)"/><path d="M-28 0H28" transform="rotate(144)"/><path d="M-28 0H28" transform="rotate(162)"/></g>
+    <path d="M-23-15A27 27 0 0 1 11-25L9-17Q-5-21-16-9Z" fill="#a1201b" stroke="#eb443d" stroke-width="1"/>
+    <circle r="7" stroke-width="1" fill="#b41e1a" stroke="#fb6b5c"/><circle r="3" fill="#dedbd3"/>
+    <path d="M0 0 4 14" stroke-width="7" stroke="#d42a23"/>
+  </g>
+  <g id="kh-lauf">
+    <circle r="16.5" stroke-width="2.1"/><circle r="13.8" stroke="#eb4038"/>
+    <g stroke="#d32a23" stroke-width="1.85"><path d="M-13 0H13" transform="rotate(0)"/><path d="M-13 0H13" transform="rotate(30)"/><path d="M-13 0H13" transform="rotate(60)"/><path d="M-13 0H13" transform="rotate(90)"/><path d="M-13 0H13" transform="rotate(120)"/><path d="M-13 0H13" transform="rotate(150)"/></g>
+    <circle r="4.3" stroke="#fe584e" fill="#a91d18"/><circle r="1.5" fill="#ddd"/>
+  </g>
+  <g id="kh-stange"><circle r="5" fill="#171717" stroke-width="2"/><circle r="1.5" fill="#d4d2cc" stroke-width=".8"/></g>
+  <g id="kh-niete" fill="#d5d3c9" stroke="none"><circle cx="0" cy="0" r=".92"/><circle cx="8" cy="0" r=".92"/><circle cx="16" cy="0" r=".92"/><circle cx="24" cy="0" r=".92"/><circle cx="32" cy="0" r=".92"/><circle cx="40" cy="0" r=".92"/><circle cx="48" cy="0" r=".92"/><circle cx="56" cy="0" r=".92"/><circle cx="64" cy="0" r=".92"/><circle cx="72" cy="0" r=".92"/><circle cx="80" cy="0" r=".92"/><circle cx="88" cy="0" r=".92"/><circle cx="96" cy="0" r=".92"/><circle cx="104" cy="0" r=".92"/><circle cx="112" cy="0" r=".92"/></g>
+  <g id="kh-feder"><path d="M-15 0q15 7 30 0M-12 4q12 4 24 0" stroke="#aba89d"/><path d="M-3 0h6v7h-6Z"/></g>
+  <g id="kh-laterne"><path d="M-4 0h8v13h-8zM-5 0l3-3h4l3 3m-9 13-1 2H5l-1-2"/><path d="M-4 2h3v7h-3z" fill="#fff3cc"/></g>
+</defs>
+<!-- Fahrwerk und Tender -->
+<path d="M16 111h545v10H16z" fill="#9e1916" stroke="#e44138"/><path d="M36 120h330l-10 15H104l-6-4H38zM400 119h155v14H400Z" stroke="#958d84" fill="#231c1b"/>
+<path d="M9 112v12m2-6h11m544-6v10m-9-5h7m-187 5h20m-19 4h20" stroke-width="3"/>
+<path d="M384 118h10v4h-10zM23 127h10v16H18l8-6M551 125h7v21h-9" fill="none"/>
+<g stroke="#afaaa0"><path d="M26 132h9m-10 4h10m326-18v30h10v-31m-9 12h8m-8 9h8m31-19v29h-10v-29m1 11h8m-8 9h8m151-7h9m-10 8h10"/></g>
+<use href="#kh-lauf" x="57" y="144"/><use href="#kh-lauf" x="101" y="144"/>
+<use href="#kh-lauf" x="420" y="144"/><use href="#kh-lauf" x="456" y="144"/><use href="#kh-lauf" x="503" y="144"/><use href="#kh-lauf" x="539" y="144"/>
+<g stroke-width="1.1"><path d="M401 128h73l-6 10h-56zM487 128h70l-7 10h-54z" fill="#292827"/>
+<use href="#kh-feder" x="438" y="130"/><use href="#kh-feder" x="520" y="130"/><path d="M403 125h151M38 129h74"/></g>
+<g><use href="#kh-rad" x="163" y="128"/><use href="#kh-rad" x="236" y="128"/><use href="#kh-rad" x="309" y="128"/></g>
+<!-- Kessel und Dampfdom -->
+<path d="M52 56h241v46H52q-6-3-6-22t6-24Z" fill="url(#kh-lack)"/>
+<path d="M49 59h242M51 62h239M50 95h222M51 91h224" fill="none" stroke="#928e86" stroke-width="1"/>
+<path d="M47 64h-4v24h4M54 56v45M57 56v45M81 56v45M84 56v45M116 56v45M119 56v45M162 56v45M165 56v45M213 56v45M216 56v45M251 56v45M254 56v45" fill="none" stroke-width="1.25"/>
+<path d="M36 76h7m-4-7v14M48 53v-5h9v7M61 56l5-5v-4h18v4l6 5M68 47l-3-23h19l-3 23z" fill="#262625"/>
+<path d="M62 24h25v-5H62zm4-5v-3h17v3M70 27l1 18M82 26l-2 19M66 51h18M29 96h18v8H29Z"/>
+<path d="M131 55v-4l5-3v-6a12 11 0 0 1 24 0v6l4 3v4zM176 55v-4l5-4v-7q0-6 7-6h13q7 0 7 6v7l5 4v4Z" fill="#222221"/>
+<path d="M135 49h26m-23-7 1-4q2-4 7-4M181 48h26m-24-9h22m-21 2v5M144 31v-4h8v4M190 33v-3h8v3" fill="none" stroke-width="1.1"/>
+<path d="M228 55V44h17v11M231 44V33m10 11V33m-13-1h6m4 0h6m-15 6h4m6 0h4m-13 11h13" stroke-width="2"/>
+<path d="M272 53V36h6v17m-3-17v-6m-4-1h8M266 54v-9h5"/>
+<path d="M60 71h195l16 9h17M70 68v6m40-6v6m31-6v6m58-6v6m42-6v6" fill="none" stroke="#ede7d7" stroke-width="1.8"/>
+<path d="M71 80v8h11m99 8V75h7v21m6-1V80h6v15m-4-13v8M98 68V47h10v21m-13-20h16m-11 0v-5h6v5m-8 7h10" stroke-width="1.2"/>
+<path d="M266 95V66h-6v29M117 87h30l20 9h48M117 83h33l18 9h45M226 81h19v13h-19zm4 1v11m4-11v11m4-11v11m4-11v11" fill="none" stroke="#b6b0a7"/>
+<use href="#kh-laterne" x="33" y="80"/>
+<path d="M19 106h268M25 102h250v5H25zM38 99v-7h9v8m28 0v-6h13v6M116 99v-5h15v5"/>
+<!-- Führerhaus -->
+<path d="M275 105V56l11-27V22h82v84Z" fill="#1e1e1d"/>
+<path d="M274 22q6-7 21-7h63q17 0 22 7v3H274zM282 27h89" fill="#343332"/>
+<path d="M284 20h85m-69-5v-4h33v4m-31-5h30M291 31h72v67h-72zM294 60h65M328 31v29M339 31v68" fill="none" stroke="#9e9a91"/>
+<path d="M294 56V39q0-6 6-6h17q6 0 6 6v17zm50 27V39q0-6 6-6h4q6 0 6 6v44Z" fill="#0c0c0c"/>
+<path d="M297 53V40q0-4 4-4h18M315 36l-16 16m21-13-13 13m41 1V40q0-4 7-4M347 87h11M284 56v35m51-57v61" fill="none" stroke-width="1" stroke="#939088"/>
+<path d="M296 69h36v15h-36z" fill="#262622" stroke="#bfb7a5"/>
+<text x="314" y="80.5" stroke="none" fill="#e1dfd7" font-size="10" text-anchor="middle" font-family="serif" font-weight="bold" letter-spacing="1">2013</text>
+<path d="M298 89h30m-30 4h30m45-57v66m5-24h12v28h-12zM381 81v20m4-20v20" fill="none"/>
+<!-- Kohlen und Tenderwände -->
+<path d="M402 67l8-7 6 2 7-8 6 2 5-6 10 5 6-3 5 3 6-2 10 5 7-6 5 3 6-4 10 8 7-2 11 6 8-2 7 6Z" fill="url(#kh-stich)" stroke="#aca89f"/>
+<path d="M395 67h157v5h-3v34H398V72h-3Z" fill="#222220"/>
+<path d="M397 71h152m-145 5h139v25H404zM410 78v20m127-20v20m-107-20v20m85-20v20" stroke="#88867f" fill="none"/>
+<path d="M460 81h30v14h-30z" stroke="#bfb8a4"/><path d="M465 86h20m-16 4h12" stroke="#bbb5a6"/>
+<use href="#kh-niete" x="416" y="73"/><use href="#kh-niete" x="416" y="103"/>
+<path d="M400 106V60h-7v46m157-3V57h-18v6m18-6h3v48" fill="none"/><use href="#kh-laterne" x="559" y="90"/>
+<path d="M387 108h179v5H387zM20 107h359v5H20z" fill="#b71817" stroke="#f04134"/>
+<path d="M19 111h358m11 1h177" stroke="#f47465" stroke-width="1"/>
+<use href="#kh-niete" x="25" y="115"/><use href="#kh-niete" x="411" y="116"/>
+<!-- Antriebsstangen -->
+<path d="M123 111q4-22 39-22t40 22M198 111q5-22 38-22t39 22M271 111q4-22 38-22t40 22" fill="none" stroke="#181716" stroke-width="7"/>
+<path d="M123 111q4-22 39-22t40 22M198 111q5-22 38-22t39 22M271 111q4-22 38-22t40 22" fill="none" stroke="#c4beb1" stroke-width="2"/>
+<path d="M53 109h46v22H53Z" fill="url(#kh-rost)"/><path d="M50 108h5v24h-5zM94 108h5v24h-5zM63 104h24v4H63zM45 115v12h4"/>
+<path d="M104 120h86M167 142h146M120 122l120 20" fill="none" stroke="#171716" stroke-width="8"/>
+<path d="M98 120h93M167 142h146M120 122l120 20" fill="none" stroke="#e5dfd1" stroke-width="4.6"/>
+<path d="M170 142h140m-188-20 114 19" fill="none" stroke="#a7231d" stroke-width="1.6"/>
+<path d="M118 118l47-10 43 2 32 32m-32-32 19 16" fill="none" stroke="#d3cbc0" stroke-width="2.7"/>
+<use href="#kh-stange" x="117" y="120"/><use href="#kh-stange" x="167" y="142"/><use href="#kh-stange" x="240" y="142"/><use href="#kh-stange" x="313" y="142"/>
+</svg>

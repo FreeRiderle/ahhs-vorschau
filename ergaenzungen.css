@@ -154,6 +154,115 @@ body:has(.anfrage[open]) { overflow: hidden }
 .ah-termine li span { color: #5e5a52; font-size: 15px }
 .ah-termine li strong { font-size: 21px; margin-top: auto }
 
+/* Telefon und Zeiten übernehmen Schrift und Farbe des umgebenden Textes. */
+a.kontakt-telefon { color: inherit; white-space: nowrap; text-underline-offset: 3px }
+#kontakt a.kontakt-telefon { text-decoration: none }
+#kontakt a.kontakt-telefon:is(:hover, :focus-visible) { text-decoration: underline }
+
+/* Kontaktkarte */
+html:has(#kontakt-karte[open]){overflow:hidden}
+#kontakt-karte{
+ --kh-red:#c51415;--kh-hot:#ef3e36;--kh-gap:clamp(28px,4.2vw,56px);
+ width:min(996px,calc(100vw - 80px));max-width:none;max-height:calc(100dvh - 60px);padding:0;margin:auto;box-sizing:border-box;
+ border:0;background:#121212;color:#fcfbf7;font-family:"Inter Tight",sans-serif;
+ box-shadow:0 20px 70px #0006;overscroll-behavior:contain;scrollbar-color:#555 #191919;
+}
+#kontakt-karte ::selection{background:var(--kh-red);color:white}
+#kontakt-karte::backdrop{background:rgb(8 8 8 / .60);backdrop-filter:blur(5px)}
+#kontakt-karte[open]{animation:karte-ein .22s ease-out}
+@keyframes karte-ein{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#kontakt-karte *{box-sizing:border-box}
+#kontakt-karte :focus-visible{outline:2px solid #fff;outline-offset:-5px}
+#kontakt-karte a{color:white;text-decoration:none}
+#kontakt-karte :is(a,button,h3)>svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.kh-block{position:relative}
+.kh-close{z-index:2;position:absolute;right:17px;top:17px;border:none;cursor:pointer;background:transparent;color:#fff;height:46px;width:46px;display:grid;place-items:center;transition:background .18s}
+.kh-close:hover{background:#353533}
+#kontakt-karte .kh-close svg{width:30px;height:30px;stroke-width:1.35}
+.kh-kopf{position:relative;padding:var(--kh-gap) var(--kh-gap) calc(var(--kh-gap)*.78);border-bottom:4px solid var(--kh-red)}
+.kh-marke,.kh-info h3,.kh-aktion small{margin:0;display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.13em;font-size:12px;line-height:1.3;text-transform:uppercase}
+.kh-marke{color:#e6e3de;gap:9px}
+.kh-marke i{display:block;width:8px;height:8px;background:#d21b1a}
+#kh-titel{width:fit-content;margin:20px 0 0;font-size:clamp(64px,7.8vw,104px);font-weight:650;letter-spacing:-.05em;line-height:.98}
+#kh-titel span{color:#d61b1a}
+.kh-zug{aspect-ratio:580/172;background:url(bilder/kontakt-dampflok.svg) center bottom / contain no-repeat;position:absolute;bottom:-6px;right:6.8%;width:45%;height:auto;overflow:visible}
+#kh-details,.kh-aktion{display:grid;grid-template-columns:1fr 1fr}
+#kh-details{padding:calc(var(--kh-gap)*.8) 0}
+.kh-info{padding-inline:var(--kh-gap) 22px;display:flex;flex-direction:column;justify-content:flex-start}
+.kh-info+.kh-info{border-left:1px solid #414140}
+.kh-info h3{color:#d6d3cc}
+#kontakt-karte .kh-info h3 svg{color:#f3463e;stroke-width:1.8;width:21px;height:21px}
+.kh-info p{margin:17px 0 14px;font-size:clamp(23px,2.52vw,32px);line-height:1.17;letter-spacing:-.025em;font-weight:520}
+.kh-info small{color:#b4b1ac;font-size:clamp(14px,1.3vw,16px);line-height:1.35;text-wrap:balance}
+.kh-info small span{white-space:nowrap}
+.kh-aktion a{padding:29px calc(var(--kh-gap)*.62) 31px var(--kh-gap);display:flex;gap:16px;align-items:center;font-size:clamp(17px,1.76vw,22px);font-weight:540;line-height:1.2;letter-spacing:-.012em;transition:background .18s}
+.kh-aktion small{font-size:11px;letter-spacing:.13em;margin-bottom:6px;color:#edebe7}
+#kontakt-karte .kh-aktion svg.kh-pfeil{margin-left:auto;height:20px;width:20px;align-self:center;transition:transform .18s}
+.kh-aktion a:hover .kh-pfeil{transform:translate(2px,-2px)}
+.kh-tel{background:#272726}
+.kh-mail{background:var(--kh-red)}
+.kh-tel:hover{background:#383836}.kh-mail:hover{background:#a60e0d}
+@media(min-width:781px) and (max-width:980px){
+ #kontakt-karte{width:calc(100vw - 48px);--kh-gap:32px}
+ .kh-aktion a{gap:10px}
+ .kh-marke,.kh-info h3{font-size:11px}
+ .kh-zug{width:44%;bottom:-5px;right:9%}
+}
+@media(max-width:780px){
+ #kontakt-karte{width:min(490px,calc(100vw - 28px));--kh-gap:24px;max-height:calc(100dvh - 24px)}
+ .kh-close{top:6px;right:6px;width:44px;height:44px}
+ #kontakt-karte .kh-close svg{height:25px;width:25px}
+ .kh-marke,.kh-info h3{font-size:10px;letter-spacing:.11em}
+ .kh-kopf{padding-block:22px 0}
+ #kh-titel{font-size:clamp(54px,15vw,70px);margin-top:13px}
+ .kh-zug{display:block;position:relative;width:min(87%,300px);bottom:-3px;right:0;margin:-3px -3px 0 auto}
+ #kh-details,.kh-aktion{grid-template-columns:1fr}
+ #kh-details{padding:0 var(--kh-gap)}
+ .kh-info{padding:19px 0 20px}
+ .kh-info+.kh-info{border-left:0;border-top:1px solid #3a3a39}
+ .kh-info p{margin:8px 0 5px;font-size:22px}
+ #kontakt-karte .kh-info h3 svg{width:17px;height:17px}
+ .kh-info small{font-size:13px}
+ .kh-aktion a{padding:18px var(--kh-gap);font-size:clamp(15px,4.38vw,19px);gap:13px}
+ .kh-aktion small{font-size:10px;margin-bottom:4px}
+ #kontakt-karte .kh-aktion svg{height:20px;width:20px}
+ #kontakt-karte .kh-aktion svg.kh-pfeil{height:16px;width:16px}
+}
+@media(max-width:360px){
+ #kontakt-karte{--kh-gap:17px}
+ .kh-aktion a{gap:9px;font-size:14px}
+ .kh-marke{letter-spacing:.075em;font-size:9px}
+ .kh-info{padding:14px 0}
+ .kh-info p{font-size:19px}
+ #kh-titel{font-size:47px}
+ .kh-zug{width:78%}
+ .kh-aktion a{padding-block:14px}
+}
+@media(min-width:550px) and (max-height:560px){
+ #kontakt-karte{width:min(950px,calc(100vw - 28px));max-height:calc(100dvh - 16px);--kh-gap:clamp(16px,3vw,26px)}
+ .kh-kopf{padding:17px var(--kh-gap) 15px;border-bottom-width:3px}
+ #kh-titel{font-size:clamp(42px,6.6vw,65px);margin-top:7px}
+ .kh-marke,.kh-info h3{font-size:10px;letter-spacing:.09em}
+ .kh-zug{display:block;position:absolute;margin:0;bottom:-4px;width:min(40%,310px);right:10%}
+ #kh-details,.kh-aktion{grid-template-columns:1fr 1fr}
+ #kh-details{padding:14px 0}
+ .kh-info{padding-inline:var(--kh-gap) 12px;padding-block:0}
+ .kh-info+.kh-info{border-left:1px solid #414140;border-top:none}
+ .kh-info p{font-size:clamp(18px,2.8vw,24px);margin:7px 0 5px}
+ .kh-info small{font-size:12px}
+ .kh-aktion a{font-size:clamp(14px,2.1vw,18px);gap:9px;padding:13px var(--kh-gap)}
+ .kh-aktion small{font-size:9px;margin:0 0 3px}
+ #kontakt-karte .kh-aktion svg{width:18px;height:18px}
+ .kh-close{top:4px;right:4px}
+}
+@media(min-width:550px) and (max-width:700px) and (max-height:560px){
+ #kontakt-karte .kh-aktion svg.kh-pfeil{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #kontakt-karte[open]{animation:none}
+ #kontakt-karte *{transition:none}
+}
+
 .navwrap:not(.is-fixed) .hs-nav::after{content:"Testansicht";margin:0 16px 0 auto;color:#a51011;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 #testansicht{width:min(440px,92vw);box-sizing:border-box;border:0;padding:24px;color:#121212;background:#f4f2ee;line-height:1.5}
 #testansicht::backdrop{background:rgb(18 18 18 / .73)}

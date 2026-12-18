@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex">
 <title>Einlieferung – Auktionshaus Hohenstaufen, Göppingen</title>
 <meta name="description" content="Märklin bis ca. 1955, historisches Blechspielzeug, Dampfmaschinen, Nachlässe und Sammlungen einliefern: kostenlose Schätzung im Auktionshaus Hohenstaufen, Göppingen.">
@@ -175,9 +176,87 @@ a{color:#121212}a:hover{color:#C51415}
 .el-steps strong{display:block;font-size:22px;font-weight:600;letter-spacing:-.015em}
 .el-steps li div span{display:block;margin-top:8px;font-size:16px;line-height:1.55;color:#4A463F}
 @media (max-width: 800px){.el-steps{grid-template-columns:1fr}.el-steps li{flex-direction:row;gap:20px}}
+
+/* Einlieferung über das Formular */
+.el-auf{margin:30px 0 0;background:#c51415;color:white;display:inline-flex;align-items:center;justify-content:space-between;font:600 17px 'Inter Tight',sans-serif;gap:46px;padding:0 23px;min-height:56px;border:0;cursor:pointer}
+.el-auf svg,.el-ab svg{height:20px;width:20px;fill:none;stroke:currentColor;stroke-width:1.75}
+#suchen{margin-top:62px}
+.el-dia{background:#fff;font:500 16px 'Inter Tight',sans-serif;color:#121212;width:min(960px,calc(100vw - 48px));padding:0;border:0;margin:auto;max-height:calc(100dvh - 42px);box-shadow:0 18px 68px #0005}
+.el-dia::backdrop{background:rgb(8 8 8/.61);backdrop-filter:blur(4px)}
+.el-dia *{box-sizing:border-box}
+.el-hd{position:relative;background:#121212;color:#fff;padding:33px 44px 30px;border-bottom:4px solid #c51415}
+.el-hd h2{margin:12px 0 0;letter-spacing:-.04em;font:650 clamp(32px,3.8vw,52px)/1.03 'Inter Tight',sans-serif;letter-spacing:-.04em}
+.el-hd h2 span{color:#d61b1a}
+.el-hd div{display:flex;align-items:center;font-size:11px;letter-spacing:.13em;text-transform:uppercase;gap:10px;font-weight:600}
+.el-hd div:before{content:'';width:8px;height:8px;background:#d61b1a}
+.el-zu{position:absolute;top:10px;right:9px;width:44px;height:44px;border:0;background:transparent;color:white;font:300 34px 'Inter Tight',sans-serif;cursor:pointer}
+.el-hd::after{content:'';position:absolute;background:url(bilder/kontakt-dampflok.svg) center bottom / contain no-repeat;bottom:-4px;right:70px;width:280px;aspect-ratio:580/172}
+.el-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px;padding:28px 44px}
+.el-col{display:flex;flex-direction:column;gap:14px}
+.el-col label{display:grid;gap:6px;min-width:0;font:550 15px/1.26 'Inter Tight',sans-serif}
+.el-col input,.el-col textarea{width:100%;margin:0;border:1px solid #bcb8b1;border-radius:0;padding:12px;font:400 16px/1.3 'Inter Tight',sans-serif;background:#fcfbfa;height:44px}
+.el-col textarea{height:119px;resize:vertical}
+.el-col textarea::placeholder{color:#746e65}
+.el-paar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.el-ort,.el-tel{grid-template-columns:31% 1fr}
+.el-col .el-drop{display:flex;justify-content:center;align-items:center;flex-direction:column;flex:1;background:#f6f4f0;border:1px dashed #988e7f;gap:9px;min-height:145px}
+.el-drop svg{width:32px;height:32px;fill:none;stroke:#c51415;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.el-drop strong{font-size:19px;letter-spacing:-.015em}
+.el-drop small,.el-optional{font-size:14px;font-weight:400;color:#5e5a52}
+.el-col h3{margin:0 0 3px;font-size:24px;line-height:1.14;letter-spacing:-.02em}
+.el-end{border-top:1px solid #e1dcd5;margin:0 44px;display:flex;gap:32px;align-items:center;justify-content:space-between;padding:24px 0 29px}
+.el-end label{font-size:14px;line-height:1.45;display:flex;align-items:center;gap:12px}
+.el-end input{flex:none;width:20px;height:20px;margin:0;accent-color:#c51415}
+.el-end a{text-decoration:underline;text-underline-offset:3px}
+.el-ab{color:white;background:#c51415;border:none;font:600 16px 'Inter Tight',sans-serif;min-height:52px;padding:0 22px;display:flex;gap:36px;align-items:center;white-space:nowrap;cursor:pointer}
+@media(max-width:820px){.el-hd::after{display:none}.el-body{grid-template-columns:1fr;padding:22px;gap:28px}.el-hd{padding:24px 22px}.el-end{flex-direction:column;margin:0 22px;gap:18px}.el-ab{justify-content:space-between;width:100%}.el-dia{width:calc(100vw - 22px);max-height:calc(100dvh - 22px)}.el-hd h2{font-size:clamp(25px,7vw,34px)}.el-hd div{font-size:10px}}
+html:has(#einlieferung-dialog[open]){overflow:hidden}
+.el-dia{overscroll-behavior:contain}
+.el-dia form{margin:0}
+.el-dia :focus-visible,.el-auf:focus-visible{outline:2px solid #c51415;outline-offset:3px}
+.el-dia .el-zu:focus-visible{outline-color:white}
+.el-auf:hover,.el-ab:hover{background:#a51011}
+.el-auf{border:0;cursor:pointer;font-family:inherit;text-decoration:none}
+.el-auf:hover{color:white}
+.el-drop{position:relative;text-align:center;padding:14px;gap:6px}
+.el-drop:focus-within,.el-drop.is-over,.el-drop:hover{background:#f9edeb;outline:2px solid #c51415;outline-offset:-2px}
+.el-col .el-drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.el-drop small{max-width:100%;line-height:1.35}
+.el-bilder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.el-bilder:empty,.el-status:empty{display:none}
+.el-bilder figure{position:relative;margin:0;background:#f6f4f0}
+.el-bilder img{display:block;width:100%;height:100px;object-fit:contain}
+.el-bilder button{position:absolute;right:0;top:0;width:44px;height:44px;border:0;color:white;background:#121212df;font-size:23px;cursor:pointer}
+.el-bilder button:hover{background:#c51415}
+.el-ende{padding:0 44px 24px;font-size:14px;line-height:1.42;overflow-wrap:anywhere}
+.el-ende p{margin:0}
+.el-status{font-weight:600}
+.el-status[data-fehler]{color:#a51011}
+.el-ende .el-status:not(:empty){border-left:3px solid currentColor;padding-left:12px;margin-top:8px}
+.el-ab:disabled{background:#696661;cursor:progress}
+.el-end a,.el-ende a{text-underline-offset:3px}
+.el-end{padding-block:20px}
+.el-zu:hover{background:#383836}
+.el-col,.el-paar,.el-body{min-width:0}
+.el-col textarea{min-height:88px}
+.el-hinweis{color:#504e49}
+@media(max-width:820px){
+  .el-ende{padding:0 22px 22px}
+  .el-end{align-items:stretch}
+  .el-body{gap:20px}
+}
+@media(max-width:380px){
+  .el-body{padding:18px 15px}
+  .el-end{margin:0 15px}
+  .el-ende{padding:0 15px 20px}
+  .el-hd{padding-left:15px}
+  .el-hd div{font-size:9px}
+  .el-auf{gap:28px}
+}
 </style>
 <link rel="stylesheet" href="ergaenzungen.css">
 <script src="js/gemeinsam.js" defer></script>
+<script src="js/einlieferung.js" defer></script>
 </head>
 <body>
 <div style="background: #E8E4DC; color: #121212; font-family: 'Inter Tight', system-ui, sans-serif; min-height: 100vh">
@@ -204,6 +283,7 @@ a{color:#121212}a:hover{color:#C51415}
       <span class="ab-kicker">Einlieferung</span>
       <h1 class="ab-h1">Verkaufen Sie mit uns.</h1>
       <p class="ab-lead">Seit 2013 bringen wir Märklin und historisches Blechspielzeug zu den Sammlern, <span>die ihren Wert erkennen – direkt aus Göppingen, der Heimat von Märklin.</span></p>
+      <a class="el-auf" aria-controls="einlieferung-dialog" aria-haspopup="dialog" href="mailto:mail@auktion-hohenstaufen.de?subject=Einlieferung">Einlieferung anfragen<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
 
       <section class="ab-sec" id="suchen" aria-labelledby="el-h1">
         <h2 class="ab-h2" id="el-h1">Was wir suchen.</h2>
@@ -228,7 +308,7 @@ a{color:#121212}a:hover{color:#C51415}
       <section class="ab-sec" aria-labelledby="el-h2">
         <h2 class="ab-h2" id="el-h2">So geht’s.</h2>
         <ol class="el-steps">
-          <li><span class="el-n">1</span><div><strong>Kontakt aufnehmen</strong><span>Schicken Sie uns Fotos und eine kurze Beschreibung per E-Mail – oder rufen Sie uns an.</span></div></li>
+          <li><span class="el-n">1</span><div><strong>Kontakt aufnehmen</strong><span>Beschreiben Sie Ihre Stücke im Formular, ergänzen Sie Fotos oder rufen Sie uns an.</span></div></li>
           <li><span class="el-n">2</span><div><strong>Kostenlose Schätzung</strong><span>Wir begutachten Ihre Objekte und nennen Ihnen eine Einschätzung.</span></div></li>
           <li><span class="el-n">3</span><div><strong>Versteigerung</strong><span>Ihre Objekte erscheinen im Katalog und werden im Saal und online angeboten.</span></div></li>
         </ol>
@@ -237,14 +317,64 @@ a{color:#121212}a:hover{color:#C51415}
       <section class="ab-cta" aria-label="Kontakt für Einlieferungen">
         <div>
           <h2>Kostenlose Schätzung Ihrer Objekte.</h2>
-          <p>info@auktion-hohenstaufen.de · Tel. +49 7161 8083940 · Rosenstrasse 15, 73033 Göppingen</p>
+          <p>mail@auktion-hohenstaufen.de · Tel. <a class="kontakt-telefon" href="tel:+4915774111181">+49 157 74 11 11 81</a> · Rosenstrasse 15, 73033 Göppingen</p>
         </div>
         <div class="ab-btns">
-          <a class="ab-btn red" href="#testansicht">Objekt bewerten lassen</a>
-          <a class="ab-btn ghost" href="#testansicht">Anrufen</a>
+          <a class="ab-btn red" aria-controls="einlieferung-dialog" aria-haspopup="dialog" href="mailto:mail@auktion-hohenstaufen.de?subject=Einlieferung">Objekt bewerten lassen</a>
+          <a class="ab-btn ghost" href="tel:+4915774111181">Anrufen</a>
         </div>
       </section>
     </div>
+    <dialog class="el-dia" id="einlieferung-dialog" aria-labelledby="el-titel">
+      <header class="el-hd">
+        <div>Auktionshaus Hohenstaufen</div>
+        <h2 id="el-titel">Einlieferung anfragen<span>.</span></h2>
+        <button type="button" class="el-zu" aria-label="Formular schließen" autofocus>×</button>
+      </header>
+      <form method="post" enctype="multipart/form-data" data-endpoint="">
+        <div class="el-body">
+          <section class="el-col" aria-labelledby="el-person">
+            <h3 id="el-person">Ihre Kontaktdaten</h3>
+            <div class="el-paar">
+              <label>Vorname *<input name="vorname" autocomplete="given-name" maxlength="80" required></label>
+              <label>Nachname *<input name="nachname" autocomplete="family-name" maxlength="80" required></label>
+            </div>
+            <label>E-Mail-Adresse *<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+            <div class="el-paar el-tel">
+              <label>Vorwahl<input name="vorwahl" type="tel" autocomplete="tel-area-code" maxlength="10"></label>
+              <label>Telefonnummer<input name="telefon" type="tel" autocomplete="tel-local" maxlength="32"></label>
+            </div>
+            <label>Straße und Hausnummer<input name="strasse" autocomplete="address-line1" maxlength="150"></label>
+            <div class="el-paar el-ort">
+              <label>PLZ<input name="plz" autocomplete="postal-code" maxlength="12"></label>
+              <label>Ort<input name="ort" autocomplete="address-level2" maxlength="100"></label>
+            </div>
+            <input hidden name="website" autocomplete="off" tabindex="-1">
+          </section>
+          <section class="el-col" aria-labelledby="el-objekte">
+            <h3 id="el-objekte">Ihre Objekte</h3>
+            <label>Nachricht *<textarea name="nachricht" placeholder="Welche Stücke möchten Sie einliefern?" maxlength="4000" required></textarea></label>
+            <div>Fotos <span class="el-optional">· optional</span></div>
+            <label class="el-drop">
+              <svg aria-hidden="true" viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="1"/><circle cx="11" cy="12" r="2.5"/><path d="m3 24 8-7 5 4 6-7 7 7"/></svg>
+              <strong>Fotos auswählen</strong>
+              <small>oder Bilder hierher ziehen</small>
+              <small>Bis zu 6 Bilder · JPG, PNG oder WebP<br>insgesamt höchstens 10 MB</small>
+              <input type="file" name="fotos[]" accept="image/jpeg,image/png,image/webp" multiple>
+            </label>
+            <div class="el-bilder" aria-live="polite"></div>
+          </section>
+        </div>
+        <div class="el-end">
+          <label><input type="checkbox" name="datenschutz" value="ja" required><span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen. *</span></label>
+          <button type="submit" class="el-ab"><span>Anfrage prüfen</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></button>
+        </div>
+        <div class="el-ende">
+          <p class="el-hinweis">* Pflichtfelder. In der Vorschau bleiben Eingaben und Fotos auf Ihrem Gerät. <a href="mailto:mail@auktion-hohenstaufen.de?subject=Einlieferung">E-Mail schreiben und Fotos selbst anhängen</a></p>
+          <p class="el-status" role="status" tabindex="-1"></p>
+        </div>
+      </form>
+    </dialog>
   </main>
 
   <!-- Footer -->
@@ -255,7 +385,7 @@ a{color:#121212}a:hover{color:#C51415}
           <h2 style="margin: 0; font-size: clamp(30px, 3vw, 40px); line-height: 1.05; font-weight: 600; letter-spacing: -0.03em">Zum Newsletter anmelden.</h2>
           <label for="hs-mail" style="font-size: 14px">Ihre E-Mail-Adresse</label>
           <div style="display: flex; gap: 8px; flex-wrap: wrap">
-            <input id="hs-mail" type="email" placeholder="name@beispiel.de" style="flex: 1 1 220px; min-height: 48px; box-sizing: border-box; padding: 0 18px; border-radius: 999px; font: inherit">
+            <input id="hs-mail" type="email" placeholder="E-Mail-Adresse eingeben" style="flex: 1 1 220px; min-height: 48px; box-sizing: border-box; padding: 0 18px; border-radius: 999px; font: inherit">
             <button type="button" style="min-height: 48px; padding: 0 22px; border-radius: 999px; border: 0; font: inherit; font-weight: 600; cursor: pointer">Anmelden</button>
           </div>
         </form>
@@ -275,8 +405,8 @@ a{color:#121212}a:hover{color:#C51415}
         <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Kontakt</span>
           <span>Rosenstrasse 15<br>73033 Göppingen</span>
-          <span>Tel. +49 7161 8083940<br>Fax +49 7161 21654<br><a href="#testansicht" style="text-underline-offset: 3px">mail@auktion-hohenstaufen.de</a></span>
-          <span class="fuss-hinweis">Mo–Fr 10–17 Uhr</span>
+          <span>Tel. <a class="kontakt-telefon" href="tel:+4915774111181">+49 157 74 11 11 81</a><br><span class="kontakt-fax">Fax +49 7066 18 09 994</span><br><a class="kontakt-mail" href="mailto:mail@auktion-hohenstaufen.de" style="text-underline-offset: 3px">mail@auktion-hohenstaufen.de</a></span>
+          <span class="kontakt-zeiten">Montag bis Freitag<br>10:00 Uhr bis 17:00 Uhr</span>
           <button type="button" data-anfrage aria-haspopup="dialog">Kontaktformular</button>
         </div>
       </div>
@@ -292,7 +422,7 @@ a{color:#121212}a:hover{color:#C51415}
   
 <dialog id="testansicht" aria-labelledby="testtitel" closedby="any">
   <h2 id="testtitel">Testansicht</h2>
-  <p>Hier können Sie die Website ausprobieren. In dieser Vorschau sind Gebote, Bestellungen, Anmeldungen und Kontaktanfragen deaktiviert.</p>
+  <p>In der Vorschau sind Gebote, Bestellungen, Reservierungen und Newsletter-Anmeldungen deaktiviert. Telefon und E-Mail können Sie verwenden.</p>
   <form method="dialog"><button>Schließen</button></form>
 </dialog>
 </footer>
