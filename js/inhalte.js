@@ -1,7 +1,6 @@
 /* Inhalte aus daten/*.json (gepflegt über /verwaltung/) in die Seiten einsetzen.
    - Startseite: Highlights-Bildfolge (#vorschau), Nächste Auktion (vorschau.json),
      Vorschau-Laufband + Bildraster mit Vergrößerung (katalog.json)
-   - top-verkaeufe.html: Laufband „Bereits versteigert“ (ergebnisse.json)
    - journal.html: neue Beiträge oben in der Liste und im Inhaltsverzeichnis */
 (function () {
   'use strict';
@@ -298,20 +297,6 @@
     laufband(track.closest('.hs-lots-wrap'));
   }
 
-  /* ---------- top-verkaeufe.html: Bereits versteigert ---------- */
-  function ergebnisse(d) {
-    var track = document.querySelector('.hs-lots[data-quelle="ergebnisse"]');
-    var lose = ((d && d.lose) || []).filter(function (l) { return l && l.bild; });
-    if (!track || !lose.length) return;
-    laufbandFuellen(track, lose.map(function (l) {
-      return '<figure class="hs-lot"><img src="' + esc(pfad(l.bild)) + '" alt="' + esc(l.alt || l.titel || '') + '" width="840" height="560" loading="lazy" decoding="async">' +
-        '<figcaption><span class="hs-lot-t">' + esc(l.titel || '') + '</span>' +
-        (l.details ? '<span class="hs-lot-d">' + esc(l.details) + '</span>' : '') +
-        '<span class="hs-lot-p"><strong>' + esc(l.zuschlag || '') + '</strong><span>' + (l.datum ? datum(l.datum) : '') + '</span></span></figcaption></figure>';
-    }).join(''));
-    if (d.hinweis) setze('ergebnis_hinweis', d.hinweis);
-  }
-
   /* ---------- Startseite: Vorschau 2027 – Laufband (Bilder mit Bezeichnung) + Raster (alle Bilder) ---------- */
   function katalog(d) {
     var alle = ((d && d.bilder) || []).filter(function (b) { return b && b.bild; });
@@ -491,7 +476,6 @@
 
   if (document.getElementById('vorschau') || document.querySelector('[data-v="auktion_datum"]')) laden('vorschau').then(vorschau).catch(function () {});
   if (document.querySelector('[data-quelle="katalog"]') || document.querySelector('[data-katalog-raster]')) laden('katalog').then(katalog).catch(function () {});
-  if (document.querySelector('[data-quelle="ergebnisse"]')) laden('ergebnisse').then(ergebnisse).catch(function () {});
   if (document.querySelector('main.j-list')) laden('journal').then(journalSeite).catch(function () {});
   if (document.querySelector('.ah-termine')) laden('auktionen').then(termine).catch(function (error) {
     console.error('Die Auktionen konnten nicht angezeigt werden.', error);

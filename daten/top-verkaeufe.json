@@ -1,0 +1,152 @@
+{
+  "jahrgaenge": [
+    {
+      "jahr": 2026,
+      "datum": "17. Januar",
+      "beschreibung": "Musik-Karussell von Märklin, 1903",
+      "preis": "150.000 €",
+      "blaetter": [
+        {
+          "bild": "bilder/top-verkaeufe/2026-1.jpg",
+          "alt": "Die beiden Karussells, der Raddampfer „Rheingold“, eine Straßenbahn und weitere Spielzeuge mit Verkaufspreisen",
+          "breite": 4096,
+          "hoehe": 2896
+        }
+      ]
+    },
+    {
+      "jahr": 2024,
+      "datum": "",
+      "beschreibung": "Schiffsmodell mit zwei Schornsteinen",
+      "preis": "70.000 €",
+      "blaetter": [
+        {
+          "bild": "bilder/top-verkaeufe/2024-1.jpg",
+          "alt": "Modellschiffe, Lokomotiven, Personenwagen und Automobile mit Verkaufspreisen",
+          "breite": 1160,
+          "hoehe": 825
+        }
+      ]
+    },
+    {
+      "jahr": 2023,
+      "datum": "",
+      "beschreibung": "Märklin-Zeppelin",
+      "preis": "100.000 €",
+      "blaetter": [
+        {
+          "bild": "bilder/top-verkaeufe/2023-1.jpg",
+          "alt": "Zeppelin, Flugzeuge, Modelleisenbahnen und Zubehör mit Verkaufspreisen",
+          "breite": 1160,
+          "hoehe": 820
+        }
+      ]
+    },
+    {
+      "jahr": 2020,
+      "datum": "Februar",
+      "beschreibung": "Straßenbahnzug von Märklin",
+      "preis": "92.000 €",
+      "blaetter": [
+        {
+          "bild": "bilder/top-verkaeufe/2020-1.jpg",
+          "alt": "Große Spielzeugauktion mit Straßenbahnzug, Bahnhöfen, Windmühle und weiteren Modellen",
+          "breite": 1160,
+          "hoehe": 798
+        },
+        {
+          "bild": "bilder/top-verkaeufe/2020-2.jpg",
+          "alt": "Dampflokomotive, Hochbahn, Modellschiffe und Eisenbahnzubehör mit Verkaufspreisen",
+          "breite": 1160,
+          "hoehe": 1596
+        }
+      ]
+    },
+    {
+      "jahr": 2019,
+      "datum": "Februar",
+      "beschreibung": "Märklin-Kriegsschiff von 1907",
+      "preis": "406.000 €",
+      "blaetter": [
+        {
+          "bild": "bilder/top-verkaeufe/2019-1.jpg",
+          "alt": "Flugzeug, Schiffe, Lokomotiven und Fahrzeuge mit Verkaufspreisen",
+          "breite": 1160,
+          "hoehe": 1640
+        },
+        {
+          "bild": "bilder/top-verkaeufe/2019-2.jpg",
+          "alt": "Reisebus, Teddybär, Waggons und weitere Spielzeuge mit Verkaufspreisen",
+          "breite": 1160,
+          "hoehe": 1640
+        },
+        {
+          "bild": "bilder/top-verkaeufe/2019-3.jpg",
+          "alt": "Das historische Märklin-Schiff in der Seitenansicht",
+          "breite": 1160,
+          "hoehe": 820
+        }
+      ]
+    },
+    {
+      "jahr": 2018,
+      "datum": "Winterauktion",
+      "beschreibung": "Märklin-Kriegsschiff von 1898",
+      "preis": "114.000 €",
+      "blaetter": [
+        {
+          "bild": "bilder/top-verkaeufe/2018-1.jpg",
+          "alt": "Schiffsmodell, Feuerwehrmagazin, Zeppeline und weiteres Blechspielzeug mit Verkaufspreisen",
+          "breite": 1160,
+          "hoehe": 1640
+        },
+        {
+          "bild": "bilder/top-verkaeufe/2018-2.jpg",
+          "alt": "Kaufmannsladen, Passagierschiff, Eisenbahnen und weitere Sammlerstücke mit Verkaufspreisen",
+          "breite": 1160,
+          "hoehe": 1640
+        }
+      ]
+    },
+    {
+      "jahr": 2017,
+      "datum": "Februar",
+      "beschreibung": "Märklin-Feuerwehrmagazin von 1910",
+      "preis": "204.000 €",
+      "blaetter": [
+        {
+          "bild": "bilder/top-verkaeufe/2017-1.jpg",
+          "alt": "Dampfmaschine, Flugzeug, Eisenbahnwagen und Schiffe mit Verkaufspreisen",
+          "breite": 1160,
+          "hoehe": 1640
+        },
+        {
+          "bild": "bilder/top-verkaeufe/2017-2.jpg",
+          "alt": "Feuerwehrmagazin mit Fahrzeugen und drei Schiffsmodelle mit Verkaufspreisen",
+          "breite": 1160,
+          "hoehe": 1640
+        }
+      ]
+    },
+    {
+      "jahr": 2016,
+      "datum": "5. und 6. Februar",
+      "beschreibung": "Märklin-Fabrikanlage von 1905",
+      "preis": "442.800 €",
+      "blaetter": [
+        {
+          "bild": "bilder/top-verkaeufe/2016-1.jpg",
+          "alt": "Große Fabrikanlage, Schraubendampfer „Jolanda“, Flugzeug und Berglandschaft mit Verkaufspreisen",
+          "breite": 1160,
+          "hoehe": 1627
+        },
+        {
+          "bild": "bilder/top-verkaeufe/2016-2.jpg",
+          "alt": "Lokomotiven, Bahnhöfe, Eisenbahnwagen und Modellschiffe mit Verkaufspreisen",
+          "breite": 1160,
+          "hoehe": 1627
+        }
+      ]
+    }
+  ]
+}

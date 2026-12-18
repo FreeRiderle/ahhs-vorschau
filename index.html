@@ -424,22 +424,8 @@ body:has(.ai-dialog[open]){overflow:hidden}
 
   <section class="s-wrap ah-termine" id="weitere-termine" hidden></section>
 
-  <!-- 3 · Vorschau Auktion 2027: Laufband + Bildraster (daten/katalog.json) -->
-  <section id="vorschau-2027" aria-labelledby="vs-h" style="padding: clamp(96px, 10vw, 140px) 0 0">
-    <div class="s-wrap s-head">
-      <h2 class="s-h2" id="vs-h">Vorschau<br>Auktion 2027.</h2>
-      <span class="s-meta" data-v="katalog_hinweis"></span>
-    </div>
-    <div class="hs-lots-wrap" style="overflow: hidden; padding: 40px 0 32px">
-      <div class="hs-lots" data-quelle="katalog"><!-- wird aus daten/katalog.json gefüllt --></div>
-    </div>
-    <div class="s-wrap">
-      <div class="vg" data-katalog-raster aria-label="Alle Vorschaubilder"><!-- wird aus daten/katalog.json gefüllt --></div>
-    </div>
-  </section>
-
-  <!-- 4 · Auktionsbeschreibung + Bieten -->
-  <section id="bieten" aria-labelledby="ai-h" class="s-wrap" style="padding-top: clamp(96px, 10vw, 140px); padding-bottom: clamp(96px, 10vw, 160px)">
+  <!-- 3 · Auktionsbeschreibung + Bieten -->
+  <section id="bieten" aria-labelledby="ai-h" class="s-wrap" style="padding-top: clamp(96px, 10vw, 140px)">
     <div class="ai">
       <div>
         <span class="s-kick" id="ai-h"><i aria-hidden="true"></i>Informationen zur Auktion</span>
@@ -501,6 +487,20 @@ body:has(.ai-dialog[open]){overflow:hidden}
         </a>
       </div>
     </dialog>
+  </section>
+
+  <!-- 4 · Vorschau Auktion 2027: Laufband + Bildraster (daten/katalog.json) -->
+  <section id="vorschau-2027" aria-labelledby="vs-h" style="padding-block: clamp(96px, 10vw, 140px) clamp(96px, 10vw, 160px)">
+    <div class="s-wrap s-head">
+      <h2 class="s-h2" id="vs-h">Vorschau<br>Auktion 2027.</h2>
+      <span class="s-meta" data-v="katalog_hinweis"></span>
+    </div>
+    <div class="hs-lots-wrap" style="overflow: hidden; padding: 40px 0 32px">
+      <div class="hs-lots" data-quelle="katalog"><!-- wird aus daten/katalog.json gefüllt --></div>
+    </div>
+    <div class="s-wrap">
+      <div class="vg" data-katalog-raster aria-label="Alle Vorschaubilder"><!-- wird aus daten/katalog.json gefüllt --></div>
+    </div>
   </section>
 
   <!-- Footer -->
@@ -573,7 +573,7 @@ function upd(){if(!f)w.style.minHeight=n.offsetHeight+'px';var r=w.getBoundingCl
 var q=false;addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(function(){q=false;upd()})}},{passive:true});addEventListener('resize',upd);addEventListener('load',upd);upd();})();
 /* Menü markiert den Abschnitt, in dem man gerade ist (Start / Auktion / Vorschau 2027) */
 (function(){var links=[].slice.call(document.querySelectorAll('.hs-links a[data-spy]'));if(!links.length)return;
-var map={top:'top',vorschau:'top',auktion:'auktion','vorschau-2027':'vorschau-2027',bieten:'auktion'},secs=['vorschau','auktion','vorschau-2027','bieten'].map(function(i){return document.getElementById(i)}).filter(Boolean),cur='';
+var map={top:'top',vorschau:'top',auktion:'auktion',bieten:'auktion','vorschau-2027':'vorschau-2027'},secs=document.querySelectorAll('#vorschau, #auktion, #bieten, #vorschau-2027'),cur='';
 function upd(){var y=innerHeight*.35,id='top';secs.forEach(function(s){if(s.getBoundingClientRect().top<y)id=map[s.id]});
   if(id===cur)return;cur=id;links.forEach(function(a){if(a.dataset.spy===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 var q=false;addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(function(){q=false;upd()})}},{passive:true});upd();})();

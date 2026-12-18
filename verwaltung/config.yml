@@ -1,0 +1,207 @@
+backend:
+  name: github
+  repo: FreeRiderle/ahhs-vorschau
+  auth_methods: [token]
+  branch: main
+  commit_messages:
+    create: "Inhalt: {{collection}} „{{slug}}“ angelegt"
+    update: "Inhalt: {{collection}} aktualisiert"
+    delete: "Inhalt: {{collection}} „{{slug}}“ gelöscht"
+    uploadMedia: "Bild hochgeladen: {{path}}"
+    deleteMedia: "Bild gelöscht: {{path}}"
+
+site_url: https://freeriderle.github.io/ahhs-vorschau/
+display_url: https://freeriderle.github.io/ahhs-vorschau/
+logo:
+  src: https://freeriderle.github.io/ahhs-vorschau/icon-192.png
+
+media_folder: bilder/uploads
+public_folder: /bilder/uploads
+
+# Hochgeladene Fotos automatisch verkleinern (max. 2000 px) und als WebP speichern
+media_libraries:
+  default:
+    config:
+      max_file_size: 100000000
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2000
+          height: 2000
+
+collections:
+  - name: startseite
+    label: Startseite
+    editor:
+      preview: false
+    files:
+      - name: vorschau
+        label: Nächste Auktion + Highlights (großes Bild oben)
+        file: daten/vorschau.json
+        fields:
+          - { name: hero_kopf, label: Überschrift im großen Bild, widget: string, required: false }
+          - { name: auktion_titel, label: Name der Auktion, widget: string, hint: "z. B. Große Spielzeugauktion" }
+          - { name: auktion_tage, label: Wochentage, widget: string, required: false, hint: "z. B. Freitag & Samstag" }
+          - { name: auktion_datum, label: Datum (wie angezeigt), widget: string, hint: "z. B. 12.–13. März 2027" }
+          - { name: auktion_info, label: Ort / Zusatzzeile, widget: string, required: false, hint: "z. B. Rosenstrasse 15, Göppingen" }
+          - { name: katalog_text, label: Hinweis zum Katalog, widget: string, required: false, hint: "z. B. Erscheint voraussichtlich 4 Wochen vor Auktionsbeginn." }
+          - { name: katalog_pdf, label: Auktionskatalog (PDF), widget: file, required: false, accept: "application/pdf", hint: "Die PDF erscheint im Abschnitt Katalog. Eine Bestellung per E-Mail bleibt möglich." }
+          - name: dokumente
+            label: Weitere PDF-Dateien
+            label_singular: PDF-Datei
+            widget: list
+            required: false
+            summary: "{{fields.titel}}"
+            fields:
+              - { name: titel, label: Bezeichnung, widget: string, hint: "Zum Beispiel Bietauftrag" }
+              - { name: datei, label: PDF-Datei, widget: file, accept: "application/pdf" }
+          - name: objekte
+            label: Objekte in der Bildfolge
+            label_singular: Objekt
+            widget: list
+            min: 1
+            add_to_top: false
+            summary: "{{fields.titel}}"
+            hint: "Reihenfolge per Ziehen ändern. Bilder am besten im Querformat (16:10), mindestens 2000 px breit, Objekt mittig."
+            fields:
+              - { name: bild, label: Bild, widget: image }
+              - { name: titel, label: Bezeichnung, widget: string, hint: "z. B. Elektrolok „Krokodil“" }
+              - { name: details, label: Details, widget: string, required: false, hint: "z. B. Märklin · Spur 1 · um 1930" }
+              - { name: los, label: Los-Nr., widget: string, required: false }
+              - { name: preis, label: Preisangabe, widget: string, required: false, hint: "z. B. Ausruf € 6.500 oder Schätzpreis € 6.000–8.000" }
+              - { name: alt, label: Bildbeschreibung (für Blinde und Google), widget: string, required: false }
+
+      - name: katalog
+        label: Vorschau-Bilder (Laufband + Bildraster)
+        file: daten/katalog.json
+        fields:
+          - { name: hinweis, label: Hinweis über dem Laufband, widget: string, required: false }
+          - name: bilder
+            label: Bilder
+            label_singular: Bild
+            widget: list
+            add_to_top: false
+            summary: "{{fields.titel}} {{fields.alt}}"
+            hint: "Alle Bilder erscheinen im Raster (ohne Text). Bilder mit Bezeichnung laufen zusätzlich im Laufband. Bilder im Querformat 4:3, Objekt freigestellt auf Weiß."
+            fields:
+              - { name: bild, label: Bild, widget: image }
+              - { name: titel, label: Bezeichnung (leer = nur im Raster), widget: string, required: false }
+              - { name: details, label: Details, widget: string, required: false }
+              - { name: los, label: Los-Nr., widget: string, required: false }
+              - { name: preis, label: Ausruf, widget: string, required: false, hint: "z. B. € 6.500" }
+              - { name: alt, label: Bildbeschreibung, widget: string, required: false }
+
+  - name: journal
+    label: Journal
+    editor:
+      preview: false
+    files:
+      - name: beitraege
+        label: Journal-Beiträge
+        file: daten/journal.json
+        fields:
+          - name: beitraege
+            label: Beiträge
+            label_singular: Beitrag
+            widget: list
+            add_to_top: true
+            summary: "{{fields.datum}} – {{fields.titel}}"
+            hint: "Neue Beiträge erscheinen oben im Journal. Die älteren Presseberichte (2013–2019) bleiben unverändert."
+            fields:
+              - { name: titel, label: Überschrift, widget: string }
+              - { name: datum, label: Datum, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+              - { name: rubrik, label: Rubrik, widget: select, options: [Neuigkeit, Vorschau, Ergebnisse, Rekord, Pressemitteilung, Presse, Geschichte], default: Neuigkeit }
+              - { name: quelle, label: Quelle, widget: string, required: false, hint: "z. B. NWZ Göppingen – leer lassen bei eigenen Beiträgen" }
+              - { name: untertitel, label: Unterzeile, widget: string, required: false }
+              - { name: autor, label: Autor, widget: string, required: false }
+              - { name: kurztext, label: Kurztext (Vorspann), widget: text, hint: "2–3 Sätze, erscheint auch auf der Startseite" }
+              - { name: bild, label: Bild, widget: image, required: false }
+              - { name: bild_alt, label: Bildbeschreibung, widget: string, required: false }
+              - { name: bildunterschrift, label: Bildunterschrift / Fotonachweis, widget: string, required: false }
+              - { name: text, label: Text, widget: markdown, buttons: [bold, italic, link, heading-two, bulleted-list], editor_components: [], required: false }
+
+  - name: auktionen
+    label: Auktionen
+    editor:
+      preview: false
+    files:
+      - name: termine
+        label: Weitere Termine und vergangene Auktionen
+        file: daten/auktionen.json
+        fields:
+          - name: auktionen
+            label: Auktionen
+            label_singular: Auktion
+            widget: list
+            required: false
+            add_to_top: true
+            summary: "{{fields.datum}} – {{fields.titel}}"
+            hint: "Die nächste Hauptauktion bearbeiten Sie unter Startseite. Weitere Termine erscheinen unter der Hauptauktion, vergangene unter Top Verkäufe."
+            fields:
+              - { name: titel, label: Auktionstitel, widget: string }
+              - { name: datum, label: Datum, widget: string, hint: "Zum Beispiel 12. bis 13. März 2027" }
+              - { name: status, label: Anzeige, widget: select, options: [Vorschau, Vergangen], default: Vorschau }
+              - { name: info, label: Ort und Beschreibung, widget: text, required: false }
+              - { name: katalog, label: Katalog (PDF), widget: file, accept: "application/pdf", required: false }
+              - { name: ergebnisse, label: Ergebnisliste (PDF), widget: file, accept: "application/pdf", required: false }
+              - name: lose
+                label: Objekte und Preise
+                label_singular: Objekt
+                widget: list
+                required: false
+                summary: "{{fields.titel}} – {{fields.preis}}"
+                hint: "Für einzelne Ausrufpreise oder Zuschläge dieser Auktion."
+                fields:
+                  - { name: titel, label: Bezeichnung, widget: string }
+                  - { name: bild, label: Bild, widget: image, required: false }
+                  - { name: los, label: Los-Nr., widget: string, required: false }
+                  - { name: preis, label: Ausruf oder Zuschlag, widget: string, required: false, hint: "Zum Beispiel 4.500 €" }
+
+  - name: top-verkaeufe
+    label: Top Verkäufe
+    media_folder: /bilder/top-verkaeufe
+    public_folder: /bilder/top-verkaeufe
+    editor:
+      preview: false
+    files:
+      - name: jahrgaenge
+        label: Jahresarchiv
+        file: daten/top-verkaeufe.json
+        fields:
+          - name: jahrgaenge
+            label: Jahrgänge
+            label_singular: Jahrgang
+            widget: list
+            min: 1
+            add_to_top: true
+            summary: "{{fields.jahr}} – {{fields.beschreibung}}"
+            hint: "Legen Sie jedes Jahr einmal an. Die Website zeigt den neuesten Jahrgang zuerst."
+            fields:
+              - { name: jahr, label: Jahr, widget: number, value_type: int, min: 1000, max: 9999 }
+              - { name: datum, label: Datum oder Anlass, widget: string, required: false, hint: "Zum Beispiel 17. Januar oder Winterauktion" }
+              - { name: beschreibung, label: Hervorgehobener Verkauf, widget: string, hint: "Zum Beispiel Musik-Karussell von Märklin, 1903" }
+              - { name: preis, label: Verkaufspreis, widget: string, hint: "Zum Beispiel 150.000 €" }
+              - name: blaetter
+                label: Originalblätter
+                label_singular: Originalblatt
+                widget: list
+                min: 1
+                add_to_top: false
+                summary: "{{fields.alt}}"
+                hint: "Fügen Sie für jedes Blatt ein Bild hinzu. Die Reihenfolge lässt sich durch Ziehen ändern."
+                fields:
+                  - name: bild
+                    label: Originalbild
+                    widget: image
+                    accept: "image/jpeg,image/png,image/webp,image/avif"
+                    choose_url: false
+                    hint: "Laden Sie hier das vollständige Original als JPG, PNG, WebP oder AVIF hoch."
+                    media_libraries:
+                      default:
+                        config:
+                          transformations: {}
+                  - { name: alt, label: Bildbeschreibung, widget: string, hint: "Welche Objekte sind auf dem Blatt zu sehen?" }
+                  - { name: breite, widget: hidden, default: 0 }
+                  - { name: hoehe, widget: hidden, default: 0 }
