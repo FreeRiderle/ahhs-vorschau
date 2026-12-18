@@ -131,8 +131,6 @@ footer#kontakt { background: var(--logo-grau); color: #121212 }
   resize: vertical;
 }
 .anfrage :focus-visible { outline: 2px solid #c51415; outline-offset: 1px }
-.anfrage p { color: #4a463f; font-size: 14px; margin: 0; overflow-wrap: anywhere }
-.anfrage p a { color: inherit }
 .anfrage button[type=submit] {
   display: flex; align-items: center; justify-content: space-between;
   min-height: 50px; padding: 0 22px; background: #121212; color: white; font-weight: 600;

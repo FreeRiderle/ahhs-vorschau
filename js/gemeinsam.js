@@ -1,6 +1,7 @@
 (() => {
   'use strict';
-  const email = 'mail@auktion-hohenstaufen.de';
+  const mailDomain = 'auktion-hohenstaufen.de';
+  const email = 'mail@' + mailDomain;
   const footer = document.getElementById('kontakt');
   if (!footer) return;
 
@@ -82,8 +83,8 @@
   }
 
   // Die Website übergibt nur einen Entwurf. Gesendet wird im E-Mail-Programm.
-  function entwurf(betreff, nachricht) {
-    const url = 'mailto:' + email + '?subject=' + encodeURIComponent(betreff)
+  function entwurf(empfaenger, betreff, nachricht) {
+    const url = 'mailto:' + empfaenger + '?subject=' + encodeURIComponent(betreff)
       + '&body=' + encodeURIComponent(nachricht.replace(/\r?\n/g, '\r\n'));
     window.location.href = url;
   }
@@ -99,7 +100,7 @@
       hinweis.showModal();
       return;
     }
-    entwurf('Anmeldung zum Newsletter', 'Guten Tag,\n\nbitte nehmen Sie die E-Mail-Adresse '
+    entwurf(email, 'Anmeldung zum Newsletter', 'Guten Tag,\n\nbitte nehmen Sie die E-Mail-Adresse '
       + adresse.value.trim() + ' in Ihren Newsletter-Verteiler auf.\n\nVielen Dank!');
   });
 
@@ -112,8 +113,6 @@
     + '<label>Ihre E-Mail-Adresse<input type="email" autocomplete="email" name="email" maxlength="180" required></label>'
     + '<label>Betreff<input name="betreff" required maxlength="100" value="Anfrage zur Auktion"></label>'
     + '<label>Ihre Nachricht<textarea rows="5" name="nachricht" maxlength="1200" required></textarea></label>'
-    + '<p>Ihr E-Mail-Programm öffnet einen Entwurf an <a href="mailto:' + email + '">' + email
-    + '</a>. Dort können Sie Anhänge ergänzen und die Nachricht selbst absenden.</p>'
     + '<button type="submit">E-Mail öffnen <span aria-hidden="true">→</span></button>'
     + '</form>';
   footer.appendChild(dialog);
@@ -122,7 +121,8 @@
   dialog.addEventListener('submit', event => {
     event.preventDefault();
     const data = new FormData(event.target);
-    entwurf(data.get('betreff').trim(), data.get('nachricht').trim()
+    // Nur dieses Formular adressiert das Info-Postfach im Mailprogramm.
+    entwurf('info@' + mailDomain, data.get('betreff').trim(), data.get('nachricht').trim()
       + '\n\n' + data.get('name').trim() + '\n' + data.get('email').trim());
   });
 
