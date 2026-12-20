@@ -1,5 +1,5 @@
 /* Nur der Bildeditor des Vorschaukatalogs erhält die Ansichtsumschaltung. */
-.bildansicht {
+.bildansicht, .bildauswahl {
   display: flex;
   align-items: center;
   gap: 2px;
@@ -8,7 +8,7 @@
   background: var(--sui-control-background-color);
   margin-inline-start: auto;
 }
-.bildansicht button {
+.bildansicht button, .bildauswahl button {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -25,9 +25,46 @@
   white-space: nowrap;
 }
 .bildansicht button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6 }
-.bildansicht button:hover { background: var(--sui-selected-background-color) }
+.bildansicht button:hover, .bildauswahl button:hover { background: var(--sui-selected-background-color) }
 .bildansicht button:is([aria-pressed=true],[data-zurueck]) { background: var(--sui-primary-accent-color); color: white }
-.bildansicht button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px }
+.bildansicht button:focus-visible, .bildauswahl button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px }
+.bildauswahl[hidden], .bildwahl[hidden], :is(.field:not(.bildmatrix),.bilddetails) .bildwahl { display: none !important }
+.bildauswahl:not([hidden]) + .bildansicht { margin-inline-start: 4px }
+.bildauswahl span { padding-inline: 8px; font-size: 13px; white-space: nowrap }
+.bildauswahl button { font-size: 20px; padding-inline: 9px; line-height: 1 }
+.bildmatrix .toolbar.top:has(.bildauswahl:not([hidden])) { flex-wrap: wrap; height: auto; row-gap: 4px }
+.bildmatrix .bildwahl {
+  position: absolute;
+  z-index: 1;
+  top: 7px;
+  right: 7px;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  margin: 0;
+  accent-color: var(--sui-primary-accent-color);
+  box-shadow: 0 0 0 2px white;
+  border-radius: 3px;
+  color-scheme: light;
+  appearance: auto;
+}
+.bildmatrix:not(.bilddetails) .item-wrapper { position: relative }
+.bildmatrix:not(.bilddetails) .gewaehlt .item { border-color: var(--sui-primary-accent-color-text); box-shadow: 0 0 0 1px var(--sui-primary-accent-color-text) }
+.bildmatrix .wird-gezogen .item { opacity: .48 }
+.bildmatrix [data-einfuegen]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: 4px;
+  background: var(--sui-primary-accent-color-text);
+  border-radius: 3px;
+  pointer-events: none;
+}
+.bildmatrix [data-einfuegen="vor"]::before { left: -7px }
+.bildmatrix [data-einfuegen="nach"]::before { right: -7px }
+.bildmatrix .summary[draggable=true] { user-select: none; cursor: grab }
+.bildmatrix .summary[draggable=true] img { pointer-events: none }
+.bildmatrix .summary[draggable=true]:active { cursor: grabbing }
 .bildansicht [data-zurueck], .bilddetails .bildansicht [data-ansicht],
 .bildmatrix .toolbar.top .actions, .bilddetails .toolbar.bottom,
 .bilddetails .item-list > .item-wrapper:not(.bearbeiten),
@@ -95,6 +132,11 @@
 }
 @media (max-width: 680px) {
   .bildansicht button { min-height: 38px; padding-inline: 9px }
+  .bildauswahl button { min-height: 38px }
+  .bildauswahl:not([hidden]) { order: 1; margin-inline-start: auto }
+  .bildauswahl:not([hidden]) + .bildansicht { margin-inline-start: auto }
+  .bildmatrix [data-einfuegen="vor"]::before { left: -5px }
+  .bildmatrix [data-einfuegen="nach"]::before { right: -5px }
   .bildansicht button svg { display: none }
   .bildmatrix:not(.bilddetails) .item-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px }
   [data-key-path="bilder"] .toolbar.top:has(.bildansicht) { flex-wrap: wrap; height: auto; row-gap: 4px; padding-block: 6px }

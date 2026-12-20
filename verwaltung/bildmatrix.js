@@ -5,8 +5,156 @@
   const schluessel = 'ahhs.vorschaubilder.ansicht';
   const feld = '[data-key-path="bilder"][data-field-type="list"]';
   const schalter = '.header .start button[aria-controls][aria-expanded]';
-  let ansicht = 'liste', werkzeuge, offen, frame;
+  let ansicht = 'liste', werkzeuge, offen, frame, auswahlAktualisieren;
   try { if (localStorage.getItem(schluessel) === 'matrix') ansicht = 'matrix'; } catch (_) {}
+
+  function sortierung(bilder, wahl) {
+    let auswahl = new Set(), anzahl = 0, zug, marke;
+    const leiste = document.createElement('div');
+    leiste.className = 'bildauswahl';
+    leiste.hidden = true;
+    leiste.innerHTML =
+      '<span role="status"></span>' +
+      '<button type="button" aria-label="Auswahl nach vorne verschieben" title="Auswahl nach vorne verschieben" data-schritt="-1">←</button>' +
+      '<button type="button" aria-label="Auswahl nach hinten verschieben" title="Auswahl nach hinten verschieben" data-schritt="1">→</button>' +
+      '<button type="button" aria-label="Auswahl aufheben" title="Auswahl aufheben" data-leeren>×</button>';
+    wahl.before(leiste);
+    const status = leiste.querySelector('span');
+    const liste = () => bilder.querySelector('.item-list');
+    const kacheln = () => Array.from(liste()?.children || []);
+
+    function anzeigen() {
+      const raster = liste();
+      const aktiv = bilder.classList.contains('bildmatrix') && !!raster?.ahhsSortieren;
+      const felder = kacheln();
+      if (!aktiv || felder.length !== anzahl) auswahl.clear();
+      anzahl = felder.length;
+      leiste.hidden = !auswahl.size || bilder.classList.contains('bilddetails');
+      const text = auswahl.size + ' gewählt';
+      if (status.textContent !== text) status.textContent = text;
+      if (!aktiv || bilder.classList.contains('bilddetails')) return;
+      felder.forEach((feld, i) => {
+        const zusammenfassung = feld.querySelector('.item-body > .summary');
+        if (!zusammenfassung) return; // Sveltia lädt entfernte Zeilen beim Scrollen nach.
+        zusammenfassung.draggable = anzahl > 1;
+        const kachel = feld.querySelector('.item');
+        let box = kachel.querySelector('.bildwahl');
+        if (!box) {
+          box = document.createElement('input');
+          box.type = 'checkbox';
+          box.className = 'bildwahl';
+          kachel.append(box);
+        }
+        box.setAttribute('aria-label', 'Bild ' + (i + 1) + ' auswählen');
+        box.checked = auswahl.has(i);
+        box.hidden = anzahl < 2;
+        feld.classList.toggle('gewaehlt', box.checked);
+      });
+    }
+
+    bilder.addEventListener('change', e => {
+      if (!e.target.matches('.bildwahl')) return;
+      const index = kacheln().indexOf(e.target.closest('.item-wrapper'));
+      if (e.target.checked) auswahl.add(index);
+      else auswahl.delete(index);
+      anzeigen();
+    });
+
+    // Eine einzige Änderung im CMS, auch bei einer nicht zusammenhängenden Auswahl.
+    function anwenden(folge) {
+      if (folge.every((quelle, ziel) => quelle === ziel)) return;
+      if (!liste()?.ahhsSortieren?.(folge)) return;
+      auswahl = new Set(folge.map((quelle, ziel) => auswahl.has(quelle) ? ziel : -1).filter(i => i >= 0));
+      planen();
+    }
+
+    leiste.addEventListener('click', e => {
+      const taste = e.target.closest('button');
+      if (!taste) return;
+      if (taste.hasAttribute('data-leeren')) {
+        auswahl.clear();
+        anzeigen();
+        return;
+      }
+      const schritt = Number(taste.dataset.schritt);
+      const folge = kacheln().map((_, i) => i);
+      // Auf Touchgeräten und per Tastatur um jeweils einen Platz verschieben.
+      for (let i = schritt < 0 ? 1 : folge.length - 2; i >= 0 && i < folge.length; i -= schritt) {
+        const j = i + schritt;
+        if (auswahl.has(folge[i]) && !auswahl.has(folge[j])) [folge[i], folge[j]] = [folge[j], folge[i]];
+      }
+      anwenden(folge);
+    });
+
+    function beenden() {
+      marke?.removeAttribute('data-einfuegen');
+      marke = zug = null;
+      bilder.querySelectorAll('.wird-gezogen').forEach(el => el.classList.remove('wird-gezogen'));
+    }
+
+    bilder.addEventListener('dragstart', e => {
+      if (!bilder.classList.contains('bildmatrix') || !e.target.closest('.item-body > .summary')) return;
+      const felder = kacheln();
+      const index = felder.indexOf(e.target.closest('.item-wrapper'));
+      if (index < 0 || !e.dataTransfer) return;
+      e.stopPropagation();
+      zug = auswahl.has(index) ? new Set(auswahl) : new Set([index]);
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('application/x-ahhs-bild', String(index));
+      zug.forEach(i => felder[i].classList.add('wird-gezogen'));
+    }, true);
+
+    function ziel(e) {
+      const raster = liste();
+      let feld = e.target.closest('.item-wrapper');
+      // Auch die Lücken zwischen den Fotos und das freie Ende der letzten Zeile
+      // sind gültige Ziele. Die Einfügemarke folgt der nächsten Kante.
+      if (e.target === raster) {
+        let abstand = Infinity;
+        for (const kandidat of raster.children) {
+          const r = kandidat.getBoundingClientRect();
+          const distanz = Math.max(0, r.left - e.clientX, e.clientX - r.right) +
+            Math.max(0, r.top - e.clientY, e.clientY - r.bottom);
+          if (distanz < abstand) {
+            abstand = distanz;
+            feld = kandidat;
+          }
+        }
+      }
+      if (!feld || feld.parentElement !== raster) {
+        marke?.removeAttribute('data-einfuegen');
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      const rect = feld.getBoundingClientRect();
+      const danach = e.clientX >= rect.left + rect.width / 2;
+      if (marke !== feld) marke?.removeAttribute('data-einfuegen');
+      marke = feld;
+      feld.dataset.einfuegen = danach ? 'nach' : 'vor';
+      return e.type === 'drop' ? kacheln().indexOf(feld) + Number(danach) : true;
+    }
+
+    bilder.addEventListener('dragover', e => {
+      if (zug && ziel(e) !== undefined) e.dataTransfer.dropEffect = 'move';
+    }, true);
+    bilder.addEventListener('drop', e => {
+      if (!zug) return;
+      const stelle = ziel(e);
+      const reihenfolge = kacheln().map((_, i) => i);
+      if (stelle !== undefined && reihenfolge.length === anzahl) {
+        const rest = i => !zug.has(i);
+        anwenden([
+          ...reihenfolge.slice(0, stelle).filter(rest),
+          ...reihenfolge.filter(i => zug.has(i)),
+          ...reihenfolge.slice(stelle).filter(rest)
+        ]);
+      }
+      beenden();
+    }, true);
+    bilder.addEventListener('dragend', beenden, true);
+    return anzeigen;
+  }
 
   function einrichten(bilder, leiste) {
     const aktionen = leiste.querySelector('.actions');
@@ -23,6 +171,7 @@
       '<button type="button" data-zurueck>← Zur Matrix</button>';
     leiste.insertBefore(wahl, aktionen);
     werkzeuge = wahl;
+    auswahlAktualisieren = sortierung(bilder, wahl);
     offen = null;
 
     function wechseln(wert) {
@@ -35,6 +184,7 @@
       if (matrix) zuklappen.click();
       else if (offen) offen.classList.remove('bearbeiten');
       offen = null;
+      planen();
     }
 
     wahl.addEventListener('click', e => {
@@ -66,6 +216,7 @@
     const leiste = bilder?.querySelector('.toolbar.top');
     if (!leiste) return;
     if (!leiste.contains(werkzeuge)) einrichten(bilder, leiste);
+    auswahlAktualisieren?.();
     if (!bilder.classList.contains('bildmatrix')) return;
 
     // Sveltia erzeugt Listeneinträge erst beim Scrollen und ersetzt sie nach dem Speichern.
@@ -75,6 +226,7 @@
     vorher?.classList.remove('bearbeiten');
     offen = neu;
     bilder.classList.toggle('bilddetails', !!neu);
+    auswahlAktualisieren?.();
     if (neu) {
       neu.classList.add('bearbeiten');
       bilder.scrollIntoView({ block: 'start' });
