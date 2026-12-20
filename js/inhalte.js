@@ -394,7 +394,6 @@
       }).join('');
       rasterSeiten(raster);
       zoomGruppe(raster, alle);
-      if (location.hash === '#bildergalerie') raster.closest('.vg-gallery').scrollIntoView({ behavior: 'instant' });
     }
   }
 
@@ -549,10 +548,29 @@
     }
   }
 
-  if (document.getElementById('vorschau') || document.querySelector('[data-v="auktion_datum"]')) laden('vorschau').then(vorschau).catch(function () {});
-  if (document.querySelector('[data-quelle="katalog"]') || document.querySelector('[data-katalog-raster]')) laden('katalog').then(katalog).catch(function () {});
+  var aufbau = [];
+  if (document.getElementById('vorschau') || document.querySelector('[data-v="auktion_datum"]')) aufbau.push(laden('vorschau').then(vorschau).catch(function () {}));
+  if (document.querySelector('[data-quelle="katalog"]') || document.querySelector('[data-katalog-raster]')) aufbau.push(laden('katalog').then(katalog).catch(function () {}));
   if (document.querySelector('main.j-list')) laden('journal').then(journalSeite).catch(function () {});
-  if (document.querySelector('.ah-termine')) laden('auktionen').then(termine).catch(function (error) {
+  if (document.querySelector('.ah-termine')) aufbau.push(laden('auktionen').then(termine).catch(function (error) {
     console.error('Die Auktionen konnten nicht angezeigt werden.', error);
-  });
+  }));
+  // Erst nach dem Aufbau der darüberliegenden Abschnitte steht das Sprungziel fest.
+  if (location.hash === '#bildergalerie' && document.getElementById('bildergalerie')) {
+    var navigiert = false;
+    function abbrechen() { navigiert = true; }
+    var aktionen = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    aktionen.forEach(function (name) { window.addEventListener(name, abbrechen, { passive: true }); });
+    if (document.readyState !== 'complete') aufbau.push(new Promise(function (fertig) {
+      window.addEventListener('load', fertig, { once: true });
+    }));
+    Promise.all(aufbau).then(function () { return document.fonts.ready; }).then(function () {
+      requestAnimationFrame(function () {
+        aktionen.forEach(function (name) { window.removeEventListener(name, abbrechen); });
+        if (!navigiert && location.hash === '#bildergalerie') {
+          document.getElementById('bildergalerie').scrollIntoView({ behavior: 'instant' });
+        }
+      });
+    });
+  }
 })();
