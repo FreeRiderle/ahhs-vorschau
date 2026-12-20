@@ -5,6 +5,10 @@
   const form = dialog.querySelector('form');
   const eingabe = form.querySelector('input[type=file]');
   const ablage = form.querySelector('.el-drop');
+  const fotofehler = document.createElement('small');
+  fotofehler.className = 'el-fotofehler';
+  fotofehler.setAttribute('role', 'alert');
+  ablage.append(fotofehler);
   const galerie = form.querySelector('.el-bilder');
   const status = form.querySelector('.el-status');
   const senden = form.querySelector('[type=submit]');
@@ -39,6 +43,7 @@
   form.addEventListener('input', () => meldung(''));
 
   function entfernen(foto) {
+    fotofehler.textContent = '';
     URL.revokeObjectURL(foto.url);
     foto.element.remove();
     fotos.splice(fotos.indexOf(foto), 1);
@@ -67,8 +72,15 @@
   async function hinzufuegen(dateien) {
     if (beschaeftigt || !dateien.length) return;
     const alle = [...fotos.map(f => f.datei), ...dateien];
-    if (alle.length > 6 || alle.reduce((summe, datei) => summe + datei.size, 0) > 10 * 1024 * 1024) {
-      meldung('Bitte wählen Sie bis zu 6 Fotos mit insgesamt höchstens 10 MB aus.', true);
+    const fehler = [];
+    if (alle.length > 25) fehler.push('Sie haben ' + alle.length + ' Fotos ausgewählt. Höchstens 25 Fotos sind möglich.');
+    if (alle.reduce((summe, datei) => summe + datei.size, 0) > 15 * 1024 * 1024)
+      fehler.push('Die Fotos überschreiten zusammen 15 MB. Bitte wählen Sie kleinere Dateien.');
+    fotofehler.textContent = '';
+    meldung('');
+    if (fehler.length) {
+      fotofehler.textContent = fehler.join(' ') + (fotos.length ? ' Ihre bisherige Auswahl bleibt erhalten.' : '');
+      fotofehler.scrollIntoView({block:'nearest'});
       return;
     }
     beschaeftigt = true;
@@ -83,7 +95,6 @@
         try { await bild.decode(); } finally { URL.revokeObjectURL(bild.src); }
       }
       dateien.forEach(anzeigen);
-      meldung('');
     } catch {
       meldung('Die neue Auswahl enthält ein ungültiges Bild. Bitte verwenden Sie JPG, PNG oder WebP.', true);
     } finally {
@@ -111,6 +122,7 @@
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (beschaeftigt) return;
+    fotofehler.textContent = '';
     for (const feld of form.querySelectorAll('input[required]:not([type=checkbox]),textarea[required]')) {
       if (!feld.value.trim()) {
         meldung('Bitte füllen Sie die mit * markierten Felder aus.', true);
