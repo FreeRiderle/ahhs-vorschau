@@ -138,12 +138,47 @@
 }
 .bildmatrix .item-body > .summary .truncated-text {
   margin: 4px 10px 9px;
-  min-height: 36px;
+  min-height: 0;
   line-height: 18px;
   font-size: 13px;
   overflow-wrap: anywhere;
   white-space: normal;
   -webkit-line-clamp: 2 !important;
+}
+.laufbildzeile { display: none }
+.bildmatrix:not(.bilddetails) .laufbildzeile {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  min-height: 38px;
+  margin-top: auto;
+  border-top: 1px solid var(--sui-control-background-color);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  user-select: none;
+}
+.bildmatrix .laufbildwahl {
+  appearance: auto;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--sui-primary-accent-color);
+  cursor: inherit;
+}
+.bildmatrix .laufbildzeile:has(:checked) {
+  background: color-mix(in srgb, var(--sui-primary-accent-color) 20%, transparent);
+  color: var(--sui-primary-accent-color-text);
+  font-weight: 700;
+}
+.bildmatrix .laufbildzeile:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: -2px }
+.bildmatrix .laufbildzeile:has(:disabled) { cursor: default }
+@media (pointer: coarse) {
+  .bildmatrix:not(.bilddetails) .laufbildzeile { min-height: 44px }
 }
 @media (max-width: 680px) {
   .bildansicht button { min-height: 38px; padding-inline: 9px }

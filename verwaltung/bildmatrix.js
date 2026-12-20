@@ -31,6 +31,23 @@
     if (wert.textContent !== nummer) wert.textContent = nummer;
   }
 
+  function laufbildAnzeigen(kachel, raster, index) {
+    if (!raster.ahhsLaufbild) return;
+    let eingabe = kachel.querySelector('.laufbildwahl');
+    if (!eingabe) {
+      // Eigenes Bedienelement außerhalb des anklickbaren und ziehbaren Fotos.
+      const zeile = document.createElement('label');
+      zeile.className = 'laufbildzeile';
+      zeile.innerHTML = '<input class="laufbildwahl" type="checkbox"> Laufbild';
+      eingabe = zeile.querySelector('input');
+      kachel.append(zeile);
+    }
+    const objekt = kachel.querySelector('.objektnummer')?.textContent;
+    eingabe.setAttribute('aria-label', 'Laufbild für ' + (objekt ? 'Objekt ' + objekt : 'Bild ' + (index + 1)));
+    eingabe.checked = raster.ahhsLaufbild(index);
+    eingabe.disabled = raster.ahhsNurLesen();
+  }
+
   function sortierung(bilder, wahl) {
     let auswahl = new Set(), anzahl = 0, zug, marke;
     const leiste = document.createElement('div');
@@ -62,6 +79,7 @@
         objektAnzeigen(zusammenfassung, raster.ahhsBildpfad(i));
         zusammenfassung.draggable = anzahl > 1;
         const kachel = feld.querySelector('.item');
+        laufbildAnzeigen(kachel, raster, i);
         let box = kachel.querySelector('.bildwahl');
         if (!box) {
           box = document.createElement('input');
@@ -77,6 +95,12 @@
     }
 
     bilder.addEventListener('change', e => {
+      if (e.target.matches('.laufbildwahl')) {
+        const index = kacheln().indexOf(e.target.closest('.item-wrapper'));
+        liste().ahhsLaufbildSetzen(index, e.target.checked);
+        planen();
+        return;
+      }
       if (!e.target.matches('.bildwahl')) return;
       const index = kacheln().indexOf(e.target.closest('.item-wrapper'));
       if (e.target.checked) auswahl.add(index);
