@@ -87,7 +87,7 @@ collections:
             add_to_top: false
             summary: "{{fields.titel}} {{fields.alt}}"
             thumbnail: bild
-            hint: "Alle Bilder erscheinen in der Galerie. In der Matrix wählst du unten auf jeder Kachel mit „Laufbild“ die Fotos für das obere Laufband aus. Das Häkchen oben rechts dient zum Sortieren. Empfohlen wird das Querformat 4:3 mit weißem Hintergrund."
+            hint: "Alle Bilder erscheinen in der Galerie. In der Matrix kannst du mit „Mehrere Bilder hinzufügen“ ganze Bildgruppen auswählen. Jedes Foto bekommt eine eigene Kachel. Unten wählst du „Laufbild“ für das obere Band. Das Häkchen oben rechts dient zum Sortieren. Empfohlen wird das Querformat 4:3 mit weißem Hintergrund."
             fields:
               - { name: bild, label: Bild, widget: image }
               - { name: laufbild, label: Laufbild, widget: boolean, default: false, required: false, hint: "Dieses Bild zusätzlich im oberen Laufband zeigen. Die Bezeichnung ist optional." }

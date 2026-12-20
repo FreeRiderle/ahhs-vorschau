@@ -1,4 +1,43 @@
 /* Bildauswahl für Vorschaubilder und große Highlights. */
+.bildimport { display: none }
+.bildmatrix:not(.bilddetails) .toolbar.top:has(.bildimport) { flex-wrap: wrap; height: auto; row-gap: 6px }
+.bildmatrix:not(.bilddetails) .bildimport {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  min-width: 0;
+  margin-inline-start: 12px;
+}
+.bildimport button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--sui-primary-accent-color);
+  color: white;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bildimport button span { font-size: 20px; font-weight: 400; line-height: 1 }
+.bildimport button:hover { filter: brightness(1.1) }
+.bildimport button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px }
+.bildimport button:disabled { opacity: .65; cursor: default }
+.bildimport [role=status] { font-size: 13px; overflow-wrap: anywhere; max-height: 4.5em; overflow-y: auto }
+.bildimport [role=status]:empty { display: none }
+@media (pointer: coarse) {
+  .bildimport button { min-height: 44px }
+}
+@media (max-width: 760px) {
+  .bildmatrix:not(.bilddetails) .bildimport { order: 2; flex-basis: 100%; margin-inline-start: 0 }
+  .bildimport button { width: 100% }
+}
 .bildansicht, .bildauswahl {
   display: flex;
   align-items: center;

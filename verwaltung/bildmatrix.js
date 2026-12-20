@@ -204,11 +204,62 @@
     return anzeigen;
   }
 
+  function mehrfachUpload(raster, leiste) {
+    const gruppe = document.createElement('div');
+    gruppe.className = 'bildimport';
+    gruppe.innerHTML =
+      '<button type="button"><span aria-hidden="true">+</span> Mehrere Bilder hinzufügen</button>' +
+      '<input type="file" multiple hidden accept="image/jpeg,image/png,image/webp,image/avif,image/gif,.heic,.heif">' +
+      '<span role="status" aria-live="polite"></span>';
+    leiste.querySelector('.label').after(gruppe);
+    const taste = gruppe.querySelector('button');
+    const eingabe = gruppe.querySelector('input');
+    const status = gruppe.querySelector('[role=status]');
+    taste.disabled = raster.ahhsNurLesen();
+    taste.addEventListener('click', () => eingabe.click());
+    eingabe.addEventListener('change', async () => {
+      const dateien = Array.from(eingabe.files);
+      eingabe.value = '';
+      if (!dateien.length || taste.disabled) return;
+      const stapel = raster.ahhsBildimport();
+      if (!stapel) {
+        status.textContent = 'In dieser Ansicht können gerade keine Bilder hinzugefügt werden.';
+        return;
+      }
+      taste.disabled = true;
+      const pfade = [], fehler = [];
+      try {
+        // Nacheinander verarbeiten, damit die Reihenfolge erhalten bleibt und
+        // der Browser nicht alle hochauflösenden Fotos gleichzeitig entpackt.
+        for (const [index, datei] of dateien.entries()) {
+          if (!raster.isConnected) return;
+          status.textContent = 'Bild ' + (index + 1) + ' von ' + dateien.length + ' wird vorbereitet …';
+          try {
+            const { value } = await stapel.load(datei);
+            if (value) pfade.push(value);
+            else fehler.push(datei.name);
+          } catch (_) {
+            fehler.push(datei.name);
+          }
+        }
+        if (pfade.length && !stapel.append(pfade)) {
+          status.textContent = 'Die Bilder konnten nicht übernommen werden. Bitte erneut auswählen.';
+          return;
+        }
+        const erfolg = pfade.length === 1 ? '1 Bild hinzugefügt.' : pfade.length + ' Bilder hinzugefügt.';
+        status.textContent = (pfade.length ? erfolg + ' Bitte speichern.' : '') +
+          (fehler.length ? ' Nicht übernommen: ' + fehler.join(', ') : '');
+        planen();
+      } finally {
+        if (raster.isConnected) taste.disabled = raster.ahhsNurLesen();
+      }
+    });
+  }
+
   function einrichten(bilder, leiste, eintrag) {
     const aktionen = leiste.querySelector('.actions');
-    const tasten = aktionen?.querySelectorAll('button');
-    if (tasten?.length !== 2) return;
-    const [aufklappen, zuklappen] = tasten;
+    const raster = bilder.querySelector('.item-list');
+    if (!aktionen || !raster?.ahhsAufklappen) return;
     let ansicht = 'liste';
     try { if (localStorage.getItem(eintrag.speicher) === 'matrix') ansicht = 'matrix'; } catch (_) {}
     const wahl = document.createElement('div');
@@ -220,6 +271,7 @@
       '<button type="button" data-ansicht="matrix"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v4H2zM10 2h4v4h-4zM2 10h4v4H2zM10 10h4v4h-4z"/></svg>Matrix</button>' +
       '<button type="button" data-zurueck>← Zur Matrix</button>';
     leiste.insertBefore(wahl, aktionen);
+    if (eintrag.feld === 'bilder') mehrfachUpload(raster, leiste);
     werkzeuge = wahl;
     auswahlAktualisieren = sortierung(bilder, wahl);
     offen = null;
@@ -231,7 +283,7 @@
       bilder.classList.toggle('bildmatrix', matrix);
       bilder.classList.remove('bilddetails');
       wahl.querySelectorAll('[data-ansicht]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ansicht === wert));
-      if (matrix) zuklappen.click();
+      if (matrix) raster.ahhsAufklappen(false);
       else if (offen) offen.classList.remove('bearbeiten');
       offen = null;
       planen();
@@ -241,12 +293,12 @@
       const b = e.target.closest('button');
       if (!b) return;
       if (b.hasAttribute('data-zurueck')) {
-        zuklappen.click();
+        raster.ahhsAufklappen(false);
         return;
       }
       if (ansicht === b.dataset.ansicht) return;
       wechseln(b.dataset.ansicht);
-      if (ansicht === 'liste') aufklappen.click();
+      if (ansicht === 'liste') raster.ahhsAufklappen(true);
     });
     // Ein Klick auf das Foto nutzt denselben Aufklappknopf wie die Liste.
     bilder.addEventListener('click', e => {
