@@ -357,6 +357,8 @@ body:has(.ai-dialog[open]){overflow:hidden}
 .ai-dialog > p{margin:0 0 22px;font-size:clamp(17px,2vw,19px);line-height:1.5;color:#3A3833}
 .ai-dialog > p strong{font-weight:600;color:#121212}
 .ai-dialog > .btn{width:100%;justify-content:space-between;white-space:normal;padding-block:10px;text-wrap:balance}
+.ai-dialog > .btn[aria-disabled="true"]{background:#595754;color:#fff;cursor:not-allowed}
+.ai-dialog > .btn[aria-disabled="true"] span{display:none}
 /* Bietauftrag: Die Sprache öffnet das PDF, der zweite Link speichert es direkt. */
 .biet-sprache{display:flex;align-items:center;background:white}
 .biet-sprache+.biet-sprache{margin-top:10px}
@@ -404,8 +406,8 @@ body:has(.ai-dialog[open]){overflow:hidden}
 }
 @media (prefers-reduced-motion: reduce){.lb,.lb-img{transition:none!important}.vg-i,.ai-b{transition:none}}
 </style>
-<link rel="stylesheet" href="ergaenzungen.css?v=cae23ebc9c80">
-<script src="js/gemeinsam.js?v=cae23ebc9c80" defer></script>
+<link rel="stylesheet" href="ergaenzungen.css?v=93dac7a5756b">
+<script src="js/gemeinsam.js?v=93dac7a5756b" defer></script>
 </head>
 <body>
 
@@ -420,10 +422,10 @@ body:has(.ai-dialog[open]){overflow:hidden}
         <a href="#top" aria-current="page" data-spy="top">Start</a>
         <a href="#auktion" data-spy="auktion">Auktion</a>
         <a href="#vorschau-2027" data-spy="vorschau-2027">Vorschau 2027</a>
-        <a href="top-verkaeufe.html?v=cae23ebc9c80">Top Verkäufe</a>
-        <a href="einlieferung.html?v=cae23ebc9c80">Einlieferung</a>
-        <a href="journal.html?v=cae23ebc9c80">Journal</a>
-        <a href="ueber-uns.html?v=cae23ebc9c80">Über uns</a>
+        <a href="top-verkaeufe.html?v=93dac7a5756b">Top Verkäufe</a>
+        <a href="einlieferung.html?v=93dac7a5756b">Einlieferung</a>
+        <a href="journal.html?v=93dac7a5756b">Journal</a>
+        <a href="ueber-uns.html?v=93dac7a5756b">Über uns</a>
         <a href="#kontakt">Kontakt</a>
       </div>
       <a href="#top" class="hs-brand" aria-label="Auktionshaus Hohenstaufen – zum Seitenanfang"><span class="hs-logo"><img src="bilder/logo-hohenstaufen.svg" alt="" width="1192" height="100"></span></a>
@@ -498,12 +500,12 @@ body:has(.ai-dialog[open]){overflow:hidden}
       </dl>
     </div>
     <div class="ai-btns" id="gebote">
-      <button type="button" class="ai-b red" aria-haspopup="dialog" aria-controls="lot-hinweis" disabled>
+      <button type="button" class="ai-b red" aria-haspopup="dialog" aria-controls="lot-hinweis">
         <small>Live dabei sein</small>
         <strong>Online bieten</strong>
         <span>Während der Auktion live mitbieten<b aria-hidden="true">→</b></span>
       </button>
-      <button type="button" class="ai-b dark" aria-haspopup="dialog" aria-controls="vorgebot-hinweis" disabled>
+      <button type="button" class="ai-b dark" aria-haspopup="dialog" aria-controls="vorgebot-hinweis">
         <small>Vorab bieten</small>
         <strong>Online-Vorgebote</strong>
         <span>Gebote schon vor der Auktion im Online-Katalog abgeben<b aria-hidden="true">→</b></span>
@@ -520,15 +522,15 @@ body:has(.ai-dialog[open]){overflow:hidden}
         <form method="dialog"><button type="submit" aria-label="Schließen" autofocus>×</button></form>
       </header>
       <p id="lot-text">Vielen Dank für Ihr Interesse an unserer Auktion. Ab etwa <strong>vier Wochen vor Auktionsbeginn</strong> können Sie Ihre Gebote auf der Plattform unseres Online-Auktionspartners abgeben.</p>
-      <a class="btn btn-dark" href="https://www.lot-tissimo.com/" target="_blank" rel="noopener">Zur Auktionsplattform <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-dark" role="link" aria-disabled="true">Zur Auktionsplattform <span aria-hidden="true">↗</span></a>
     </dialog>
     <dialog class="ai-dialog" id="vorgebot-hinweis" aria-labelledby="vorgebot-titel" aria-describedby="vorgebot-text" closedby="any">
       <header>
-        <h2 id="vorgebot-titel">Online bieten</h2>
+        <h2 id="vorgebot-titel">Online-Vorgebote</h2>
         <form method="dialog"><button type="submit" aria-label="Schließen">×</button></form>
       </header>
-      <p id="vorgebot-text">Ab etwa <strong>vier Wochen vor Auktionsbeginn</strong> können Sie uns Ihr Vorgebot per E-Mail senden. Bitte nennen Sie die Katalognummer, die Bezeichnung des Loses und Ihr Höchstgebot.</p>
-      <a class="btn btn-dark" href="mailto:mail@auktion-hohenstaufen.de?subject=Vorgebot&amp;body=Guten%20Tag%2C%0D%0A%0D%0Aich%20m%C3%B6chte%20folgendes%20Vorgebot%20abgeben.%0D%0A%0D%0AKatalognummer%3A%20%0D%0ABezeichnung%20des%20Loses%3A%20%0D%0AH%C3%B6chstgebot%20in%20Euro%3A%20%0D%0A%0D%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen%0D%0A">Vorgebote direkt ans Auktionshaus <span aria-hidden="true">↗</span></a>
+      <p id="vorgebot-text">Ab etwa <strong>vier Wochen vor Auktionsbeginn</strong> können Sie Ihr Vorgebot online abgeben.</p>
+      <a class="btn btn-dark" role="link" aria-disabled="true">Vorgebote direkt ans Auktionshaus <span aria-hidden="true">↗</span></a>
     </dialog>
     <dialog class="ai-dialog bietauftrag" id="bietauftrag" aria-labelledby="bietauftrag-titel" closedby="any">
       <header>
@@ -589,14 +591,14 @@ body:has(.ai-dialog[open]){overflow:hidden}
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Auktionen</span>
           <a href="#auktion" style="text-decoration: none">Nächste Auktion</a>
           <a href="#vorschau-2027" style="text-decoration: none">Vorschau 2027</a>
-          <a href="top-verkaeufe.html?v=cae23ebc9c80" style="text-decoration: none">Top Verkäufe</a>
+          <a href="top-verkaeufe.html?v=93dac7a5756b" style="text-decoration: none">Top Verkäufe</a>
           <a href="#gebote" style="text-decoration: none">So bieten Sie mit</a>
         </div>
         <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Verkaufen</span>
-          <a href="einlieferung.html?v=cae23ebc9c80" style="text-decoration: none">Einlieferung</a>
-          <a href="einlieferung.html?v=cae23ebc9c80#suchen" style="text-decoration: none">Nachlässe &amp; Sammlungen</a>
-          <a href="ueber-uns.html?v=cae23ebc9c80" style="text-decoration: none">Über uns</a>
+          <a href="einlieferung.html?v=93dac7a5756b" style="text-decoration: none">Einlieferung</a>
+          <a href="einlieferung.html?v=93dac7a5756b#suchen" style="text-decoration: none">Nachlässe &amp; Sammlungen</a>
+          <a href="ueber-uns.html?v=93dac7a5756b" style="text-decoration: none">Über uns</a>
         </div>
         <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Kontakt</span>
@@ -620,9 +622,9 @@ body:has(.ai-dialog[open]){overflow:hidden}
       <div class="fuss-abschluss" style="display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; font-size: 13px; padding-top: 24px">
         <span>© 2026 Hohenstaufen Auktionshaus GmbH</span>
         <div style="display: flex; gap: 24px; flex-wrap: wrap">
-          <a href="impressum.html?v=cae23ebc9c80" style="text-decoration: none">Impressum</a>
-          <a href="datenschutz.html?v=cae23ebc9c80" style="text-decoration: none">Datenschutz</a>
-          <a href="versteigerungsbedingungen.html?v=cae23ebc9c80" style="text-decoration: none">AGB</a>
+          <a href="impressum.html?v=93dac7a5756b" style="text-decoration: none">Impressum</a>
+          <a href="datenschutz.html?v=93dac7a5756b" style="text-decoration: none">Datenschutz</a>
+          <a href="versteigerungsbedingungen.html?v=93dac7a5756b" style="text-decoration: none">AGB</a>
         </div>
       </div>
     </div>
@@ -653,6 +655,6 @@ function upd(){var y=Math.min(innerHeight*.35,240),id='top';secs.forEach(functio
   if(id===cur)return;cur=id;links.forEach(function(a){if(a.dataset.spy===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 var q=false;addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(function(){q=false;upd()})}},{passive:true});upd();})();
 </script>
-<script src="js/inhalte.js?v=cae23ebc9c80" defer></script>
+<script src="js/inhalte.js?v=93dac7a5756b" defer></script>
 </body>
 </html>

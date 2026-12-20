@@ -52,13 +52,13 @@ collections:
             label: Online bieten – Link zur Auktionsplattform
             widget: string
             required: false
-            hint: "Vollständigen Link zur Live-Auktion mit https:// einfügen. Ohne Eintrag führt der Button zu LOT-TISSIMO."
+            hint: "Vollständigen Link zur Live-Auktion mit https:// einfügen. Ohne Eintrag bleibt der Button im Hinweisfenster deaktiviert."
             pattern: ['^https://[^/@\\\s?#:]+(?::\d{1,5})?(?:[/?#][^\s\\]*)?$', 'Bitte einen vollständigen Link mit https:// eingeben oder das Feld leer lassen.']
           - name: online_vorgebote_link
             label: Online-Vorgebote – Link zur Gebotsabgabe
             widget: string
             required: false
-            hint: "Link mit https:// oder eine E-Mail-Adresse mit mailto: einfügen. Ohne Eintrag öffnet sich die vorbereitete E-Mail ans Auktionshaus."
+            hint: "Link mit https:// oder eine E-Mail-Adresse mit mailto: einfügen. Ohne Eintrag bleibt der Button im Hinweisfenster deaktiviert."
             pattern: ['^(?:https://[^/@\\\s?#:]+(?::\d{1,5})?(?:[/?#][^\s\\]*)?|mailto:[\w.+-]+@[\w.-]+\.[\w-]+)$', 'Bitte einen Link mit https:// oder mailto: eingeben oder das Feld leer lassen.']
           - { name: katalog_pdf, label: Auktionskatalog (PDF), widget: file, required: false, accept: "application/pdf", hint: "Die PDF erscheint als Download beim Printkatalog. Der gedruckte Katalog kann weiterhin per E-Mail bestellt werden." }
           - name: dokumente

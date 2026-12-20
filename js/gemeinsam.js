@@ -145,34 +145,40 @@
     } catch { return null; }
   }
 
-  function gebotslinksAktualisieren(daten) {
-    const live = gebotsziel(daten.online_bieten_link);
-    if (live) document.querySelector('#lot-hinweis .btn').href = live.href;
-
-    const vorab = gebotsziel(daten.online_vorgebote_link, true);
-    if (vorab) {
-      const link = document.querySelector('#vorgebot-hinweis .btn');
-      link.href = vorab.href;
-      document.getElementById('vorgebot-titel').textContent = 'Online-Vorgebote';
-      if (vorab.protocol === 'https:') {
+  if (document.getElementById('vorschau')) {
+    // Bei leerem Feld bleibt das Fenster bedienbar, der Link hat kein Ziel.
+    function gebotslink(selector, ziel) {
+      const link = document.querySelector(selector);
+      if (!ziel) {
+        link.removeAttribute('href');
+        link.setAttribute('aria-disabled', 'true');
+      } else {
+        link.href = ziel.href;
+        link.removeAttribute('aria-disabled');
+      }
+      if (ziel?.protocol === 'https:') {
         link.target = '_blank';
         link.rel = 'noopener';
-        link.firstChild.nodeValue = 'Vorgebot online abgeben ';
-        document.getElementById('vorgebot-text').innerHTML =
-          'Ab etwa <strong>vier Wochen vor Auktionsbeginn</strong> können Sie Ihr Vorgebot online abgeben.';
       } else {
-        link.firstChild.nodeValue = 'Vorgebot per E-Mail senden ';
+        link.removeAttribute('target');
+        link.removeAttribute('rel');
       }
     }
 
-    // Erst freigeben, wenn die Ziele feststehen. Leere Felder behalten die HTML-Vorgaben.
-    document.querySelectorAll('#gebote [aria-controls="lot-hinweis"], #gebote [aria-controls="vorgebot-hinweis"]')
-      .forEach(kachel => { kachel.disabled = false; });
-  }
-
-  if (document.getElementById('vorschau')) {
+    const vorabText = document.getElementById('vorgebot-text');
+    const vorabStandard = vorabText.innerHTML;
+    const vorabButton = document.querySelector('#vorgebot-hinweis .btn');
+    const vorabLabel = vorabButton.firstChild.nodeValue;
     document.addEventListener('ahhs:termin', event => {
-      gebotslinksAktualisieren(event.detail);
+      const vorab = gebotsziel(event.detail.online_vorgebote_link, true);
+      gebotslink('#lot-hinweis .btn', gebotsziel(event.detail.online_bieten_link));
+      gebotslink('#vorgebot-hinweis .btn', vorab);
+      const mail = vorab?.protocol === 'mailto:';
+      vorabButton.firstChild.nodeValue = !vorab ? vorabLabel :
+        mail ? 'Vorgebot per E-Mail senden ' : 'Vorgebot online abgeben ';
+      vorabText.innerHTML = mail
+        ? 'Ab etwa <strong>vier Wochen vor Auktionsbeginn</strong> können Sie uns Ihr Vorgebot per E-Mail senden. Bitte nennen Sie die Katalognummer, die Bezeichnung des Loses und Ihr Höchstgebot.'
+        : vorabStandard;
       jahrAktualisieren(event.detail);
     });
   } else {
