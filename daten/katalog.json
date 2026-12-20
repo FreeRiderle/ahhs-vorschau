@@ -12,7 +12,7 @@
     },
     {
       "bild": "/bilder/uploads/vorschau/2026.12.17-jpeg/2-2.webp",
-      "laufbild": true,
+      "laufbild": false,
       "titel": "",
       "details": "",
       "los": "",
@@ -30,7 +30,7 @@
     },
     {
       "bild": "/bilder/uploads/vorschau/2026.12.17-jpeg/2-4.webp",
-      "laufbild": true,
+      "laufbild": false,
       "titel": "",
       "details": "",
       "los": "",
@@ -48,7 +48,7 @@
     },
     {
       "bild": "/bilder/uploads/vorschau/2026.12.17-jpeg/2-6.webp",
-      "laufbild": true,
+      "laufbild": false,
       "titel": "",
       "details": "",
       "los": "",
@@ -93,7 +93,7 @@
     },
     {
       "bild": "/bilder/uploads/vorschau/2026.12.17-jpeg/2-16.webp",
-      "laufbild": false,
+      "laufbild": true,
       "titel": "",
       "details": "",
       "los": "",
@@ -120,7 +120,7 @@
     },
     {
       "bild": "/bilder/uploads/2-19.webp",
-      "laufbild": false,
+      "laufbild": true,
       "titel": "",
       "details": "",
       "los": "",
@@ -156,7 +156,7 @@
     },
     {
       "bild": "/bilder/uploads/6-1.webp",
-      "laufbild": false,
+      "laufbild": true,
       "titel": "",
       "details": "",
       "los": "",
@@ -174,7 +174,7 @@
     },
     {
       "bild": "/bilder/uploads/vorschau/2026.12.17-jpeg/6-3.webp",
-      "laufbild": false,
+      "laufbild": true,
       "titel": "",
       "details": "",
       "los": "",
