@@ -133,8 +133,48 @@
       }
     });
   }
+  // Auch bei direkt bearbeiteten CMS-Daten nur vollständige, sichere Ziele übernehmen.
+  function gebotsziel(wert, mailErlaubt = false) {
+    if (typeof wert !== 'string') return null;
+    const ziel = wert.trim();
+    if (mailErlaubt && /^mailto:[\w.+-]+@[\w.-]+\.[\w-]+$/i.test(ziel)) return new URL(ziel);
+    if (!/^https:\/\/[^/?#@:\\\s]/i.test(ziel) || /[\s\\]/.test(ziel)) return null;
+    try {
+      const url = new URL(ziel);
+      return url.username || url.password ? null : url;
+    } catch { return null; }
+  }
+
+  function gebotslinksAktualisieren(daten) {
+    const live = gebotsziel(daten.online_bieten_link);
+    if (live) document.querySelector('#lot-hinweis .btn').href = live.href;
+
+    const vorab = gebotsziel(daten.online_vorgebote_link, true);
+    if (vorab) {
+      const link = document.querySelector('#vorgebot-hinweis .btn');
+      link.href = vorab.href;
+      document.getElementById('vorgebot-titel').textContent = 'Online-Vorgebote';
+      if (vorab.protocol === 'https:') {
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.firstChild.nodeValue = 'Vorgebot online abgeben ';
+        document.getElementById('vorgebot-text').innerHTML =
+          'Ab etwa <strong>vier Wochen vor Auktionsbeginn</strong> können Sie Ihr Vorgebot online abgeben.';
+      } else {
+        link.firstChild.nodeValue = 'Vorgebot per E-Mail senden ';
+      }
+    }
+
+    // Erst freigeben, wenn die Ziele feststehen. Leere Felder behalten die HTML-Vorgaben.
+    document.querySelectorAll('#gebote [aria-controls="lot-hinweis"], #gebote [aria-controls="vorgebot-hinweis"]')
+      .forEach(kachel => { kachel.disabled = false; });
+  }
+
   if (document.getElementById('vorschau')) {
-    document.addEventListener('ahhs:termin', event => jahrAktualisieren(event.detail));
+    document.addEventListener('ahhs:termin', event => {
+      gebotslinksAktualisieren(event.detail);
+      jahrAktualisieren(event.detail);
+    });
   } else {
     fetch('daten/vorschau.json', {cache: 'no-cache'}).then(r => r.json()).then(jahrAktualisieren)
       .catch(() => { /* Bei einem Lesefehler bleibt der ursprüngliche Text stehen. */ });

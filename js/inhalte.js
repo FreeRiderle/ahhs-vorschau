@@ -74,7 +74,9 @@
     return /-600\.(jpe?g|webp)$/.test(p) ? p.replace(/-600\.(jpe?g|webp)$/, '-1200.$1') : p;
   }
   function laden(name) {
-    return fetch('daten/' + name + '.json', { cache: 'no-cache' }).then(function (r) {
+    var gestartet = name === 'vorschau' && window.ahhsVorschau;
+    return (gestartet || fetch('daten/' + name + '.json', { cache: 'no-cache' })).then(function (r) {
+      if (!r) throw new Error('Daten nicht erreichbar');
       if (!r.ok) throw new Error(r.status);
       return r.json();
     });
@@ -128,25 +130,22 @@
       }).join('');
       if (links) katalogHinweis.insertAdjacentHTML('afterend', links);
     }
-    if (!hero || !objekte.length) return;
-    var box = hero.querySelector('.hs-slides'), erstes = box.querySelector('img');
+    if (!hero) return;
+    if (!objekte.length) { hero.hidden = true; return; }
+    var box = hero.querySelector('.hs-slides');
     var kopf = [d.hero_kopf, d.auktion_titel, d.auktion_datum]
       .map(function (wert) { return String(wert || '').trim(); })
       .filter(Boolean).join(' · ');
     hero.querySelector('[data-h="kopf"]').textContent = kopf;
-    // Bilder aufbauen (erstes vorhandenes Bild wiederverwenden, wenn es passt)
+    // Bild, Titel und Los stammen ab der ersten Anzeige aus derselben CMS-Liste.
     var imgs = objekte.map(function (o, k) {
-      var src = pfad(o.bild), img;
-      if (k === 0 && erstes && erstes.getAttribute('src').replace(/-\d+\.jpg$/, '') === src.replace(/-\d+\.jpg$/, '')) {
-        img = erstes;
-      } else {
-        img = document.createElement('img');
-        img.decoding = 'async';
-        img.dataset.src = src;
-        var ss = srcset(src);
-        if (ss) { img.dataset.srcset = ss; img.sizes = '100vw'; }
-        img.width = 2000; img.height = 1250;
-      }
+      var src = pfad(o.bild), img = document.createElement('img');
+      img.decoding = 'async';
+      if (k === 0) img.fetchPriority = 'high';
+      img.dataset.src = src;
+      var ss = srcset(src);
+      if (ss) { img.dataset.srcset = ss; img.sizes = '100vw'; }
+      img.width = 2000; img.height = 1250;
       var rahmen = document.createElement('div');
       rahmen.className = 'hs-aufnahme' + (k === 0 ? ' is-on' : '');
       rahmen.appendChild(img);
@@ -156,13 +155,11 @@
         rahmen.style.setProperty('--foto', 'url(' + JSON.stringify(img.currentSrc) + ')');
       }
       img.addEventListener('load', hintergrund);
-      if (img.complete) hintergrund();
       img.className = 'hs-hero-img' + (k === 0 ? ' is-on' : '');
       img.alt = o.alt || o.titel || '';
       return img;
     });
-    if (erstes && imgs.indexOf(erstes) < 0) erstes.remove();
-    if (imgs[0].dataset.src) laden1(imgs[0]);
+    laden1(imgs[0]);
     var cap = hero.querySelector('.hs-hero-t'), los = hero.querySelector('[data-h="los"]');
     var navi = hero.querySelector('.hs-hero-nav'), i = 0, n = objekte.length;
     function laden1(img) {
@@ -178,6 +175,13 @@
     }
     text(0);
     if (n < 2) { navi.hidden = true; return; }
+    // Auch bei langsamer Verbindung bekommt das erste Foto seine volle Anzeigezeit.
+    if (!imgs[0].complete) {
+      hero.classList.add('is-loading');
+      var bereit = function () { hero.classList.remove('is-loading'); };
+      imgs[0].addEventListener('load', bereit, { once: true });
+      imgs[0].addEventListener('error', bereit, { once: true });
+    }
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     navi.innerHTML = pfeil(-1, 'Vorheriges Objekt') +
       '<div class="hs-segs">' + objekte.map(function (o, k) {
@@ -187,6 +191,7 @@
     var segs = [].slice.call(navi.querySelectorAll('.hs-seg'));
     function zeige(k) {
       i = (k + n) % n;
+      if (i !== 0) hero.classList.remove('is-loading');
       laden1(imgs[i]); laden1(imgs[(i + 1) % n]);
       imgs.forEach(function (im, j) {
         im.classList.toggle('is-on', j === i);
@@ -545,7 +550,13 @@
   }
 
   var aufbau = [];
-  if (document.getElementById('vorschau') || document.querySelector('[data-v="auktion_datum"]')) aufbau.push(laden('vorschau').then(vorschau).catch(function () {}));
+  if (document.getElementById('vorschau') || document.querySelector('[data-v="auktion_datum"]')) {
+    aufbau.push(laden('vorschau').then(vorschau).catch(function () {
+      var hero = document.getElementById('vorschau');
+      if (hero) hero.hidden = true;
+      document.dispatchEvent(new CustomEvent('ahhs:termin', {detail: {}}));
+    }));
+  }
   if (document.querySelector('[data-quelle="katalog"]') || document.querySelector('[data-katalog-raster]')) aufbau.push(laden('katalog').then(katalog).catch(function () {}));
   if (document.querySelector('main.j-list')) laden('journal').then(journalSeite).catch(function () {});
   if (document.querySelector('.ah-termine')) aufbau.push(laden('auktionen').then(termine).catch(function (error) {
