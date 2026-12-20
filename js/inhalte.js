@@ -238,34 +238,85 @@
 
   /* ---------- Laufband: läuft links → rechts, mit Maus/Finger verschiebbar (mit Schwung), pausiert bei Hover ---------- */
   var TEMPO = 0.037; // px pro ms, unabhängig von der Zahl der Bilder
-  function laufband(w) {
-    var t = w && w.querySelector('.hs-lots');
-    if (!t || !t.firstElementChild || w.classList.contains('is-js') || !window.requestAnimationFrame) return;
-    var auto = !matchMedia('(prefers-reduced-motion: reduce)').matches, half = 0, x = 0, hover = false, drag = null, v = 0, last = 0;
-    w.classList.add('is-js');
-    function measure() {
-      var h = t.firstElementChild.getBoundingClientRect().width;
-      if (!h) return;
-      // Nach einem ganzen Durchlauf muss immer noch die Fensterbreite gefüllt sein.
-      var anzahl = 1 + Math.max(1, Math.ceil(w.clientWidth / h));
-      while (t.children.length < anzahl) t.appendChild(t.lastElementChild.cloneNode(true));
-      while (t.children.length > anzahl) t.lastElementChild.remove();
-      x = half ? x * h / half : -h;
-      half = h;
+
+  // Ganze Zeilen statt einzelner Bilder verschieben. Auch bei einer ungeraden
+  // Bildanzahl schließt jede Zeile direkt an ihren eigenen Anfang an.
+  function rasterZeilen(w, bilder) {
+    var spalten = Number(getComputedStyle(w).getPropertyValue('--spalten'));
+    var anzahl = bilder.length > spalten ? Math.min(3, Math.floor(bilder.length / spalten)) : 0;
+    if (w.querySelectorAll('.vg-row').length !== anzahl) {
+      w.replaceChildren();
+      if (!anzahl) w.append.apply(w, bilder);
+      for (var i = 0; i < anzahl; i++) {
+        var zeile = document.createElement('div'), satz = document.createElement('div');
+        zeile.className = 'vg-row';
+        satz.className = 'vg-set';
+        var von = Math.ceil(i * bilder.length / anzahl), bis = Math.ceil((i + 1) * bilder.length / anzahl);
+        satz.append.apply(satz, bilder.slice(von, bis));
+        zeile.appendChild(satz);
+        w.appendChild(zeile);
+      }
     }
-    function wrap() { if (!half) return; while (x > 0) x -= half; while (x <= -half) x += half; }
-    function draw() { t.style.transform = 'translate3d(' + x + 'px,0,0)'; }
+    return Array.from(w.querySelectorAll('.vg-row'));
+  }
+
+  function laufband(w) {
+    if (!w || w.classList.contains('is-js') || !window.requestAnimationFrame) return;
+    var bilder = w.matches('[data-katalog-raster]') ? Array.from(w.children) : null;
+    var band = w.querySelector('.hs-lots'), zeilen = [], x = 0, hover = false, drag = null, v = 0, last = 0;
+    var still = matchMedia('(prefers-reduced-motion: reduce)'), sichtbar = true;
+    if (!bilder && (!band || !band.firstElementChild)) return;
+    function measure() {
+      var vorher = zeilen[0];
+      zeilen = (bilder ? rasterZeilen(w, bilder) : [band]).map(function (t) {
+        var breite = t.firstElementChild.getBoundingClientRect().width;
+        // Die zusätzliche Kopie bleibt für Tastatur und Screenreader verborgen.
+        var anzahl = breite ? 1 + Math.ceil(w.clientWidth / breite) : 1;
+        while (t.children.length < anzahl) {
+          var kopie = t.firstElementChild.cloneNode(true);
+          kopie.setAttribute('aria-hidden', 'true');
+          kopie.querySelectorAll('button').forEach(function (b) { b.tabIndex = -1; });
+          t.appendChild(kopie);
+        }
+        while (t.children.length > anzahl) t.lastElementChild.remove();
+        return { band: t, breite: breite };
+      });
+      w.classList.toggle('is-js', !!zeilen.length);
+      x = vorher && vorher.breite && zeilen.length ? x * zeilen[0].breite / vorher.breite : 0;
+      draw();
+    }
+    function draw() {
+      zeilen.forEach(function (z) {
+        if (!z.breite) return;
+        var links = x % z.breite;
+        if (links > 0) links -= z.breite;
+        z.band.style.transform = 'translate3d(' + links + 'px,0,0)';
+      });
+    }
     function tick(now) {
       var dt = Math.min(now - (last || now), 64); last = now;
-      if (!drag && half) {
-        if (Math.abs(v) > .02) { x += v * dt; v *= Math.pow(.94, dt / 16); } else { v = 0; if (auto && !hover) x += dt * TEMPO; }
-        wrap(); draw();
+      if (!drag && sichtbar && zeilen.length && !(lb && !lb.el.hidden)) {
+        if (Math.abs(v) > .02) { x += v * dt; v *= Math.pow(.94, dt / 16); draw(); }
+        else if (!still.matches && !hover && !(w.contains(document.activeElement) && document.activeElement.matches(':focus-visible'))) {
+          x += dt * TEMPO; draw();
+        }
       }
       requestAnimationFrame(tick);
     }
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (entries) { sichtbar = entries[0].isIntersecting; }).observe(w);
+    }
+    w.addEventListener('focusin', function (e) {
+      if (!e.target.matches(':focus-visible') || !zeilen.length) return;
+      var satz = e.target.closest('.vg-set,.hs-lots-set');
+      if (!satz) return;
+      v = 0;
+      x = satz.getBoundingClientRect().left - e.target.getBoundingClientRect().left;
+      draw();
+    });
     w.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
     w.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hover = false; });
-    w.addEventListener('pointerdown', function (e) { if (e.button > 0) return; drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x0: x, lx: e.clientX, lt: e.timeStamp, on: false }; v = 0; });
+    w.addEventListener('pointerdown', function (e) { if (!zeilen.length || e.button > 0) return; drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x0: x, lx: e.clientX, lt: e.timeStamp, on: false }; v = 0; });
     w.addEventListener('pointermove', function (e) {
       if (!drag || e.pointerId !== drag.id) return;
       var dx = e.clientX - drag.sx;
@@ -278,7 +329,7 @@
       var dt = e.timeStamp - drag.lt;
       if (dt > 0) v = .8 * v + .2 * ((e.clientX - drag.lx) / dt);
       drag.lx = e.clientX; drag.lt = e.timeStamp;
-      x = drag.x0 + dx; wrap(); draw(); e.preventDefault();
+      x = drag.x0 + dx; draw(); e.preventDefault();
     });
     function end(e) {
       if (!drag || e.pointerId !== drag.id) return;
@@ -291,46 +342,47 @@
     w.addEventListener('dragstart', function (e) { e.preventDefault(); });
     window.addEventListener('resize', measure);
     window.addEventListener('load', measure);
-    measure(); draw(); requestAnimationFrame(tick);
+    measure(); requestAnimationFrame(tick);
   }
   function laufbandFuellen(track, html) {
-    // Eine für Screenreader und Tastatur ausgeblendete Kopie für die Wiederholung.
-    track.innerHTML = '<div class="hs-lots-set">' + html + '</div><div class="hs-lots-set" aria-hidden="true">' +
-      html.replace(/alt="[^"]*"/g, 'alt=""').replace(/<button /g, '<button tabindex="-1" ') + '</div>';
+    track.innerHTML = '<div class="hs-lots-set">' + html + '</div>';
     laufband(track.closest('.hs-lots-wrap'));
   }
 
-  /* ---------- Startseite: Vorschau 2027 – Laufband (Bilder mit Bezeichnung) + Raster (alle Bilder) ---------- */
+  /* ---------- Startseite: Vorschau 2027 – ausgewählte Laufbilder + alle Bilder im Raster ---------- */
   function katalog(d) {
     var alle = ((d && d.bilder) || []).filter(function (b) { return b && b.bild; });
-    if (!alle.length) return;
     if (d.hinweis) setze('katalog_hinweis', d.hinweis);
     var track = document.querySelector('.hs-lots[data-quelle="katalog"]');
-    var mitText = alle.filter(function (b) { return b.titel; });
-    if (track && mitText.length) {
-      laufbandFuellen(track, mitText.map(function (l, k) {
-        return '<figure class="hs-lot"><button type="button" class="hs-lot-z" data-i="' + k + '" aria-label="Vergrößern: ' + esc(l.titel) + '">' +
-          '<img src="' + esc(pfad(l.bild)) + '" alt="' + esc(l.alt || l.titel) + '" width="600" height="450" loading="lazy" decoding="async"></button>' +
-          '<figcaption><span class="hs-lot-t">' + esc(l.titel) + '</span>' +
+    var laufbilder = alle.filter(function (b) { return b.laufbild === true; });
+    if (track) track.closest('.hs-lots-wrap').hidden = !laufbilder.length;
+    if (track && laufbilder.length) {
+      laufbandFuellen(track, laufbilder.map(function (l, k) {
+        var beschriftung = (l.titel ? '<span class="hs-lot-t">' + esc(l.titel) + '</span>' : '') +
           (l.details ? '<span class="hs-lot-d">' + esc(l.details) + '</span>' : '') +
-          '<span class="hs-lot-p"><strong>' + esc(l.preis || '') + '</strong><span>' + (l.los ? 'Los ' + esc(l.los) : '') + '</span></span></figcaption></figure>';
+          (l.preis || l.los ? '<span class="hs-lot-p"><strong>' + esc(l.preis || '') + '</strong><span>' + (l.los ? 'Los ' + esc(l.los) : '') + '</span></span>' : '');
+        return '<figure class="hs-lot"><button type="button" class="hs-lot-z" data-i="' + k + '" aria-label="Vergrößern: ' + esc(l.titel || l.alt || 'Bild ' + (k + 1)) + '">' +
+          '<img src="' + esc(pfad(l.bild)) + '" alt="' + esc(l.alt || l.titel || '') + '" width="600" height="450" loading="lazy" decoding="async"></button>' +
+          (beschriftung ? '<figcaption>' + beschriftung + '</figcaption>' : '') + '</figure>';
       }).join(''));
-      zoomGruppe(track, mitText);
+      zoomGruppe(track, laufbilder);
     }
     var raster = document.querySelector('[data-katalog-raster]');
-    if (raster) {
+    if (raster && alle.length) {
       raster.innerHTML = alle.map(function (b, k) {
         return '<button type="button" class="vg-i" data-i="' + k + '" aria-label="Bild ' + (k + 1) + ' von ' + alle.length + ' vergrößern' + (b.alt || b.titel ? ': ' + esc(b.alt || b.titel) : '') + '">' +
           '<img src="' + esc(pfad(b.bild)) + '" alt="" width="600" height="450" loading="lazy" decoding="async"></button>';
       }).join('');
+      laufband(raster);
       zoomGruppe(raster, alle);
+      if (location.hash === '#bildergalerie') raster.scrollIntoView({ behavior: 'instant' });
     }
   }
 
   /* ---------- Vergrößerung (Lightbox): Zoom aus dem Vorschaubild, Pfeile, Wischen, Esc ---------- */
   function zoomGruppe(box, items) {
     box.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-i]'), w = box.closest('.hs-lots-wrap');
+      var b = e.target.closest('[data-i]'), w = box.closest('.hs-lots-wrap,[data-katalog-raster]');
       if (!b || !box.contains(b) || (w && w.dataset.gezogen)) return;
       lightbox().open(items, +b.dataset.i, b.querySelector('img'));
     });
@@ -426,7 +478,7 @@
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { gewischt = true; show(i + (dx < 0 ? 1 : -1)); }
     });
     stage.addEventListener('pointercancel', function () { sx = null; });
-    lb = { open: open, close: close };
+    lb = { open: open, close: close, el: el };
     return lb;
   }
 

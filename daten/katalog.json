@@ -3,6 +3,7 @@
   "bilder": [
     {
       "bild": "/bilder/uploads/vorschau/2026.12.17-jpeg/2-1.webp",
+      "laufbild": true,
       "titel": "Märklin Bahnhof 2017",
       "details": "",
       "los": "",
@@ -11,6 +12,7 @@
     },
     {
       "bild": "/bilder/uploads/vorschau/2026.12.17-jpeg/2-2.webp",
+      "laufbild": true,
       "titel": "Märklin Kreuzer 1090 \"Bayern\"",
       "details": "",
       "los": "",
@@ -19,6 +21,7 @@
     },
     {
       "bild": "/bilder/uploads/vorschau/2026.12.17-jpeg/2-3.webp",
+      "laufbild": true,
       "titel": "Märklin Raddampfer \"Rotterdam\"",
       "details": "",
       "los": "",
@@ -27,6 +30,7 @@
     },
     {
       "bild": "/bilder/uploads/vorschau/2026.12.17-jpeg/2-4.webp",
+      "laufbild": true,
       "titel": "Märklin Bahnhof 2023 \"Station\"",
       "details": "",
       "los": "",
@@ -35,6 +39,7 @@
     },
     {
       "bild": "/bilder/uploads/vorschau/2026.12.17-jpeg/2-5.webp",
+      "laufbild": true,
       "titel": "Märklin Bahnhof 2015",
       "details": "",
       "los": "",
@@ -43,6 +48,7 @@
     },
     {
       "bild": "/bilder/uploads/vorschau/2026.12.17-jpeg/2-6.webp",
+      "laufbild": true,
       "titel": "Märklin Bergeinschnitt 2182",
       "details": "",
       "los": "",
@@ -51,6 +57,7 @@
     },
     {
       "bild": "/bilder/uploads/vorschau/2026.12.17-jpeg/2-7.webp",
+      "laufbild": true,
       "titel": "Märklin Yacht 5064/41 \"Jolanda\"",
       "details": "",
       "los": "",
@@ -59,6 +66,7 @@
     },
     {
       "bild": "/bilder/uploads/vorschau/2026.12.17-jpeg/2-8.webp",
+      "laufbild": false,
       "titel": "",
       "details": "",
       "los": "",
@@ -67,6 +75,7 @@
     },
     {
       "bild": "/bilder/uploads/vorschau/2026.12.17-jpeg/2-12.webp",
+      "laufbild": false,
       "titel": "",
       "details": "",
       "los": "",
@@ -75,6 +84,7 @@
     },
     {
       "bild": "/bilder/uploads/vorschau/2026.12.17-jpeg/2-13.webp",
+      "laufbild": false,
       "titel": "",
       "details": "",
       "los": "",
@@ -83,6 +93,7 @@
     },
     {
       "bild": "/bilder/uploads/vorschau/2026.12.17-jpeg/2-16.webp",
+      "laufbild": false,
       "titel": "",
       "details": "",
       "los": "",
@@ -91,6 +102,7 @@
     },
     {
       "bild": "/bilder/uploads/vorschau/2026.12.17-jpeg/2-17.webp",
+      "laufbild": false,
       "titel": "",
       "details": "",
       "los": "",
@@ -99,6 +111,7 @@
     },
     {
       "bild": "/bilder/uploads/2-18.webp",
+      "laufbild": false,
       "titel": "",
       "details": "",
       "los": "",
@@ -107,6 +120,7 @@
     },
     {
       "bild": "/bilder/uploads/2-19.webp",
+      "laufbild": false,
       "titel": "",
       "details": "",
       "los": "",
@@ -115,6 +129,7 @@
     },
     {
       "bild": "/bilder/uploads/2-20.webp",
+      "laufbild": false,
       "titel": "",
       "details": "",
       "los": "",
@@ -123,6 +138,7 @@
     },
     {
       "bild": "/bilder/uploads/2-21.webp",
+      "laufbild": false,
       "titel": "",
       "details": "",
       "los": "",
@@ -131,6 +147,7 @@
     },
     {
       "bild": "/bilder/uploads/2-22.webp",
+      "laufbild": false,
       "titel": "",
       "details": "",
       "los": "",
@@ -139,6 +156,7 @@
     },
     {
       "bild": "/bilder/uploads/6-1.webp",
+      "laufbild": false,
       "titel": "",
       "details": "",
       "los": "",
@@ -147,6 +165,7 @@
     },
     {
       "bild": "/bilder/uploads/6-2.webp",
+      "laufbild": false,
       "titel": "",
       "details": "",
       "los": "",
@@ -155,6 +174,7 @@
     },
     {
       "bild": "/bilder/uploads/vorschau/2026.12.17-jpeg/6-3.webp",
+      "laufbild": false,
       "titel": "",
       "details": "",
       "los": "",
@@ -163,6 +183,7 @@
     },
     {
       "bild": "/bilder/uploads/vorschau/2026.12.17-jpeg/6-4.webp",
+      "laufbild": false,
       "titel": "",
       "details": "",
       "los": "",

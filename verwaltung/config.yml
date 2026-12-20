@@ -85,10 +85,11 @@ collections:
             widget: list
             add_to_top: false
             summary: "{{fields.titel}} {{fields.alt}}"
-            hint: "Alle Bilder erscheinen im Raster (ohne Text). Bilder mit Bezeichnung laufen zusätzlich im Laufband. Bilder im Querformat 4:3, Objekt freigestellt auf Weiß."
+            hint: "Alle Bilder erscheinen in der Galerie. Für das obere Laufband bei den gewünschten Bildern „Laufbild“ einschalten. Empfohlen wird das Querformat 4:3 mit weißem Hintergrund."
             fields:
               - { name: bild, label: Bild, widget: image }
-              - { name: titel, label: Bezeichnung (leer = nur im Raster), widget: string, required: false }
+              - { name: laufbild, label: Laufbild, widget: boolean, default: false, required: false, hint: "Dieses Bild zusätzlich im oberen Laufband zeigen. Die Bezeichnung ist optional." }
+              - { name: titel, label: Bezeichnung, widget: string, required: false }
               - { name: details, label: Details, widget: string, required: false }
               - { name: los, label: Los-Nr., widget: string, required: false }
               - { name: preis, label: Ausruf, widget: string, required: false, hint: "z. B. € 6.500" }
