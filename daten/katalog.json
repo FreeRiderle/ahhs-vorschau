@@ -201,7 +201,7 @@
     },
     {
       "bild": "/bilder/uploads/7-3.webp",
-      "laufbild": false,
+      "laufbild": true,
       "titel": "",
       "details": "",
       "los": "",
@@ -210,7 +210,7 @@
     },
     {
       "bild": "/bilder/uploads/vorschau/2026.12.17-jpeg/2-1.webp",
-      "laufbild": true,
+      "laufbild": false,
       "titel": "",
       "details": "",
       "los": "",
@@ -417,7 +417,7 @@
     },
     {
       "bild": "/bilder/uploads/1-51.webp",
-      "laufbild": false,
+      "laufbild": true,
       "titel": "",
       "details": "",
       "los": "",
