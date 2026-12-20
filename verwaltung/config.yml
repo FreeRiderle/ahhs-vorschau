@@ -85,6 +85,7 @@ collections:
             widget: list
             add_to_top: false
             summary: "{{fields.titel}} {{fields.alt}}"
+            thumbnail: bild
             hint: "Alle Bilder erscheinen in der Galerie. Für das obere Laufband bei den gewünschten Bildern „Laufbild“ einschalten. Empfohlen wird das Querformat 4:3 mit weißem Hintergrund."
             fields:
               - { name: bild, label: Bild, widget: image }

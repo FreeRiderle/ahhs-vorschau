@@ -313,9 +313,6 @@
       seite = (k + anzahl) % anzahl;
       var start = seite * spalten * 3, ende = Math.min(start + spalten * 3, bilder.length);
       bilder.forEach(function (b, i) { b.hidden = i < start || i >= ende; });
-      // Eine kurze Schlussreihe zentrieren und den freien Platz für größere Bilder nutzen.
-      var breite = Math.min(spalten, Math.max(Math.ceil(spalten / 2), ende - start));
-      raster.style.setProperty('--pro-reihe', breite);
       if (anzahl > 1) fortschritt(segmente, seite);
     }
     function einteilen() {
@@ -325,7 +322,6 @@
       spalten = neu;
       anzahl = Math.ceil(bilder.length / (spalten * 3));
       navi.hidden = anzahl < 2;
-      raster.classList.toggle('is-paged', anzahl > 1);
       navi.innerHTML = navi.hidden ? '' : pfeil(-1, 'Vorherige Galerieseite') +
         '<div class="hs-segs">' + Array.from({ length: anzahl }, function (_, j) {
           return '<button type="button" class="hs-seg" aria-label="Galerieseite ' + (j + 1) + ' von ' + anzahl + '"><i></i></button>';

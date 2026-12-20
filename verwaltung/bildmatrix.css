@@ -1,0 +1,101 @@
+/* Nur der Bildeditor des Vorschaukatalogs erhält die Ansichtsumschaltung. */
+.bildansicht {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border-radius: 6px;
+  padding: 3px;
+  background: var(--sui-control-background-color);
+  margin-inline-start: auto;
+}
+.bildansicht button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px;
+  min-height: 32px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.bildansicht button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6 }
+.bildansicht button:hover { background: var(--sui-selected-background-color) }
+.bildansicht button:is([aria-pressed=true],[data-zurueck]) { background: var(--sui-primary-accent-color); color: white }
+.bildansicht button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px }
+.bildansicht [data-zurueck], .bilddetails .bildansicht [data-ansicht],
+.bildmatrix .toolbar.top .actions, .bilddetails .toolbar.bottom,
+.bilddetails .item-list > .item-wrapper:not(.bearbeiten),
+.bilddetails .bearbeiten .item > .header { display: none !important }
+.bilddetails .bildansicht [data-zurueck] { display: flex !important }
+.bildmatrix .toolbar.top { z-index: 3 }
+.bildmatrix:not(.bilddetails) > :is(header,.field-wrapper,.footer) { max-width: 1200px }
+.bildmatrix:not(.bilddetails) .item-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(min(158px,100%),1fr));
+  gap: 12px;
+}
+.bildmatrix .item-wrapper { min-width: 0 }
+.bildmatrix:not(.bilddetails) .item-wrapper > .placeholder { aspect-ratio: 4/3; height: auto; width: 100% }
+.bildmatrix:not(.bilddetails) .item {
+  flex: 1;
+  min-width: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.bildmatrix:not(.bilddetails) .item:is(:hover,:focus-within) { border-color: var(--sui-primary-accent-color-text) }
+.bildmatrix:not(.bilddetails) .item > .header {
+  position: absolute;
+  inset: 5px auto auto 5px;
+  z-index: 1;
+  border-radius: 4px;
+  background: #19212cde;
+}
+.bildmatrix .item > .header :is(.center,.end,.icon) { display:none }
+.bildmatrix .item > .header .start button { color: #fff; padding-inline: 8px; min-width: 28px }
+.bildmatrix:not(.bilddetails) .item-body > .summary {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  height: auto;
+  padding: 0;
+}
+.bildmatrix .item-body > .summary .preview {
+  flex: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  border: 0;
+  border-radius: 0;
+  background: white;
+}
+.bildmatrix .item-body > .summary .preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: white;
+  box-sizing: border-box;
+  padding: 8px;
+}
+.bildmatrix .item-body > .summary .truncated-text {
+  margin: 9px 10px;
+  min-height: 36px;
+  line-height: 18px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  -webkit-line-clamp: 2 !important;
+}
+@media (max-width: 680px) {
+  .bildansicht button { min-height: 38px; padding-inline: 9px }
+  .bildansicht button svg { display: none }
+  .bildmatrix:not(.bilddetails) .item-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px }
+  [data-key-path="bilder"] .toolbar.top:has(.bildansicht) { flex-wrap: wrap; height: auto; row-gap: 4px; padding-block: 6px }
+}
