@@ -1,5 +1,5 @@
 /* Inhalte aus daten/*.json (gepflegt über /verwaltung/) in die Seiten einsetzen.
-   - Startseite: Highlights-Bildfolge (#vorschau), Nächste Auktion (vorschau.json),
+   - Startseite: Bildfolge (highlights.json), Auktionsdaten (vorschau.json),
      Vorschau-Laufband + Bildraster mit Vergrößerung (katalog.json)
    - journal.html: neue Beiträge oben in der Liste und im Inhaltsverzeichnis */
 (function () {
@@ -74,7 +74,7 @@
     return /-600\.(jpe?g|webp)$/.test(p) ? p.replace(/-600\.(jpe?g|webp)$/, '-1200.$1') : p;
   }
   function laden(name) {
-    var gestartet = name === 'vorschau' && window.ahhsVorschau;
+    var gestartet = name === 'highlights' && window.ahhsHighlights;
     return (gestartet || fetch('daten/' + name + '.json', { cache: 'no-cache' })).then(function (r) {
       if (!r) throw new Error('Daten nicht erreichbar');
       if (!r.ok) throw new Error(r.status);
@@ -114,10 +114,17 @@
     ziel.hidden = false;
   }
 
-  /* ---------- Startseite: Vorschau-Bildfolge ---------- */
-  function vorschau(d) {
-    var hero = document.getElementById('vorschau');
-    var objekte = ((d && d.objekte) || []).filter(function (o) { return o && o.bild; });
+  /* ---------- Startseite: Auktionsdaten und Highlights ---------- */
+  var kopfzeile = {};
+  function zeigeKopf(daten) {
+    Object.assign(kopfzeile, daten);
+    var kopf = document.querySelector('#vorschau [data-h="kopf"]');
+    if (kopf) kopf.textContent = [kopfzeile.hero_kopf, kopfzeile.auktion_titel, kopfzeile.auktion_datum]
+      .map(function (wert) { return String(wert || '').trim(); })
+      .filter(Boolean).join(' · ');
+  }
+  function auktionsdaten(d) {
+    zeigeKopf({auktion_titel: d.auktion_titel, auktion_datum: d.auktion_datum});
     document.dispatchEvent(new CustomEvent('ahhs:termin', {detail: d}));
     ['auktion_titel', 'auktion_tage', 'auktion_datum', 'auktion_info', 'katalog_text'].forEach(function (k) {
       setze(k, d[k] || '');
@@ -130,13 +137,13 @@
       }).join('');
       if (links) katalogHinweis.insertAdjacentHTML('afterend', links);
     }
-    if (!hero) return;
+  }
+  function highlights(d) {
+    var hero = document.getElementById('vorschau');
+    var objekte = ((d && d.objekte) || []).filter(function (o) { return o && o.bild; });
     if (!objekte.length) { hero.hidden = true; return; }
+    zeigeKopf({hero_kopf: d.hero_kopf});
     var box = hero.querySelector('.hs-slides');
-    var kopf = [d.hero_kopf, d.auktion_titel, d.auktion_datum]
-      .map(function (wert) { return String(wert || '').trim(); })
-      .filter(Boolean).join(' · ');
-    hero.querySelector('[data-h="kopf"]').textContent = kopf;
     // Bild, Titel und Los stammen ab der ersten Anzeige aus derselben CMS-Liste.
     var imgs = objekte.map(function (o, k) {
       var src = pfad(o.bild), img = document.createElement('img');
@@ -550,10 +557,14 @@
   }
 
   var aufbau = [];
-  if (document.getElementById('vorschau') || document.querySelector('[data-v="auktion_datum"]')) {
-    aufbau.push(laden('vorschau').then(vorschau).catch(function () {
-      var hero = document.getElementById('vorschau');
-      if (hero) hero.hidden = true;
+  var bildfolge = document.getElementById('vorschau');
+  if (bildfolge) {
+    aufbau.push(laden('highlights').then(highlights).catch(function () {
+      bildfolge.hidden = true;
+    }));
+  }
+  if (bildfolge || document.querySelector('[data-v="auktion_datum"]')) {
+    aufbau.push(laden('vorschau').then(auktionsdaten).catch(function () {
       document.dispatchEvent(new CustomEvent('ahhs:termin', {detail: {}}));
     }));
   }

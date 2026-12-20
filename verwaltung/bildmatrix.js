@@ -4,9 +4,9 @@
   'use strict';
   const bereiche = {
     katalog: { feld: 'bilder', speicher: 'ahhs.vorschaubilder.ansicht', name: 'Vorschaubilder' },
-    vorschau: { feld: 'objekte', speicher: 'ahhs.highlights.ansicht', name: 'Highlights' }
+    highlights: { feld: 'objekte', speicher: 'ahhs.highlights.ansicht', name: 'Highlights' }
   };
-  const bereich = () => bereiche[location.hash.match(/^#\/collections\/startseite\/entries\/(katalog|vorschau)(?:[/?]|$)/)?.[1]];
+  const bereich = () => bereiche[location.hash.match(/^#\/collections\/startseite\/entries\/(katalog|highlights)(?:[/?]|$)/)?.[1]];
   const schalter = '.header .start button[aria-controls][aria-expanded]';
   let werkzeuge, offen, frame, auswahlAktualisieren;
 

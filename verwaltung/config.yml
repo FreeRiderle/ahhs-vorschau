@@ -38,10 +38,9 @@ collections:
       preview: false
     files:
       - name: vorschau
-        label: Nächste Auktion + Highlights (großes Bild oben)
+        label: Auktionsdaten
         file: daten/vorschau.json
         fields:
-          - { name: hero_kopf, label: Überschrift im großen Bild, widget: string, required: false }
           - { name: auktion_titel, label: Name der Auktion, widget: string, hint: "z. B. Große Spielzeugauktion" }
           - { name: auktion_tage, label: Wochentage, widget: string, required: false, hint: "z. B. Freitag & Samstag" }
           - { name: auktion_datum, label: Datum (wie angezeigt), widget: string, hint: "z. B. 12.–13. März 2027" }
@@ -70,6 +69,12 @@ collections:
             fields:
               - { name: titel, label: Bezeichnung, widget: string, hint: "Zum Beispiel Bietauftrag" }
               - { name: datei, label: PDF-Datei, widget: file, accept: "application/pdf" }
+
+      - name: highlights
+        label: Highlights
+        file: daten/highlights.json
+        fields:
+          - { name: hero_kopf, label: Überschrift im großen Bild, widget: string, required: false }
           - name: objekte
             label: Objekte in der Bildfolge
             label_singular: Objekt
@@ -88,7 +93,7 @@ collections:
               - { name: alt, label: Bildbeschreibung (für Blinde und Google), widget: string, required: false }
 
       - name: katalog
-        label: Vorschau-Bilder (Laufband + Bildraster)
+        label: Vorschaubilder
         file: daten/katalog.json
         fields:
           - { name: hinweis, label: Hinweis über dem Laufband, widget: string, required: false }
@@ -109,44 +114,8 @@ collections:
               - { name: preis, label: Ausruf, widget: string, required: false, hint: "z. B. € 6.500" }
               - { name: alt, label: Bildbeschreibung, widget: string, required: false }
 
-  - name: journal
-    label: Journal
-    editor:
-      preview: false
-    files:
-      - name: beitraege
-        label: Journal-Beiträge
-        file: daten/journal.json
-        fields:
-          - name: beitraege
-            label: Beiträge
-            label_singular: Beitrag
-            widget: list
-            add_to_top: true
-            summary: "{{fields.datum}} – {{fields.titel}}"
-            hint: "Neue Beiträge erscheinen oben im Journal. Die älteren Presseberichte (2013–2019) bleiben unverändert."
-            fields:
-              - { name: titel, label: Überschrift, widget: string }
-              - { name: anker, widget: hidden }
-              - { name: datum, label: Datum, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
-              - { name: nur_monat, label: Nur Monat und Jahr anzeigen, widget: boolean, default: false, required: false }
-              - { name: rubrik, label: Rubrik, widget: select, options: [Neuigkeit, Vorschau, Ergebnisse, Rekord, Pressemitteilung, Presse, Geschichte], default: Neuigkeit }
-              - { name: quelle, label: Quelle, widget: string, required: false, hint: "z. B. NWZ Göppingen – leer lassen bei eigenen Beiträgen" }
-              - { name: untertitel, label: Unterzeile, widget: string, required: false }
-              - { name: autor, label: Autor, widget: string, required: false }
-              - { name: kurztext, label: Kurztext (Vorspann), widget: text, hint: "2–3 Sätze, erscheint auch auf der Startseite" }
-              - { name: bild, label: Bild, widget: image, required: false }
-              - { name: bild_alt, label: Bildbeschreibung, widget: string, required: false }
-              - { name: bildunterschrift, label: Bildunterschrift / Fotonachweis, widget: string, required: false }
-              - { name: text, label: Text, widget: markdown, buttons: [bold, italic, link, heading-two, bulleted-list], editor_components: [], required: false }
-
-  - name: auktionen
-    label: Auktionen
-    editor:
-      preview: false
-    files:
       - name: termine
-        label: Weitere Termine und vergangene Auktionen
+        label: Zukünftige Auktionen
         file: daten/auktionen.json
         fields:
           - name: auktionen
@@ -156,7 +125,7 @@ collections:
             required: false
             add_to_top: true
             summary: "{{fields.datum}} – {{fields.titel}}"
-            hint: "Die nächste Hauptauktion bearbeiten Sie unter Startseite. Weitere Termine erscheinen unter der Hauptauktion, vergangene unter Top Verkäufe."
+            hint: "Die Hauptauktion bearbeiten Sie unter Startseite → Auktionsdaten. Weitere Termine erscheinen mit „Vorschau“ darunter. Mit „Vergangen“ wechseln sie zu Top Verkäufe."
             fields:
               - { name: titel, label: Auktionstitel, widget: string }
               - { name: datum, label: Datum, widget: string, hint: "Zum Beispiel 12. bis 13. März 2027" }
@@ -223,3 +192,35 @@ collections:
                   - { name: alt, label: Bildbeschreibung, widget: string, hint: "Welche Objekte sind auf dem Blatt zu sehen?" }
                   - { name: breite, widget: hidden, default: 0 }
                   - { name: hoehe, widget: hidden, default: 0 }
+
+  - name: journal
+    label: Journal
+    editor:
+      preview: false
+    files:
+      - name: beitraege
+        label: Journal-Beiträge
+        file: daten/journal.json
+        fields:
+          - name: beitraege
+            label: Beiträge
+            label_singular: Beitrag
+            widget: list
+            add_to_top: true
+            summary: "{{fields.datum}} – {{fields.titel}}"
+            hint: "Neue Beiträge erscheinen oben im Journal. Die älteren Presseberichte (2013–2019) bleiben unverändert."
+            fields:
+              - { name: titel, label: Überschrift, widget: string }
+              - { name: anker, widget: hidden }
+              - { name: datum, label: Datum, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+              - { name: nur_monat, label: Nur Monat und Jahr anzeigen, widget: boolean, default: false, required: false }
+              - { name: rubrik, label: Rubrik, widget: select, options: [Neuigkeit, Vorschau, Ergebnisse, Rekord, Pressemitteilung, Presse, Geschichte], default: Neuigkeit }
+              - { name: quelle, label: Quelle, widget: string, required: false, hint: "z. B. NWZ Göppingen – leer lassen bei eigenen Beiträgen" }
+              - { name: untertitel, label: Unterzeile, widget: string, required: false }
+              - { name: autor, label: Autor, widget: string, required: false }
+              - { name: kurztext, label: Kurztext (Vorspann), widget: text, hint: "2–3 Sätze, erscheint auch auf der Startseite" }
+              - { name: bild, label: Bild, widget: image, required: false }
+              - { name: bild_alt, label: Bildbeschreibung, widget: string, required: false }
+              - { name: bildunterschrift, label: Bildunterschrift / Fotonachweis, widget: string, required: false }
+              - { name: text, label: Text, widget: markdown, buttons: [bold, italic, link, heading-two, bulleted-list], editor_components: [], required: false }
+

@@ -30,7 +30,7 @@
 <link rel="preload" href="fonts/inter-tight-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 // Schon beim Einlesen der Seite die aktuelle CMS-Reihenfolge anfordern.
-window.ahhsVorschau = fetch('daten/vorschau.json', {cache: 'no-cache', priority: 'high'})
+window.ahhsHighlights = fetch('daten/highlights.json', {cache: 'no-cache', priority: 'high'})
   .catch(function () { return null; });
 </script>
 <script type="application/ld+json">
@@ -148,7 +148,7 @@ a{color:#121212}a:hover{color:#C51415}
 @media (prefers-reduced-motion: reduce){.navwrap.is-fixed .hs-nav{animation:none}}
 .hs-hero-wrap{--steuerung:64px;--menue:64px}
 @media (max-width:940px){.hs-hero-wrap{--menue:60px}}
-/* Hero: Vorschau-Bildfolge der nächsten Auktion (Inhalte aus daten/vorschau.json) */
+/* Hero: Vorschau-Bildfolge der nächsten Auktion (Inhalte aus daten/highlights.json) */
 .hs-hero{background:#121212;color:#fff}
 .hs-hero-stage{position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;max-height:max(160px,calc(100svh - var(--briefkopf-hoehe) - var(--menue) - var(--steuerung)));display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:clamp(24px,3vw,40px);box-sizing:border-box}
 .hs-slides{position:absolute;inset:0;overflow:hidden;touch-action:pan-y}
@@ -406,8 +406,8 @@ body:has(.ai-dialog[open]){overflow:hidden}
 }
 @media (prefers-reduced-motion: reduce){.lb,.lb-img{transition:none!important}.vg-i,.ai-b{transition:none}}
 </style>
-<link rel="stylesheet" href="ergaenzungen.css?v=93dac7a5756b">
-<script src="js/gemeinsam.js?v=93dac7a5756b" defer></script>
+<link rel="stylesheet" href="ergaenzungen.css?v=68057c133fe7">
+<script src="js/gemeinsam.js?v=68057c133fe7" defer></script>
 </head>
 <body>
 
@@ -422,10 +422,10 @@ body:has(.ai-dialog[open]){overflow:hidden}
         <a href="#top" aria-current="page" data-spy="top">Start</a>
         <a href="#auktion" data-spy="auktion">Auktion</a>
         <a href="#vorschau-2027" data-spy="vorschau-2027">Vorschau 2027</a>
-        <a href="top-verkaeufe.html?v=93dac7a5756b">Top Verkäufe</a>
-        <a href="einlieferung.html?v=93dac7a5756b">Einlieferung</a>
-        <a href="journal.html?v=93dac7a5756b">Journal</a>
-        <a href="ueber-uns.html?v=93dac7a5756b">Über uns</a>
+        <a href="top-verkaeufe.html?v=68057c133fe7">Top Verkäufe</a>
+        <a href="einlieferung.html?v=68057c133fe7">Einlieferung</a>
+        <a href="journal.html?v=68057c133fe7">Journal</a>
+        <a href="ueber-uns.html?v=68057c133fe7">Über uns</a>
         <a href="#kontakt">Kontakt</a>
       </div>
       <a href="#top" class="hs-brand" aria-label="Auktionshaus Hohenstaufen – zum Seitenanfang"><span class="hs-logo"><img src="bilder/logo-hohenstaufen.svg" alt="" width="1192" height="100"></span></a>
@@ -436,7 +436,7 @@ body:has(.ai-dialog[open]){overflow:hidden}
     <h1 style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0">Auktionshaus Hohenstaufen in Göppingen – Vorschau auf die nächste Auktion: Märklin, historisches Blechspielzeug, alte Eisenbahnen &amp; Dampfmaschinen</h1>
   </header>
 
-  <!-- 1 · Highlights: Vorschau-Bildfolge (daten/vorschau.json) -->
+  <!-- 1 · Highlights: Vorschau-Bildfolge (daten/highlights.json) -->
   <section class="hs-hero-wrap">
     <div class="hs-hero" id="vorschau" role="region" aria-roledescription="Bildfolge" aria-label="Highlights der nächsten Auktion">
       <div class="hs-hero-stage">
@@ -591,14 +591,14 @@ body:has(.ai-dialog[open]){overflow:hidden}
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Auktionen</span>
           <a href="#auktion" style="text-decoration: none">Nächste Auktion</a>
           <a href="#vorschau-2027" style="text-decoration: none">Vorschau 2027</a>
-          <a href="top-verkaeufe.html?v=93dac7a5756b" style="text-decoration: none">Top Verkäufe</a>
+          <a href="top-verkaeufe.html?v=68057c133fe7" style="text-decoration: none">Top Verkäufe</a>
           <a href="#gebote" style="text-decoration: none">So bieten Sie mit</a>
         </div>
         <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Verkaufen</span>
-          <a href="einlieferung.html?v=93dac7a5756b" style="text-decoration: none">Einlieferung</a>
-          <a href="einlieferung.html?v=93dac7a5756b#suchen" style="text-decoration: none">Nachlässe &amp; Sammlungen</a>
-          <a href="ueber-uns.html?v=93dac7a5756b" style="text-decoration: none">Über uns</a>
+          <a href="einlieferung.html?v=68057c133fe7" style="text-decoration: none">Einlieferung</a>
+          <a href="einlieferung.html?v=68057c133fe7#suchen" style="text-decoration: none">Nachlässe &amp; Sammlungen</a>
+          <a href="ueber-uns.html?v=68057c133fe7" style="text-decoration: none">Über uns</a>
         </div>
         <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Kontakt</span>
@@ -622,9 +622,9 @@ body:has(.ai-dialog[open]){overflow:hidden}
       <div class="fuss-abschluss" style="display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; font-size: 13px; padding-top: 24px">
         <span>© 2026 Hohenstaufen Auktionshaus GmbH</span>
         <div style="display: flex; gap: 24px; flex-wrap: wrap">
-          <a href="impressum.html?v=93dac7a5756b" style="text-decoration: none">Impressum</a>
-          <a href="datenschutz.html?v=93dac7a5756b" style="text-decoration: none">Datenschutz</a>
-          <a href="versteigerungsbedingungen.html?v=93dac7a5756b" style="text-decoration: none">AGB</a>
+          <a href="impressum.html?v=68057c133fe7" style="text-decoration: none">Impressum</a>
+          <a href="datenschutz.html?v=68057c133fe7" style="text-decoration: none">Datenschutz</a>
+          <a href="versteigerungsbedingungen.html?v=68057c133fe7" style="text-decoration: none">AGB</a>
         </div>
       </div>
     </div>
@@ -655,6 +655,6 @@ function upd(){var y=Math.min(innerHeight*.35,240),id='top';secs.forEach(functio
   if(id===cur)return;cur=id;links.forEach(function(a){if(a.dataset.spy===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 var q=false;addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(function(){q=false;upd()})}},{passive:true});upd();})();
 </script>
-<script src="js/inhalte.js?v=93dac7a5756b" defer></script>
+<script src="js/inhalte.js?v=68057c133fe7" defer></script>
 </body>
 </html>
