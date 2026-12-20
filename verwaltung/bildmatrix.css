@@ -1,4 +1,4 @@
-/* Nur der Bildeditor des Vorschaukatalogs erhält die Ansichtsumschaltung. */
+/* Bildauswahl für Vorschaubilder und große Highlights. */
 .bildansicht, .bildauswahl {
   display: flex;
   align-items: center;
@@ -121,8 +121,23 @@
   box-sizing: border-box;
   padding: 8px;
 }
+.objektzeile { display: none }
+.bildmatrix .summary .objektzeile {
+  display: block;
+  margin: 8px 10px 0;
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  color: var(--sui-primary-accent-color-text);
+}
+.bildmatrix .objektnummer {
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
 .bildmatrix .item-body > .summary .truncated-text {
-  margin: 9px 10px;
+  margin: 4px 10px 9px;
   min-height: 36px;
   line-height: 18px;
   font-size: 13px;
@@ -139,5 +154,5 @@
   .bildmatrix [data-einfuegen="nach"]::before { right: -5px }
   .bildansicht button svg { display: none }
   .bildmatrix:not(.bilddetails) .item-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px }
-  [data-key-path="bilder"] .toolbar.top:has(.bildansicht) { flex-wrap: wrap; height: auto; row-gap: 4px; padding-block: 6px }
+  .toolbar.top:has(.bildansicht) { flex-wrap: wrap; height: auto; row-gap: 4px; padding-block: 6px }
 }

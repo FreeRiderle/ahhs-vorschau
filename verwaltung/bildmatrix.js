@@ -1,12 +1,35 @@
-// Zweite Ansicht für das Listenfeld „Bilder“. Sveltia behält die Originalfelder,
+// Zweite Ansicht für Vorschau-Bilder und Highlights. Sveltia behält die Originalfelder,
 // die Bildquellen, die Reihenfolge und den gesamten Speichervorgang.
 (function () {
   'use strict';
-  const schluessel = 'ahhs.vorschaubilder.ansicht';
-  const feld = '[data-key-path="bilder"][data-field-type="list"]';
+  const bereiche = {
+    katalog: { feld: 'bilder', speicher: 'ahhs.vorschaubilder.ansicht', name: 'Vorschaubilder' },
+    vorschau: { feld: 'objekte', speicher: 'ahhs.highlights.ansicht', name: 'Highlights' }
+  };
+  const bereich = () => bereiche[location.hash.match(/^#\/collections\/startseite\/entries\/(katalog|vorschau)(?:[/?]|$)/)?.[1]];
   const schalter = '.header .start button[aria-controls][aria-expanded]';
-  let ansicht = 'liste', werkzeuge, offen, frame, auswahlAktualisieren;
-  try { if (localStorage.getItem(schluessel) === 'matrix') ansicht = 'matrix'; } catch (_) {}
+  let werkzeuge, offen, frame, auswahlAktualisieren;
+
+  function objektAnzeigen(zusammenfassung, bildpfad) {
+    // Der Vorschaulink kann eine temporäre Blob-URL sein. Der Originalpfad
+    // stammt deshalb direkt aus dem aktuell bearbeiteten CMS-Eintrag.
+    let datei = String(bildpfad || '').split(/[?#]/)[0].split('/').pop();
+    try { datei = decodeURIComponent(datei); } catch (_) {}
+    const nummer = datei.replace(/\.[^.]+$/, '').replace(/-highlight$/i, '');
+    let zeile = zusammenfassung.querySelector('.objektzeile');
+    if (!nummer) {
+      zeile?.remove();
+      return;
+    }
+    if (!zeile) {
+      zeile = document.createElement('span');
+      zeile.className = 'objektzeile';
+      zeile.innerHTML = 'Objekt <strong class="objektnummer"></strong>';
+      zusammenfassung.insertBefore(zeile, zusammenfassung.querySelector('.truncated-text'));
+    }
+    const wert = zeile.querySelector('.objektnummer');
+    if (wert.textContent !== nummer) wert.textContent = nummer;
+  }
 
   function sortierung(bilder, wahl) {
     let auswahl = new Set(), anzahl = 0, zug, marke;
@@ -36,6 +59,7 @@
       felder.forEach((feld, i) => {
         const zusammenfassung = feld.querySelector('.item-body > .summary');
         if (!zusammenfassung) return; // Sveltia lädt entfernte Zeilen beim Scrollen nach.
+        objektAnzeigen(zusammenfassung, raster.ahhsBildpfad(i));
         zusammenfassung.draggable = anzahl > 1;
         const kachel = feld.querySelector('.item');
         let box = kachel.querySelector('.bildwahl');
@@ -156,15 +180,17 @@
     return anzeigen;
   }
 
-  function einrichten(bilder, leiste) {
+  function einrichten(bilder, leiste, eintrag) {
     const aktionen = leiste.querySelector('.actions');
     const tasten = aktionen?.querySelectorAll('button');
     if (tasten?.length !== 2) return;
     const [aufklappen, zuklappen] = tasten;
+    let ansicht = 'liste';
+    try { if (localStorage.getItem(eintrag.speicher) === 'matrix') ansicht = 'matrix'; } catch (_) {}
     const wahl = document.createElement('div');
     wahl.className = 'bildansicht';
     wahl.setAttribute('role', 'group');
-    wahl.setAttribute('aria-label', 'Ansicht der Vorschaubilder');
+    wahl.setAttribute('aria-label', 'Ansicht der ' + eintrag.name);
     wahl.innerHTML =
       '<button type="button" data-ansicht="liste"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h2m2 0h10M1 8h2m2 0h10M1 13h2m2 0h10"/></svg>Liste</button>' +
       '<button type="button" data-ansicht="matrix"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v4H2zM10 2h4v4h-4zM2 10h4v4H2zM10 10h4v4h-4z"/></svg>Matrix</button>' +
@@ -176,7 +202,7 @@
 
     function wechseln(wert) {
       ansicht = wert;
-      try { localStorage.setItem(schluessel, wert); } catch (_) {}
+      try { localStorage.setItem(eintrag.speicher, wert); } catch (_) {}
       const matrix = wert === 'matrix';
       bilder.classList.toggle('bildmatrix', matrix);
       bilder.classList.remove('bilddetails');
@@ -211,11 +237,12 @@
 
   function aktualisieren() {
     frame = null;
-    if (!/^#\/collections\/startseite\/entries\/katalog(?:[/?]|$)/.test(location.hash)) return;
-    const bilder = document.querySelector(feld);
+    const eintrag = bereich();
+    if (!eintrag) return;
+    const bilder = document.querySelector('[data-key-path="' + eintrag.feld + '"][data-field-type="list"]');
     const leiste = bilder?.querySelector('.toolbar.top');
     if (!leiste) return;
-    if (!leiste.contains(werkzeuge)) einrichten(bilder, leiste);
+    if (!leiste.contains(werkzeuge)) einrichten(bilder, leiste, eintrag);
     auswahlAktualisieren?.();
     if (!bilder.classList.contains('bildmatrix')) return;
 
@@ -238,7 +265,7 @@
   }
 
   function planen() {
-    if (!frame && location.hash.startsWith('#/collections/startseite/entries/katalog')) {
+    if (!frame && bereich()) {
       frame = requestAnimationFrame(aktualisieren);
     }
   }

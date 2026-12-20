@@ -65,6 +65,7 @@ collections:
             min: 1
             add_to_top: false
             summary: "{{fields.titel}}"
+            thumbnail: bild
             hint: "Reihenfolge per Ziehen ändern. Bilder am besten im Querformat (16:10), mindestens 2000 px breit, Objekt mittig."
             fields:
               - { name: bild, label: Bild, widget: image }
