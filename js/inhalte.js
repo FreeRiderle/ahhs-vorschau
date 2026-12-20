@@ -179,12 +179,6 @@
     text(0);
     if (n < 2) { navi.hidden = true; return; }
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function pfeil(richtung, label) {
-      var d = richtung < 0 ? 'M21 12H3M10 5l-7 7 7 7' : 'M3 12h18M14 5l7 7-7 7';
-      return '<button type="button" class="hs-hb" data-r="' + richtung + '" aria-label="' + label + '">' +
-        '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">' +
-        '<path d="' + d + '"/></svg></button>';
-    }
     navi.innerHTML = pfeil(-1, 'Vorheriges Objekt') +
       '<div class="hs-segs">' + objekte.map(function (o, k) {
         return '<button type="button" class="hs-seg" aria-label="Objekt ' + (k + 1) + ' von ' + n + ': ' + esc(o.titel || '') + '"><i></i></button>';
@@ -198,13 +192,7 @@
         im.classList.toggle('is-on', j === i);
         im.parentElement.classList.toggle('is-on', j === i);
       });
-      segs.forEach(function (s, j) {
-        s.classList.toggle('is-done', j < i);
-        s.classList.remove('is-on');
-        s.setAttribute('aria-current', j === i ? 'true' : 'false');
-      });
-      void segs[i].offsetWidth; // Animation neu starten
-      segs[i].classList.add('is-on');
+      fortschritt(segs, i);
       text(i);
     }
     segs.forEach(function (s, j) {
@@ -236,87 +224,53 @@
     zeige(0);
   }
 
-  /* ---------- Laufband: läuft links → rechts, mit Maus/Finger verschiebbar (mit Schwung), pausiert bei Hover ---------- */
-  var TEMPO = 0.037; // px pro ms, unabhängig von der Zahl der Bilder
-
-  // Ganze Zeilen statt einzelner Bilder verschieben. Auch bei einer ungeraden
-  // Bildanzahl schließt jede Zeile direkt an ihren eigenen Anfang an.
-  function rasterZeilen(w, bilder) {
-    var spalten = Number(getComputedStyle(w).getPropertyValue('--spalten'));
-    var anzahl = bilder.length > spalten ? Math.min(3, Math.floor(bilder.length / spalten)) : 0;
-    if (w.querySelectorAll('.vg-row').length !== anzahl) {
-      w.replaceChildren();
-      if (!anzahl) w.append.apply(w, bilder);
-      for (var i = 0; i < anzahl; i++) {
-        var zeile = document.createElement('div'), satz = document.createElement('div');
-        zeile.className = 'vg-row';
-        satz.className = 'vg-set';
-        var von = Math.ceil(i * bilder.length / anzahl), bis = Math.ceil((i + 1) * bilder.length / anzahl);
-        satz.append.apply(satz, bilder.slice(von, bis));
-        zeile.appendChild(satz);
-        w.appendChild(zeile);
-      }
-    }
-    return Array.from(w.querySelectorAll('.vg-row'));
+  function pfeil(richtung, label) {
+    var d = richtung < 0 ? 'M21 12H3M10 5l-7 7 7 7' : 'M3 12h18M14 5l7 7-7 7';
+    return '<button type="button" class="hs-hb" data-r="' + richtung + '" aria-label="' + label + '">' +
+      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">' +
+      '<path d="' + d + '"/></svg></button>';
   }
 
+  function fortschritt(segs, i) {
+    segs.forEach(function (s, j) {
+      s.classList.toggle('is-done', j < i);
+      s.classList.remove('is-on');
+      s.setAttribute('aria-current', j === i ? 'true' : 'false');
+    });
+    void segs[i].offsetWidth; // Animation neu starten
+    segs[i].classList.add('is-on');
+  }
+
+  /* ---------- Laufband: läuft links → rechts, mit Maus/Finger verschiebbar (mit Schwung), pausiert bei Hover ---------- */
+  var TEMPO = 0.037; // px pro ms, unabhängig von der Zahl der Bilder
   function laufband(w) {
-    if (!w || w.classList.contains('is-js') || !window.requestAnimationFrame) return;
-    var bilder = w.matches('[data-katalog-raster]') ? Array.from(w.children) : null;
-    var band = w.querySelector('.hs-lots'), zeilen = [], x = 0, hover = false, drag = null, v = 0, last = 0;
-    var still = matchMedia('(prefers-reduced-motion: reduce)'), sichtbar = true;
-    if (!bilder && (!band || !band.firstElementChild)) return;
+    var t = w && w.querySelector('.hs-lots');
+    if (!t || !t.firstElementChild || w.classList.contains('is-js') || !window.requestAnimationFrame) return;
+    var auto = !matchMedia('(prefers-reduced-motion: reduce)').matches, half = 0, x = 0, hover = false, drag = null, v = 0, last = 0;
+    w.classList.add('is-js');
     function measure() {
-      var vorher = zeilen[0];
-      zeilen = (bilder ? rasterZeilen(w, bilder) : [band]).map(function (t) {
-        var breite = t.firstElementChild.getBoundingClientRect().width;
-        // Die zusätzliche Kopie bleibt für Tastatur und Screenreader verborgen.
-        var anzahl = breite ? 1 + Math.ceil(w.clientWidth / breite) : 1;
-        while (t.children.length < anzahl) {
-          var kopie = t.firstElementChild.cloneNode(true);
-          kopie.setAttribute('aria-hidden', 'true');
-          kopie.querySelectorAll('button').forEach(function (b) { b.tabIndex = -1; });
-          t.appendChild(kopie);
-        }
-        while (t.children.length > anzahl) t.lastElementChild.remove();
-        return { band: t, breite: breite };
-      });
-      w.classList.toggle('is-js', !!zeilen.length);
-      x = vorher && vorher.breite && zeilen.length ? x * zeilen[0].breite / vorher.breite : 0;
-      draw();
+      var h = t.firstElementChild.getBoundingClientRect().width;
+      if (!h) return;
+      // Nach einem ganzen Durchlauf muss immer noch die Fensterbreite gefüllt sein.
+      var anzahl = 1 + Math.max(1, Math.ceil(w.clientWidth / h));
+      while (t.children.length < anzahl) t.appendChild(t.lastElementChild.cloneNode(true));
+      while (t.children.length > anzahl) t.lastElementChild.remove();
+      x = half ? x * h / half : -h;
+      half = h;
     }
-    function draw() {
-      zeilen.forEach(function (z) {
-        if (!z.breite) return;
-        var links = x % z.breite;
-        if (links > 0) links -= z.breite;
-        z.band.style.transform = 'translate3d(' + links + 'px,0,0)';
-      });
-    }
+    function wrap() { if (!half) return; while (x > 0) x -= half; while (x <= -half) x += half; }
+    function draw() { t.style.transform = 'translate3d(' + x + 'px,0,0)'; }
     function tick(now) {
       var dt = Math.min(now - (last || now), 64); last = now;
-      if (!drag && sichtbar && zeilen.length && !(lb && !lb.el.hidden)) {
-        if (Math.abs(v) > .02) { x += v * dt; v *= Math.pow(.94, dt / 16); draw(); }
-        else if (!still.matches && !hover && !(w.contains(document.activeElement) && document.activeElement.matches(':focus-visible'))) {
-          x += dt * TEMPO; draw();
-        }
+      if (!drag && half) {
+        if (Math.abs(v) > .02) { x += v * dt; v *= Math.pow(.94, dt / 16); } else { v = 0; if (auto && !hover) x += dt * TEMPO; }
+        wrap(); draw();
       }
       requestAnimationFrame(tick);
     }
-    if (window.IntersectionObserver) {
-      new IntersectionObserver(function (entries) { sichtbar = entries[0].isIntersecting; }).observe(w);
-    }
-    w.addEventListener('focusin', function (e) {
-      if (!e.target.matches(':focus-visible') || !zeilen.length) return;
-      var satz = e.target.closest('.vg-set,.hs-lots-set');
-      if (!satz) return;
-      v = 0;
-      x = satz.getBoundingClientRect().left - e.target.getBoundingClientRect().left;
-      draw();
-    });
     w.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
     w.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hover = false; });
-    w.addEventListener('pointerdown', function (e) { if (!zeilen.length || e.button > 0) return; drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x0: x, lx: e.clientX, lt: e.timeStamp, on: false }; v = 0; });
+    w.addEventListener('pointerdown', function (e) { if (e.button > 0) return; drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x0: x, lx: e.clientX, lt: e.timeStamp, on: false }; v = 0; });
     w.addEventListener('pointermove', function (e) {
       if (!drag || e.pointerId !== drag.id) return;
       var dx = e.clientX - drag.sx;
@@ -329,7 +283,7 @@
       var dt = e.timeStamp - drag.lt;
       if (dt > 0) v = .8 * v + .2 * ((e.clientX - drag.lx) / dt);
       drag.lx = e.clientX; drag.lt = e.timeStamp;
-      x = drag.x0 + dx; draw(); e.preventDefault();
+      x = drag.x0 + dx; wrap(); draw(); e.preventDefault();
     });
     function end(e) {
       if (!drag || e.pointerId !== drag.id) return;
@@ -342,11 +296,76 @@
     w.addEventListener('dragstart', function (e) { e.preventDefault(); });
     window.addEventListener('resize', measure);
     window.addEventListener('load', measure);
-    measure(); requestAnimationFrame(tick);
+    measure(); draw(); requestAnimationFrame(tick);
   }
   function laufbandFuellen(track, html) {
-    track.innerHTML = '<div class="hs-lots-set">' + html + '</div>';
+    // Eine für Screenreader und Tastatur ausgeblendete Kopie für die Wiederholung.
+    track.innerHTML = '<div class="hs-lots-set">' + html + '</div><div class="hs-lots-set" aria-hidden="true">' +
+      html.replace(/alt="[^"]*"/g, 'alt=""').replace(/<button /g, '<button tabindex="-1" ') + '</div>';
     laufband(track.closest('.hs-lots-wrap'));
+  }
+
+  /* ---------- Galerie: ganze Seiten mit bis zu drei Reihen ---------- */
+  function rasterSeiten(raster) {
+    var galerie = raster.closest('.vg-gallery'), bilder = Array.from(raster.children);
+    var navi = galerie.querySelector('.vg-nav'), spalten = 0, seite = 0, anzahl = 0, segmente = [];
+    function zeige(k) {
+      seite = (k + anzahl) % anzahl;
+      var start = seite * spalten * 3, ende = Math.min(start + spalten * 3, bilder.length);
+      bilder.forEach(function (b, i) { b.hidden = i < start || i >= ende; });
+      // Eine kurze Schlussreihe zentrieren und den freien Platz für größere Bilder nutzen.
+      var breite = Math.min(spalten, Math.max(Math.ceil(spalten / 2), ende - start));
+      raster.style.setProperty('--pro-reihe', breite);
+      if (anzahl > 1) fortschritt(segmente, seite);
+    }
+    function einteilen() {
+      var neu = Number(getComputedStyle(raster).getPropertyValue('--spalten'));
+      if (neu === spalten) return;
+      var erstes = seite * spalten * 3;
+      spalten = neu;
+      anzahl = Math.ceil(bilder.length / (spalten * 3));
+      navi.hidden = anzahl < 2;
+      raster.classList.toggle('is-paged', anzahl > 1);
+      navi.innerHTML = navi.hidden ? '' : pfeil(-1, 'Vorherige Galerieseite') +
+        '<div class="hs-segs">' + Array.from({ length: anzahl }, function (_, j) {
+          return '<button type="button" class="hs-seg" aria-label="Galerieseite ' + (j + 1) + ' von ' + anzahl + '"><i></i></button>';
+        }).join('') + '</div>' + pfeil(1, 'Nächste Galerieseite');
+      segmente = Array.from(navi.querySelectorAll('.hs-seg'));
+      zeige(Math.floor(erstes / (spalten * 3)));
+    }
+    navi.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (b) zeige(b.dataset.r ? seite + Number(b.dataset.r) : segmente.indexOf(b));
+    });
+    navi.addEventListener('animationend', function (e) {
+      if (e.animationName === 'hs-prog' && e.target.closest('.hs-seg') === segmente[seite]) zeige(seite + 1);
+    });
+    galerie.addEventListener('keydown', function (e) {
+      if (anzahl < 2 || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+      e.preventDefault();
+      zeige(seite + (e.key === 'ArrowLeft' ? -1 : 1));
+      if (raster.contains(e.target)) bilder[seite * spalten * 3].focus({ preventScroll: true });
+      else if (e.target.matches('.hs-seg')) segmente[seite].focus({ preventScroll: true });
+    });
+    var start = null;
+    raster.addEventListener('pointerdown', function (e) { start = e.isPrimary && e.button === 0 ? e : null; });
+    raster.addEventListener('pointercancel', function () { start = null; });
+    raster.addEventListener('pointerup', function (e) {
+      if (!start || e.pointerId !== start.pointerId || anzahl < 2) return;
+      var dx = e.clientX - start.clientX, dy = e.clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) < 40 || Math.abs(dy) > Math.abs(dx)) return;
+      raster.dataset.gezogen = '1';
+      setTimeout(function () { delete raster.dataset.gezogen; }, 0);
+      zeige(seite + (dx < 0 ? 1 : -1));
+    });
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (entries) {
+        galerie.classList.toggle('is-away', !entries[0].isIntersecting);
+      }).observe(galerie);
+    } else galerie.classList.remove('is-away');
+    window.addEventListener('resize', einteilen);
+    einteilen();
   }
 
   /* ---------- Startseite: Vorschau 2027 – ausgewählte Laufbilder + alle Bilder im Raster ---------- */
@@ -373,9 +392,9 @@
         return '<button type="button" class="vg-i" data-i="' + k + '" aria-label="Bild ' + (k + 1) + ' von ' + alle.length + ' vergrößern' + (b.alt || b.titel ? ': ' + esc(b.alt || b.titel) : '') + '">' +
           '<img src="' + esc(pfad(b.bild)) + '" alt="" width="600" height="450" loading="lazy" decoding="async"></button>';
       }).join('');
-      laufband(raster);
+      rasterSeiten(raster);
       zoomGruppe(raster, alle);
-      if (location.hash === '#bildergalerie') raster.scrollIntoView({ behavior: 'instant' });
+      if (location.hash === '#bildergalerie') raster.closest('.vg-gallery').scrollIntoView({ behavior: 'instant' });
     }
   }
 
@@ -478,7 +497,7 @@
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { gewischt = true; show(i + (dx < 0 ? 1 : -1)); }
     });
     stage.addEventListener('pointercancel', function () { sx = null; });
-    lb = { open: open, close: close, el: el };
+    lb = { open: open, close: close };
     return lb;
   }
 
