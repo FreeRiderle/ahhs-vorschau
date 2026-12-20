@@ -147,7 +147,7 @@
     },
     {
       "bild": "/bilder/uploads/2-22.webp",
-      "laufbild": false,
+      "laufbild": true,
       "titel": "",
       "details": "",
       "los": "",
