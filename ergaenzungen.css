@@ -76,6 +76,10 @@
   background: currentColor;
 }
 .ab-role { margin-top: 8px }
+.au-list p, .ai-facts dd, .j-art > p { text-wrap: pretty }
+#ab-meilensteine { scroll-margin-top: 80px }
+#uebersicht { scroll-margin-top: calc(var(--briefkopf-hoehe) + 64px) }
+.j-title { text-wrap: balance }
 .j-kicker { margin: 0 }
 .j-year h2 { margin: 0 0 12px }
 
@@ -117,6 +121,39 @@
 
 /* Fußzeile im gleichen Grau wie der Briefkopf. */
 footer#kontakt { background: var(--logo-grau); color: #121212 }
+.fuss-inhalt {
+  display: grid;
+  grid-template-columns: 2.8fr 1fr minmax(166px,1.05fr) minmax(210px,1.35fr) minmax(210px,1.45fr);
+  gap: 40px clamp(24px, 2.5vw, 48px);
+}
+.kontakt-zeiten {
+  display: grid;
+  align-content: start;
+  gap: 24px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.kontakt-zeiten h3 {
+  margin: 0 0 12px;
+  color: #505050;
+  font-size: 12px;
+  font-weight: inherit;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.kontakt-zeiten p { margin: 0; font-weight: 600 }
+.kontakt-zeiten small { display: block; font-size: inherit; text-wrap: balance }
+@media (min-width: 760px) and (max-width: 1199px) {
+  .fuss-inhalt { grid-template-columns: 1.8fr 1fr 1fr }
+  .kontakt-zeiten { grid-column: span 2; grid-template-columns: 1fr 1fr }
+}
+@media (max-width: 759px) {
+  .fuss-inhalt { grid-template-columns: 1fr 1fr; gap: 36px 20px }
+  .fuss-inhalt > form { grid-column: 1 / -1 }
+}
+@media (max-width: 519px) {
+  .fuss-inhalt > :nth-last-child(-n+2) { grid-column: 1 / -1 }
+}
 #kontakt .fuss-hinweis, #kontakt label[for="hs-mail"] { color: #505050 }
 #kontakt .fuss-abschluss { color: #505050; border-top: 1px solid #c5c5c5 }
 #kontakt .fuss-abschluss div { flex-wrap: wrap }
@@ -197,7 +234,7 @@ a.kontakt-telefon { color: inherit; white-space: nowrap; text-underline-offset: 
 /* Kontaktkarte */
 html:has(#kontakt-karte[open]){overflow:hidden}
 #kontakt-karte{
- --kh-red:#c51415;--kh-hot:#ef3e36;--kh-gap:clamp(28px,4.2vw,56px);
+ --kh-red:#c51415;--kh-hot:#ef3e36;--kh-gap:clamp(28px,4.2vw,min(56px,7dvh));
  width:min(996px,calc(100vw - 80px));max-width:none;max-height:calc(100dvh - 60px);padding:0;margin:auto;box-sizing:border-box;
  border:0;background:#121212;color:#fcfbf7;font-family:"Inter Tight",sans-serif;
  box-shadow:0 20px 70px #0006;overscroll-behavior:contain;scrollbar-color:#555 #191919;
@@ -221,15 +258,14 @@ html:has(#kontakt-karte[open]){overflow:hidden}
 #kh-titel{width:fit-content;margin:20px 0 0;font-size:clamp(64px,7.8vw,104px);font-weight:650;letter-spacing:-.05em;line-height:.98}
 #kh-titel span{color:#d61b1a}
 .kh-zug{aspect-ratio:580/172;background:url(bilder/kontakt-dampflok.svg) center bottom / contain no-repeat;position:absolute;bottom:-6px;right:6.8%;width:45%;height:auto;overflow:visible}
-#kh-details,.kh-aktion{display:grid;grid-template-columns:1fr 1fr}
-#kh-details{padding:calc(var(--kh-gap)*.8) 0}
-.kh-info{padding-inline:var(--kh-gap) 22px;display:flex;flex-direction:column;justify-content:flex-start}
+.kh-aktion{display:grid;grid-template-columns:1fr 1fr}
+#kh-details{display:grid;grid-template-columns:1fr 1.15fr 1fr;padding:calc(var(--kh-gap)*.8) 0}
+.kh-info{padding-inline:calc(var(--kh-gap)*.7);display:flex;flex-direction:column;justify-content:flex-start}
 .kh-info+.kh-info{border-left:1px solid #414140}
 .kh-info h3{color:#d6d3cc}
 #kontakt-karte .kh-info h3 svg{color:#f3463e;stroke-width:1.8;width:21px;height:21px}
-.kh-info p{margin:17px 0 14px;font-size:clamp(23px,2.52vw,32px);line-height:1.17;letter-spacing:-.025em;font-weight:520}
+.kh-info p{margin:17px 0 14px;font-size:clamp(21px,2.35vw,28px);line-height:1.17;letter-spacing:-.025em;font-weight:520}
 .kh-info small{color:#b4b1ac;font-size:clamp(14px,1.3vw,16px);line-height:1.35;text-wrap:balance}
-.kh-info small span{white-space:nowrap}
 .kh-aktion a{padding:29px calc(var(--kh-gap)*.62) 31px var(--kh-gap);display:flex;gap:16px;align-items:center;font-size:clamp(17px,1.76vw,22px);font-weight:540;line-height:1.2;letter-spacing:-.012em;transition:background .18s}
 .kh-aktion small{font-size:11px;letter-spacing:.13em;margin-bottom:6px;color:#edebe7}
 #kontakt-karte .kh-aktion svg.kh-pfeil{margin-left:auto;height:20px;width:20px;align-self:center;transition:transform .18s}
@@ -273,33 +309,38 @@ html:has(#kontakt-karte[open]){overflow:hidden}
  .kh-zug{width:78%}
  .kh-aktion a{padding-block:14px}
 }
-@media(min-width:550px) and (max-height:560px){
+@media(max-width:780px) and (max-height:760px){
+ .kh-kopf{padding-top:16px}
+ #kh-titel{margin-top:8px;font-size:clamp(42px,8dvh,54px)}
+ .kh-zug{width:min(67%,230px)}
+ .kh-info{padding-block:clamp(8px,calc(4dvh - 14px),16px)}
+ .kh-info p{margin:4px 0 2px;font-size:19px}
+ .kh-aktion a{padding-block:9px}
+}
+@media(min-width:520px) and (max-height:610px){
  #kontakt-karte{width:min(950px,calc(100vw - 28px));max-height:calc(100dvh - 16px);--kh-gap:clamp(16px,3vw,26px)}
  .kh-kopf{padding:17px var(--kh-gap) 15px;border-bottom-width:3px}
  #kh-titel{font-size:clamp(42px,6.6vw,65px);margin-top:7px}
  .kh-marke,.kh-info h3{font-size:10px;letter-spacing:.09em}
  .kh-zug{display:block;position:absolute;margin:0;bottom:-4px;width:min(40%,310px);right:10%}
- #kh-details,.kh-aktion{grid-template-columns:1fr 1fr}
+ .kh-aktion{grid-template-columns:1fr 1fr}
+ #kh-details{grid-template-columns:1fr 1.26fr 1fr}
  #kh-details{padding:14px 0}
- .kh-info{padding-inline:var(--kh-gap) 12px;padding-block:0}
+ .kh-info{padding-inline:clamp(10px,2.3vw,22px);padding-block:0}
  .kh-info+.kh-info{border-left:1px solid #414140;border-top:none}
- .kh-info p{font-size:clamp(18px,2.8vw,24px);margin:7px 0 5px}
+ .kh-info p{font-size:clamp(16px,2.6vw,23px);margin:7px 0 5px}
  .kh-info small{font-size:12px}
  .kh-aktion a{font-size:clamp(14px,2.1vw,18px);gap:9px;padding:13px var(--kh-gap)}
  .kh-aktion small{font-size:9px;margin:0 0 3px}
  #kontakt-karte .kh-aktion svg{width:18px;height:18px}
  .kh-close{top:4px;right:4px}
 }
-@media(min-width:550px) and (max-width:700px) and (max-height:560px){
+@media(min-width:520px) and (max-width:700px) and (max-height:610px){
  #kontakt-karte .kh-aktion svg.kh-pfeil{display:none}
+ .kh-info{padding-inline:10px}
+ .kh-aktion a{padding-inline:12px}
 }
 @media(prefers-reduced-motion:reduce){
  #kontakt-karte[open]{animation:none}
  #kontakt-karte *{transition:none}
 }
-
-.navwrap:not(.is-fixed) .hs-nav::after{content:"Testansicht";margin:0 16px 0 auto;padding-left:16px;background:linear-gradient(currentColor,currentColor) left center/8px 8px no-repeat;color:#c51415;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-#testansicht{width:min(440px,92vw);box-sizing:border-box;border:0;padding:24px;color:#121212;background:#f4f2ee;line-height:1.5}
-#testansicht::backdrop{background:rgb(18 18 18 / .73)}
-#testansicht h2{margin:0;font-size:30px}
-#testansicht button{font:inherit;min-height:44px;background:#121212;color:white;border:0;padding:0 20px;cursor:pointer}

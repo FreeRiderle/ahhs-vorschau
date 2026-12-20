@@ -22,11 +22,6 @@
             <p>Rosenstrasse 15<br>73033 Göppingen</p>
             <small class="kh-fax"></small>
           </div>
-          <div class="kh-info">
-            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg>Öffnungszeiten</h3>
-            <p class="kh-zeiten"></p>
-            <small>Vorbesichtigung an Auktionstagen <span>ab 9:00 Uhr</span></small>
-          </div>
         </div>
         <div class="kh-aktion">
           <a class="kh-tel">
@@ -51,7 +46,14 @@
     link.querySelector('span').append(quelle.textContent);
   }
   karte.querySelector('.kh-fax').textContent = footer.querySelector('.kontakt-fax').textContent;
-  karte.querySelector('.kh-zeiten').append(footer.querySelector('.kontakt-zeiten').cloneNode(true));
+  const details = karte.querySelector('#kh-details');
+  for (const abschnitt of footer.querySelectorAll('.kontakt-zeiten > div')) {
+    const block = abschnitt.cloneNode(true);
+    block.className = 'kh-info kh-zeiten';
+    block.querySelector('h3').insertAdjacentHTML('afterbegin',
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg>');
+    details.append(block);
+  }
 
   let ausloeser;
   function kontaktOeffnen(link) {
@@ -95,11 +97,6 @@
   adresse.form.querySelector('button').type = 'submit';
   adresse.form.addEventListener('submit', event => {
     event.preventDefault();
-    const hinweis = document.getElementById('testansicht');
-    if (hinweis) {
-      hinweis.showModal();
-      return;
-    }
     entwurf(email, 'Anmeldung zum Newsletter', 'Guten Tag,\n\nbitte nehmen Sie die E-Mail-Adresse '
       + adresse.value.trim() + ' in Ihren Newsletter-Verteiler auf.\n\nVielen Dank!');
   });
@@ -143,10 +140,3 @@
       .catch(() => { /* Bei einem Lesefehler bleibt der ursprüngliche Text stehen. */ });
   }
 })();
-
-document.addEventListener('click', function (event) {
-  if (event.target.closest('a[href="#testansicht"]')) {
-    event.preventDefault();
-    document.getElementById('testansicht').showModal();
-  }
-});

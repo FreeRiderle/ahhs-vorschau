@@ -46,8 +46,9 @@ collections:
           - { name: auktion_tage, label: Wochentage, widget: string, required: false, hint: "z. B. Freitag & Samstag" }
           - { name: auktion_datum, label: Datum (wie angezeigt), widget: string, hint: "z. B. 12.–13. März 2027" }
           - { name: auktion_info, label: Ort / Zusatzzeile, widget: string, required: false, hint: "z. B. Rosenstrasse 15, Göppingen" }
-          - { name: katalog_text, label: Hinweis zum Katalog, widget: string, required: false, hint: "z. B. Erscheint voraussichtlich 4 Wochen vor Auktionsbeginn." }
-          - { name: katalog_pdf, label: Auktionskatalog (PDF), widget: file, required: false, accept: "application/pdf", hint: "Die PDF erscheint im Abschnitt Katalog. Eine Bestellung per E-Mail bleibt möglich." }
+          - { name: katalog_text, label: Hinweis zum Printkatalog, widget: string, required: false, hint: "z. B. Erscheint etwa vier Wochen vor Auktionsbeginn." }
+          - { name: sitzplatz_text, label: Hinweis zur Sitzplatzreservierung, widget: text, required: false, hint: "Bitte die Verfügbarkeit für jede Auktion prüfen. Bei leerem Feld erscheint der allgemeine Hinweis zur frühzeitigen Reservierung." }
+          - { name: katalog_pdf, label: Auktionskatalog (PDF), widget: file, required: false, accept: "application/pdf", hint: "Die PDF erscheint als Download beim Printkatalog. Der gedruckte Katalog kann weiterhin per E-Mail bestellt werden." }
           - name: dokumente
             label: Weitere PDF-Dateien
             label_singular: PDF-Datei
@@ -111,7 +112,9 @@ collections:
             hint: "Neue Beiträge erscheinen oben im Journal. Die älteren Presseberichte (2013–2019) bleiben unverändert."
             fields:
               - { name: titel, label: Überschrift, widget: string }
+              - { name: anker, widget: hidden }
               - { name: datum, label: Datum, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+              - { name: nur_monat, label: Nur Monat und Jahr anzeigen, widget: boolean, default: false, required: false }
               - { name: rubrik, label: Rubrik, widget: select, options: [Neuigkeit, Vorschau, Ergebnisse, Rekord, Pressemitteilung, Presse, Geschichte], default: Neuigkeit }
               - { name: quelle, label: Quelle, widget: string, required: false, hint: "z. B. NWZ Göppingen – leer lassen bei eigenen Beiträgen" }
               - { name: untertitel, label: Unterzeile, widget: string, required: false }

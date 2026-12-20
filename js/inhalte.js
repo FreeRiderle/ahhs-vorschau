@@ -32,6 +32,8 @@
     return m ? MONATE[m[2] - 1] + ' ' + m[1] : '';
   }
   function slug(b) {
+    // Links aus den Meilensteinen bleiben auch bei Änderungen am Titel und Datum erhalten.
+    if (/^[a-z][a-z0-9-]*$/.test(b.anker || '')) return b.anker;
     var t = String(b.titel || 'beitrag').toLowerCase()
       .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
       .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
@@ -118,6 +120,7 @@
     ['auktion_titel', 'auktion_tage', 'auktion_datum', 'auktion_info', 'katalog_text'].forEach(function (k) {
       setze(k, d[k] || '');
     });
+    if (d.sitzplatz_text?.trim()) setze('sitzplatz_text', d.sitzplatz_text.trim());
     var katalogHinweis = document.querySelector('[data-v="katalog_text"]');
     if (katalogHinweis) {
       var links = pdfLink(d.katalog_pdf, 'Katalog') + (d.dokumente || []).map(function (doc) {
@@ -437,7 +440,8 @@
       var a = document.createElement('article');
       a.className = 'j-art';
       a.id = slug(b);
-      var kicker = [b.rubrik, b.quelle, datum(b.datum, true)].filter(Boolean).join(' · ');
+      var angezeigtesDatum = b.nur_monat ? monat(b.datum) : datum(b.datum, true);
+      var kicker = [b.rubrik, b.quelle, angezeigtesDatum].filter(Boolean).join(' · ');
       a.innerHTML = '<p class="j-kicker">' + esc(kicker) + '</p>' +
         '<h2 class="j-title">' + esc(b.titel) + '</h2>' +
         (b.untertitel ? '<p class="j-dek">' + esc(b.untertitel) + '</p>' : '') +
@@ -446,7 +450,7 @@
         (b.bild ? '<figure class="j-fig j-fig-wide"><img src="' + esc(pfad(b.bild)) + '" alt="' + esc(b.bild_alt || '') + '" loading="lazy" decoding="async">' +
           (b.bildunterschrift ? '<figcaption>' + esc(b.bildunterschrift) + '</figcaption>' : '') + '</figure>' : '') +
         md(b.text) +
-        (b.quelle ? '<p class="j-source">Quelle: ' + esc(b.quelle) + (b.datum ? ', ' + datum(b.datum, true) : '') + '</p>' : '') +
+        (b.quelle ? '<p class="j-source">Quelle: ' + esc(b.quelle) + (angezeigtesDatum ? ', ' + angezeigtesDatum : '') + '</p>' : '') +
         '<a class="j-top" href="#uebersicht">↑ Zur Übersicht</a>';
       frag.appendChild(a);
 

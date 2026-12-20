@@ -35,7 +35,7 @@
   {
    "@type": "LocalBusiness",
    "@id": "https://freeriderle.github.io/ahhs-vorschau/#organisation",
-   "name": "Auktionshaus Hohenstaufen GmbH",
+   "name": "Hohenstaufen Auktionshaus GmbH",
    "alternateName": "Auktionshaus Hohenstaufen",
    "description": "Auktionshaus für Märklin, historisches Blechspielzeug, alte Eisenbahnen und Dampfmaschinen in Göppingen.",
    "url": "https://freeriderle.github.io/ahhs-vorschau/",
@@ -65,7 +65,7 @@
    ],
    "employee": {
     "@type": "Person",
-    "name": "Hans Georg Grupp",
+    "name": "Stefan Häusele",
     "jobTitle": "Geschäftsführer"
    },
    "knowsAbout": [
@@ -285,8 +285,6 @@ a{color:#121212}a:hover{color:#C51415}
 .au-date span{display:block}
 .au-sub{margin:0;font-size:17px;line-height:1.5;color:#4A463F}
 .au-sub strong{color:#121212;font-weight:600}
-.au-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.au-chips span{display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border:1px solid #CFCAC1;font-size:13px;font-weight:600;letter-spacing:.02em}
 .au-list{list-style:none;margin:0;padding:0;border-top:1px solid #121212}
 .au-list li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:24px 0;border-bottom:1px solid #E2DED6}
 .au-n{font-size:13px;font-weight:600;letter-spacing:.1em;color:#C51415;align-self:start;padding-top:5px}
@@ -294,7 +292,7 @@ a{color:#121212}a:hover{color:#C51415}
 .au-list p{margin:6px 0 0;font-size:16px;line-height:1.5;color:#4A463F}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;box-sizing:border-box;padding:0 22px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;border:1px solid transparent;transition:background .2s,color .2s,border-color .2s}
 .btn-dark{background:#121212;color:#FFFFFF}.btn-dark:hover{background:#C51415;color:#FFFFFF}
-.btn-line{border-color:#CFCAC1;color:#121212}.btn-line:hover{border-color:#C51415;color:#C51415}
+.au-list .btn{width:200px;max-width:100%;white-space:normal;text-align:center}
 @media (max-width: 900px){
   .au{grid-template-columns:1fr}
 }
@@ -321,6 +319,8 @@ a{color:#121212}a:hover{color:#C51415}
 .ai-facts dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#5E5A52;padding-top:5px}
 .ai-facts dd{margin:0;font-size:clamp(18px,1.5vw,21px);line-height:1.5;letter-spacing:-.005em;color:#2B2925}
 .ai-facts strong{font-weight:600;color:#121212}
+.ai-facts a{display:inline-block;max-width:100%;color:inherit;text-underline-offset:3px}
+.ai-facts a:is(:hover,:focus-visible){color:#C51415}
 .ai-btns{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ai-b{display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:220px;padding:clamp(22px,2.4vw,34px);box-sizing:border-box;border:0;text-align:left;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .25s,transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
 .ai-b small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
@@ -342,9 +342,9 @@ body:has(.ai-dialog[open]){overflow:hidden}
 .ai-dialog h2{margin:0;font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:600;letter-spacing:-.035em}
 .ai-dialog button{width:44px;height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:32px;cursor:pointer}
 .ai-dialog button:hover{color:#C51415}
-#lot-hinweis p{margin:0 0 22px;font-size:clamp(17px,2vw,19px);line-height:1.5;color:#3A3833}
-#lot-hinweis strong{font-weight:600;color:#121212}
-#lot-hinweis .btn{width:100%;justify-content:space-between}
+.ai-dialog > p{margin:0 0 22px;font-size:clamp(17px,2vw,19px);line-height:1.5;color:#3A3833}
+.ai-dialog > p strong{font-weight:600;color:#121212}
+.ai-dialog > .btn{width:100%;justify-content:space-between;white-space:normal;padding-block:10px;text-wrap:balance}
 /* Bietauftrag: Die Sprache öffnet das PDF, der zweite Link speichert es direkt. */
 .biet-sprache{display:flex;align-items:center;background:white}
 .biet-sprache+.biet-sprache{margin-top:10px}
@@ -392,8 +392,8 @@ body:has(.ai-dialog[open]){overflow:hidden}
 }
 @media (prefers-reduced-motion: reduce){.lb,.lb-img{transition:none!important}.vg-i,.ai-b{transition:none}}
 </style>
-<link rel="stylesheet" href="ergaenzungen.css?v=c9b8afd2756c">
-<script src="js/gemeinsam.js?v=c9b8afd2756c" defer></script>
+<link rel="stylesheet" href="ergaenzungen.css?v=0f689378c1b3">
+<script src="js/gemeinsam.js?v=0f689378c1b3" defer></script>
 </head>
 <body>
 
@@ -408,10 +408,10 @@ body:has(.ai-dialog[open]){overflow:hidden}
         <a href="#top" aria-current="page" data-spy="top">Start</a>
         <a href="#auktion" data-spy="auktion">Auktion</a>
         <a href="#vorschau-2027" data-spy="vorschau-2027">Vorschau 2027</a>
-        <a href="top-verkaeufe.html?v=c9b8afd2756c">Top Verkäufe</a>
-        <a href="einlieferung.html?v=c9b8afd2756c">Einlieferung</a>
-        <a href="journal.html?v=c9b8afd2756c">Journal</a>
-        <a href="ueber-uns.html?v=c9b8afd2756c">Über uns</a>
+        <a href="top-verkaeufe.html?v=0f689378c1b3">Top Verkäufe</a>
+        <a href="einlieferung.html?v=0f689378c1b3">Einlieferung</a>
+        <a href="journal.html?v=0f689378c1b3">Journal</a>
+        <a href="ueber-uns.html?v=0f689378c1b3">Über uns</a>
         <a href="#kontakt">Kontakt</a>
       </div>
       <a href="#top" class="hs-brand" aria-label="Auktionshaus Hohenstaufen – zum Seitenanfang"><span class="hs-logo"><img src="bilder/logo-hohenstaufen.svg" alt="" width="1192" height="100"></span></a>
@@ -449,23 +449,22 @@ body:has(.ai-dialog[open]){overflow:hidden}
         <span class="s-kick">Nächste Auktion</span>
         <h2 class="au-date" id="au-h"><span data-v="auktion_tage">Freitag &amp; Samstag</span><span data-v="auktion_datum">12.–13. März 2027</span></h2>
         <p class="au-sub"><strong data-v="auktion_titel">Große Spielzeugauktion</strong><br><span data-v="auktion_info">Rosenstrasse 15, Göppingen</span></p>
-        <div class="au-chips" aria-label="Auktionsform"><span>Saalauktion</span><span>Online-Auktion</span></div>
       </div>
       <ul class="au-list">
-        <li>
+        <li id="printkatalog">
           <span class="au-n">01</span>
-          <div><h3>Katalog</h3><p data-v="katalog_text">Erscheint voraussichtlich 4 Wochen vor Auktionsbeginn.</p></div>
-          <a class="btn btn-dark" href="#testansicht">Katalog bestellen</a>
+          <div><h3>Printkatalog</h3><p data-v="katalog_text">Erscheint etwa vier Wochen vor Auktionsbeginn.</p></div>
+          <a class="btn btn-dark" href="mailto:mail@auktion-hohenstaufen.de?subject=Katalogbestellung">Printkatalog bestellen</a>
         </li>
         <li>
           <span class="au-n">02</span>
-          <div><h3>Sitzplatz im Saal</h3><p>Reservieren Sie Ihren Platz im Auktionssaal einfach per E-Mail.</p></div>
-          <a class="btn btn-line" href="#testansicht">Sitzplatz reservieren</a>
+          <div><h3>Sitzplatz im Saal</h3><p data-v="sitzplatz_text">Die Zahl der Sitzplätze ist begrenzt. Bitte reservieren Sie frühzeitig per E-Mail.</p></div>
+          <a class="btn btn-dark" href="mailto:mail@auktion-hohenstaufen.de?subject=Sitzplatzreservierung">Sitzplatz reservieren</a>
         </li>
         <li>
           <span class="au-n">03</span>
-          <div><h3>Im Saal und online</h3><p>Bieten Sie persönlich in Göppingen oder live online über Lot-Tissimo.</p></div>
-          <a class="btn btn-line" href="#bieten">So bieten Sie mit ↓</a>
+          <div><h3>Im Saal und online</h3><p>Bieten Sie persönlich in Göppingen oder live auf der Plattform unseres Online-Auktionspartners.</p></div>
+          <a class="btn btn-dark" href="#bieten">So bieten Sie mit ↓</a>
         </li>
       </ul>
     </div>
@@ -481,22 +480,23 @@ body:has(.ai-dialog[open]){overflow:hidden}
         <p class="ai-gruss">Liebe Sammlerinnen und Sammler, liebe Kundinnen und Kunden – <span>wir freuen uns auf Ihre Teilnahme!</span></p>
       </div>
       <dl class="ai-facts">
-        <div><dt>Katalog &amp; Besichtigung</dt><dd>Etwa <strong>vier Wochen vor Auktionsbeginn</strong> stehen unsere Angebote im Onlinekatalog bei Lot-Tissimo sowie vor Ort zur persönlichen Besichtigung für Sie im Auktionshaus bereit.</dd></div>
-        <div><dt>Vorbesichtigung</dt><dd>An den Auktionstagen ab <strong>9:00 Uhr</strong> möglich.</dd></div>
+        <div><dt>Online-Katalog</dt><dd>Etwa <strong>vier Wochen vor Auktionsbeginn</strong> können Sie den Katalog auf der Plattform unseres Online-Auktionspartners einsehen.</dd></div>
+        <div><dt>Printkatalog</dt><dd>Der Printkatalog ist ebenfalls etwa <strong>vier Wochen vor Auktionsbeginn</strong> erhältlich. Sie können ihn weiter oben über <a href="#printkatalog">„Printkatalog bestellen“</a> per E-Mail anfordern.</dd></div>
+        <div><dt>Vorbesichtigung</dt><dd>In der <strong>Woche vor der Auktion</strong> und an den Auktionstagen können Sie die Objekte von <strong>9:00 bis 16:00&nbsp;Uhr</strong> im Auktionshaus besichtigen. Weitere Termine sind nach Absprache möglich.</dd></div>
         <div><dt>Schriftliche Vorgebote</dt><dd>Gerne nehmen wir Ihren Bietauftrag für schriftliche Vorgebote per E-Mail oder Brief entgegen.</dd></div>
-        <div><dt>Nachverkauf</dt><dd>Nachverkäufe sind bis zu <strong>zwei Wochen nach der Auktion</strong> möglich.</dd></div>
+        <div><dt>Nachverkauf</dt><dd>Ausgewählte Lose können Sie nach der Auktion noch <strong>für begrenzte Zeit</strong> erwerben. Gerne prüfen wir, ob Ihr Wunschobjekt noch verfügbar ist.</dd></div>
       </dl>
     </div>
     <div class="ai-btns" id="gebote">
       <button type="button" class="ai-b red" aria-haspopup="dialog" aria-controls="lot-hinweis">
         <small>Live dabei sein</small>
         <strong>Online bieten</strong>
-        <span>Während der Auktion live über Lot-Tissimo<b aria-hidden="true">→</b></span>
+        <span>Während der Auktion live mitbieten<b aria-hidden="true">→</b></span>
       </button>
-      <button type="button" class="ai-b dark" aria-haspopup="dialog" aria-controls="lot-hinweis">
+      <button type="button" class="ai-b dark" aria-haspopup="dialog" aria-controls="vorgebot-hinweis">
         <small>Vorab bieten</small>
         <strong>Online-Vorgebote</strong>
-        <span>Gebote schon vor der Auktion im Onlinekatalog abgeben<b aria-hidden="true">→</b></span>
+        <span>Gebote schon vor der Auktion im Online-Katalog abgeben<b aria-hidden="true">→</b></span>
       </button>
       <button type="button" class="ai-b light" id="schriftliche-vorgebote" aria-haspopup="dialog" aria-controls="bietauftrag">
         <small>Per E-Mail oder Brief</small>
@@ -509,8 +509,16 @@ body:has(.ai-dialog[open]){overflow:hidden}
         <h2 id="lot-titel">Online bieten</h2>
         <form method="dialog"><button type="submit" aria-label="Schließen" autofocus>×</button></form>
       </header>
-      <p id="lot-text">Vielen Dank für Ihr Interesse an unserer Auktion. Ab etwa <strong>vier Wochen vor Auktionsbeginn</strong> können Sie Ihre Gebote online über Lot-Tissimo abgeben.</p>
-      <a class="btn btn-dark" href="#testansicht">Zu Lot-Tissimo <span aria-hidden="true">↗</span></a>
+      <p id="lot-text">Vielen Dank für Ihr Interesse an unserer Auktion. Ab etwa <strong>vier Wochen vor Auktionsbeginn</strong> können Sie Ihre Gebote auf der Plattform unseres Online-Auktionspartners abgeben.</p>
+      <a class="btn btn-dark" href="https://www.lot-tissimo.com/" target="_blank" rel="noopener">Zur Auktionsplattform <span aria-hidden="true">↗</span></a>
+    </dialog>
+    <dialog class="ai-dialog" id="vorgebot-hinweis" aria-labelledby="vorgebot-titel" aria-describedby="vorgebot-text" closedby="any">
+      <header>
+        <h2 id="vorgebot-titel">Online bieten</h2>
+        <form method="dialog"><button type="submit" aria-label="Schließen">×</button></form>
+      </header>
+      <p id="vorgebot-text">Ab etwa <strong>vier Wochen vor Auktionsbeginn</strong> können Sie uns Ihr Vorgebot per E-Mail senden. Bitte nennen Sie die Katalognummer, die Bezeichnung des Loses und Ihr Höchstgebot.</p>
+      <a class="btn btn-dark" href="mailto:mail@auktion-hohenstaufen.de?subject=Vorgebot&amp;body=Guten%20Tag%2C%0D%0A%0D%0Aich%20m%C3%B6chte%20folgendes%20Vorgebot%20abgeben.%0D%0A%0D%0AKatalognummer%3A%20%0D%0ABezeichnung%20des%20Loses%3A%20%0D%0AH%C3%B6chstgebot%20in%20Euro%3A%20%0D%0A%0D%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen%0D%0A">Vorgebote direkt ans Auktionshaus <span aria-hidden="true">↗</span></a>
     </dialog>
     <dialog class="ai-dialog bietauftrag" id="bietauftrag" aria-labelledby="bietauftrag-titel" closedby="any">
       <header>
@@ -555,7 +563,7 @@ body:has(.ai-dialog[open]){overflow:hidden}
   <!-- Footer -->
   <footer id="kontakt" style="padding: 96px clamp(16px, 3vw, 40px) 32px; box-sizing: border-box">
     <div style="display: flex; flex-direction: column; gap: 72px">
-      <div style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between">
+      <div class="fuss-inhalt">
         <form style="flex: 1.4 1 360px; display: flex; flex-direction: column; gap: 16px; max-width: 520px">
           <h2 style="margin: 0; font-size: clamp(30px, 3vw, 40px); line-height: 1.05; font-weight: 600; letter-spacing: -0.03em">Zum Newsletter anmelden.</h2>
           <label for="hs-mail" style="font-size: 14px">Ihre E-Mail-Adresse</label>
@@ -568,39 +576,44 @@ body:has(.ai-dialog[open]){overflow:hidden}
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Auktionen</span>
           <a href="#auktion" style="text-decoration: none">Nächste Auktion</a>
           <a href="#vorschau-2027" style="text-decoration: none">Vorschau 2027</a>
-          <a href="top-verkaeufe.html?v=c9b8afd2756c" style="text-decoration: none">Top Verkäufe</a>
+          <a href="top-verkaeufe.html?v=0f689378c1b3" style="text-decoration: none">Top Verkäufe</a>
           <a href="#bieten" style="text-decoration: none">So bieten Sie mit</a>
         </div>
         <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Verkaufen</span>
-          <a href="einlieferung.html?v=c9b8afd2756c" style="text-decoration: none">Einlieferung</a>
-          <a href="einlieferung.html?v=c9b8afd2756c#suchen" style="text-decoration: none">Nachlässe &amp; Sammlungen</a>
-          <a href="ueber-uns.html?v=c9b8afd2756c" style="text-decoration: none">Über uns</a>
+          <a href="einlieferung.html?v=0f689378c1b3" style="text-decoration: none">Einlieferung</a>
+          <a href="einlieferung.html?v=0f689378c1b3#suchen" style="text-decoration: none">Nachlässe &amp; Sammlungen</a>
+          <a href="ueber-uns.html?v=0f689378c1b3" style="text-decoration: none">Über uns</a>
         </div>
         <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Kontakt</span>
           <span>Rosenstrasse 15<br>73033 Göppingen</span>
           <span>Tel. <a class="kontakt-telefon" href="tel:+4915774111181">+49 157 74 11 11 81</a><br><span class="kontakt-fax">Fax +49 7066 18 09 994</span><br><a class="kontakt-mail" href="mailto:mail@auktion-hohenstaufen.de" style="text-underline-offset: 3px">mail@auktion-hohenstaufen.de</a></span>
-          <span class="kontakt-zeiten">Montag bis Freitag<br>10:00 Uhr bis 17:00 Uhr</span>
           <button type="button" data-anfrage aria-haspopup="dialog">Kontaktformular</button>
+        </div>
+        <div class="kontakt-zeiten">
+          <div>
+            <h3>Öffnungszeiten</h3>
+            <p>9:00 bis 16:00 Uhr</p>
+            <small>Zur Vorbesichtigung in der Woche vor der Auktion sowie an den Auktionstagen.<br>Weitere Termine nach Absprache.</small>
+          </div>
+          <div>
+            <h3>Telefonzeiten</h3>
+            <p>10:00 bis 17:00 Uhr</p>
+            <small>Montag bis Freitag</small>
+          </div>
         </div>
       </div>
       <div class="fuss-abschluss" style="display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; font-size: 13px; padding-top: 24px">
-        <span>© 2026 Auktionshaus Hohenstaufen</span>
+        <span>© 2026 Hohenstaufen Auktionshaus GmbH</span>
         <div style="display: flex; gap: 24px; flex-wrap: wrap">
-          <a href="impressum.html?v=c9b8afd2756c" style="text-decoration: none">Impressum</a>
-          <a href="datenschutz.html?v=c9b8afd2756c" style="text-decoration: none">Datenschutz</a>
-          <a href="versteigerungsbedingungen.html?v=c9b8afd2756c" style="text-decoration: none">Versteigerungsbedingungen</a>
+          <a href="impressum.html?v=0f689378c1b3" style="text-decoration: none">Impressum</a>
+          <a href="datenschutz.html?v=0f689378c1b3" style="text-decoration: none">Datenschutz</a>
+          <a href="versteigerungsbedingungen.html?v=0f689378c1b3" style="text-decoration: none">AGB</a>
         </div>
       </div>
     </div>
-  
-<dialog id="testansicht" aria-labelledby="testtitel" closedby="any">
-  <h2 id="testtitel">Testansicht</h2>
-  <p>In der Vorschau sind Gebote, Bestellungen, Reservierungen und Newsletter-Anmeldungen deaktiviert. Telefon und E-Mail können Sie verwenden.</p>
-  <form method="dialog"><button>Schließen</button></form>
-</dialog>
-</footer>
+  </footer>
 </div>
 
 <script>
@@ -627,6 +640,6 @@ function upd(){var y=innerHeight*.35,id='top';secs.forEach(function(s){if(s.getB
   if(id===cur)return;cur=id;links.forEach(function(a){if(a.dataset.spy===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 var q=false;addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(function(){q=false;upd()})}},{passive:true});upd();})();
 </script>
-<script src="js/inhalte.js?v=c9b8afd2756c" defer></script>
+<script src="js/inhalte.js?v=0f689378c1b3" defer></script>
 </body>
 </html>
