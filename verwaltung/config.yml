@@ -45,7 +45,7 @@ collections:
           - { name: auktion_tage, label: Wochentage, widget: string, required: false, hint: "z. B. Freitag & Samstag" }
           - { name: auktion_datum, label: Datum (wie angezeigt), widget: string, hint: "z. B. 12.–13. März 2027" }
           - { name: auktion_info, label: Ort / Zusatzzeile, widget: string, required: false, hint: "z. B. Rosenstrasse 15, Göppingen" }
-          - { name: katalog_text, label: Hinweis zum Printkatalog, widget: string, required: false, hint: "z. B. Erscheint etwa vier Wochen vor Auktionsbeginn." }
+          - { name: katalog_text, label: Hinweis zum Printkatalog, widget: string, required: false, hint: "z. B. Erscheint etwa zwei Wochen vor Auktionsbeginn." }
           - { name: sitzplatz_text, label: Hinweis zur Sitzplatzreservierung, widget: text, required: false, hint: "Bitte die Verfügbarkeit für jede Auktion prüfen. Bei leerem Feld erscheint der allgemeine Hinweis zur frühzeitigen Reservierung." }
           - name: online_bieten_link
             label: Online bieten – Link zur Auktionsplattform
@@ -86,7 +86,8 @@ collections:
             hint: "Reihenfolge per Ziehen ändern. Bilder am besten im Querformat (16:10), mindestens 2000 px breit, Objekt mittig."
             fields:
               - { name: bild, label: Bild, widget: image }
-              - { name: titel, label: Bezeichnung, widget: string, hint: "z. B. Elektrolok „Krokodil“" }
+              - { name: titel, label: Bezeichnung, widget: string, hint: "z. B. Elektrolok „Krokodil“. Beim Speichern werden die Bildtexte automatisch ins Englische übersetzt." }
+              - { name: englisch, widget: hidden }
               - { name: details, label: Details, widget: string, required: false, hint: "z. B. Märklin · Spur 1 · um 1930" }
               - { name: los, label: Los-Nr., widget: string, required: false }
               - { name: preis, label: Preisangabe, widget: string, required: false, hint: "z. B. Ausruf € 6.500 oder Schätzpreis € 6.000–8.000" }
@@ -108,11 +109,12 @@ collections:
             fields:
               - { name: bild, label: Bild, widget: image }
               - { name: laufbild, label: Laufbild, widget: boolean, default: false, required: false, hint: "Dieses Bild zusätzlich im oberen Laufband zeigen. Die Bezeichnung ist optional." }
-              - { name: titel, label: Bezeichnung, widget: string, required: false }
+              - { name: titel, label: Bezeichnung, widget: string, required: false, hint: "Kurztitel für Kachel und Laufbild. Die Bildtexte werden beim Speichern automatisch ins Englische übersetzt." }
+              - { name: englisch, widget: hidden }
               - { name: details, label: Details, widget: string, required: false }
               - { name: los, label: Los-Nr., widget: string, required: false }
               - { name: preis, label: Ausruf, widget: string, required: false, hint: "z. B. € 6.500" }
-              - { name: alt, label: Bildbeschreibung, widget: string, required: false }
+              - { name: alt, label: Bildbeschreibung, widget: string, required: false, hint: "Vollständiger Titel in der Großansicht und als Alternativtext. Wenn leer, wird die Bezeichnung verwendet." }
 
       - name: termine
         label: Zukünftige Auktionen

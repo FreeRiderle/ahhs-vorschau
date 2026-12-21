@@ -85,16 +85,22 @@ function versenden(string $absender, string $ziel, string $betreff, string $inha
     return smtpSenden($absender, $ziel, $betreff, $inhalt, $kopf, $zeitlimit);
 }
 
-function eingangBestaetigen(string $email): bool
+function eingangBestaetigen(string $email, bool $englisch): bool
 {
     // Keine Formulardaten oder Anhänge an eine vom Besucher angegebene Adresse zurücksenden.
-    $text = "Guten Tag,\r\n\r\nvielen Dank für Ihre Nachricht. Wir haben Ihre Einlieferungsanfrage erhalten.\r\n\r\n"
-        . "Ihr Team vom Auktionshaus Hohenstaufen\r\n";
+    if ($englisch) {
+        $betreff = 'Your consignment enquiry at Auktionshaus Hohenstaufen';
+        $text = "Hello,\r\n\r\nThank you for your message. We have received your consignment enquiry.\r\n\r\n"
+            . "The Auktionshaus Hohenstaufen team\r\n";
+    } else {
+        $betreff = 'Ihre Einlieferungsanfrage beim Auktionshaus Hohenstaufen';
+        $text = "Guten Tag,\r\n\r\nvielen Dank für Ihre Nachricht. Wir haben Ihre Einlieferungsanfrage erhalten.\r\n\r\n"
+            . "Ihr Team vom Auktionshaus Hohenstaufen\r\n";
+    }
     $kopf = 'Reply-To: ' . HAUSPOSTFACH . "\r\n"
         . "Auto-Submitted: auto-replied\r\nMIME-Version: 1.0\r\n"
         . "Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64";
-    return versenden(HAUSPOSTFACH, $email, 'Ihre Einlieferungsanfrage beim Auktionshaus Hohenstaufen',
-        chunk_split(base64_encode($text)), $kopf, 10);
+    return versenden(HAUSPOSTFACH, $email, $betreff, chunk_split(base64_encode($text)), $kopf, 10);
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -178,7 +184,7 @@ if (!versenden(FORMULAR_ABSENDER, HAUSPOSTFACH, 'Einlieferungsanfrage', $inhalt,
 // Das Haus hat die Anfrage bereits angenommen. Auch wenn die zweite E-Mail
 // scheitert, darf das Formular keinen erneuten Versand der Anfrage anbieten.
 try {
-    $bestaetigt = $bestaetigungErlaubt && eingangBestaetigen($email);
+    $bestaetigt = $bestaetigungErlaubt && eingangBestaetigen($email, ($_POST['sprache'] ?? '') === 'en');
 } catch (Throwable) {
     $bestaetigt = false;
 }

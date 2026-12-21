@@ -1,0 +1,16 @@
+Im CMS eingesetzte Software und Sprachdaten
+
+Bergamot Translator 0.4.9, Mozilla Public License 2.0 (siehe LICENSE).
+Unveränderte JavaScript- und WebAssembly-Dateien aus @browsermt/bergamot-translator.
+Quellcode und Buildanleitung: https://github.com/browsermt/bergamot-translator
+Paket: https://registry.npmjs.org/@browsermt/bergamot-translator/-/bergamot-translator-0.4.9.tgz
+
+Mozilla Firefox Translations, Sprachpaar de–en Version 1.0, MPL 2.0.
+https://github.com/mozilla/firefox-translations-models
+https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/translations-models/records
+Die unveränderten Sprachdaten wurden über das Mozilla-Register bezogen.
+Die zugehörigen SHA-256-Prüfsummen stehen in modelle.json.
+
+Immutable.js 5.2.1, Lee Byron und weitere Mitwirkende, MIT-Lizenz.
+Der Lizenztext steht am Anfang von immutable.es.js.
+https://github.com/immutable-js/immutable-js

@@ -81,7 +81,7 @@
     bild.src = foto.url;
     weg.type = 'button';
     weg.textContent = '×';
-    weg.setAttribute('aria-label', datei.name + ' entfernen');
+    weg.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Remove ' + datei.name : datei.name + ' entfernen');
     weg.addEventListener('click', () => {
       entfernen(foto);
       meldung('');
@@ -157,6 +157,7 @@
       return;
     }
     const daten = new FormData(form);
+    if (document.documentElement.lang === 'en') daten.set('sprache', 'en');
     daten.delete('fotos[]');
     daten.set('fotoanzahl', String(fotos.length));
     for (const foto of fotos) daten.append('fotos[]', foto.datei);

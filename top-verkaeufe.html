@@ -104,14 +104,6 @@ a{color:#121212}a:hover{color:#C51415}
 }
 @media (max-width: 389px){.hs-nav{--lh:20px}.hs-cta{padding:0 12px;font-size:13px}}
 @media (prefers-reduced-motion: reduce){.navwrap.is-fixed .hs-nav{animation:none}}
-/* Statistik mobil: 2x2 */
-@media (max-width: 700px){
-  .hs-stats{grid-template-columns:1fr 1fr!important;gap:32px 16px!important;margin-top:36px!important}
-  .hs-stats>div{padding-top:14px!important;gap:6px!important}
-  .hs-stats>div>span:nth-child(1){font-size:min(40px,19cqi)!important;letter-spacing:-.04em!important}
-  .hs-stats>div>span:nth-child(2){font-size:14px!important}
-  .hs-stats>div>span:nth-child(3){font-size:13px!important;line-height:1.35}
-}
 /* Hero */
 .hs-hero{position:relative;border-radius:24px;overflow:hidden;background:#0A1E4A;min-height:clamp(560px,56vw,820px);display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:clamp(24px,3vw,40px);box-sizing:border-box;color:#FFFFFF}
 .hs-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block}
@@ -129,8 +121,6 @@ a{color:#121212}a:hover{color:#C51415}
 .ab-h1{margin:18px 0 0;max-width:1000px;font-weight:700;font-size:clamp(42px,6.4vw,96px);line-height:.95;letter-spacing:-.04em}
 .ab-lead{margin:40px 0 0;max-width:860px;font-size:clamp(22px,2.2vw,30px);line-height:1.3;font-weight:500;letter-spacing:-.015em;color:#2B2925}
 .ab-lead span{color:#8A867D}
-.ab-sec{margin-top:clamp(96px,10vw,140px)}
-.ab-h2{margin:0;font-size:clamp(36px,4.2vw,60px);line-height:1;font-weight:600;letter-spacing:-.035em}
 .ab-founders{margin-top:48px;background:#FFFFFF;border-radius:24px;padding:clamp(20px,3vw,40px);display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:clamp(28px,4vw,64px);align-items:start;box-sizing:border-box}
 .ab-founders figure{margin:0}
 .ab-founders img{width:100%;height:auto;display:block;border-radius:16px}
@@ -212,27 +202,31 @@ body:has(.tv-view[open]){overflow:hidden}
 .tv-stage.is-zoomed img{max-height:none;max-width:none;cursor:zoom-out}
 @media(max-width:480px){.tv-tools{gap:4px;padding:6px}.tv-tools strong{font-size:14px}.tv-tools .tv-zoom{min-width:52px;font-size:14px}}
 </style>
-<link rel="stylesheet" href="ergaenzungen.css?v=d24e8e363120">
-<script src="js/gemeinsam.js?v=d24e8e363120" defer></script>
+<link rel="stylesheet" href="ergaenzungen.css?v=05ca442c9137">
+<script src="js/en-common.js?v=05ca442c9137" defer></script>
+<script src="js/en-pages.js?v=05ca442c9137" defer></script>
+<script src="js/sprache.js?v=05ca442c9137" defer></script>
+<script src="js/gemeinsam.js?v=05ca442c9137" defer></script>
 </head>
 <body>
 <div style="background: #E8E4DC; color: #121212; font-family: 'Inter Tight', system-ui, sans-serif; min-height: 100vh">
   <!-- Kopf: Briefkopf (verkleinert) + Menüzeile -->
-  <div class="bk"><a class="bk-logo" href="index.html?v=d24e8e363120" aria-label="Auktionshaus Hohenstaufen – zur Startseite"><img src="bilder/logo-hohenstaufen.svg" alt="" width="1192" height="100"></a></div>
+  <div class="bk"><a class="bk-logo" href="index.html?v=05ca442c9137" aria-label="Auktionshaus Hohenstaufen – zur Startseite"><img src="bilder/logo-hohenstaufen.svg" alt="" width="1192" height="100"></a></div>
   <div class="navwrap">
     <nav class="hs-nav" aria-label="Hauptnavigation">
       <button type="button" class="hs-menu-btn" aria-expanded="false" aria-controls="hs-links" aria-label="Menü öffnen"><span></span><span></span></button>
       <div class="hs-links" id="hs-links">
-        <a href="index.html?v=d24e8e363120">Start</a>
-        <a href="index.html?v=d24e8e363120#auktion">Auktion</a>
-        <a href="index.html?v=d24e8e363120#vorschau-2027">Vorschau 2027</a>
-        <a href="top-verkaeufe.html?v=d24e8e363120" aria-current="page">Top Verkäufe</a>
-        <a href="einlieferung.html?v=d24e8e363120">Einlieferung</a>
-        <a href="journal.html?v=d24e8e363120">Journal</a>
-        <a href="ueber-uns.html?v=d24e8e363120">Über uns</a>
+        <a href="index.html?v=05ca442c9137">Start</a>
+        <a href="index.html?v=05ca442c9137#auktion">Auktion</a>
+        <a href="index.html?v=05ca442c9137#vorschau-2027">Vorschau 2027</a>
+        <a href="top-verkaeufe.html?v=05ca442c9137" aria-current="page">Auktions-Highlights</a>
+        <a href="einlieferung.html?v=05ca442c9137">Einlieferung</a>
+        <a href="journal.html?v=05ca442c9137">Historie</a>
+        <a href="ueber-uns.html?v=05ca442c9137">Über uns</a>
         <a href="#kontakt">Kontakt</a>
       </div>
-      <a href="index.html?v=d24e8e363120" class="hs-brand" aria-label="Auktionshaus Hohenstaufen – zur Startseite"><span class="hs-logo"><img src="bilder/logo-hohenstaufen.svg" alt="" width="1192" height="100"></span></a>
+      <button class="hs-language" type="button" hidden></button>
+      <a href="index.html?v=05ca442c9137" class="hs-brand" aria-label="Auktionshaus Hohenstaufen – zur Startseite"><span class="hs-logo"><img src="bilder/logo-hohenstaufen.svg" alt="" width="1192" height="100"></span></a>
     </nav>
   </div>
 
@@ -286,36 +280,6 @@ body:has(.tv-view[open]){overflow:hidden}
         <div class="tv-stage" tabindex="0" role="region" aria-label="Ergebnisblatt"><img alt=""></div>
       </dialog>
 
-  <!-- Statistik -->
-  <section id="zahlen" class="ab-sec">
-    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
-      <h2 class="ab-h2">Hohenstaufen<br>in Zahlen.</h2>
-      <p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #5E5A52">( Teils Beispielwerte – vor Livegang prüfen )</p>
-    </div>
-    <div class="hs-stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 56px">
-      <div style="border-top: 1px solid #121212; padding-top: 20px; display: flex; flex-direction: column; gap: 10px; container-type: inline-size">
-        <span style="font-size: min(clamp(56px, 6vw, 96px), 19cqi); font-weight: 600; letter-spacing: -0.05em; line-height: 1; white-space: nowrap">1.000+</span>
-        <span style="font-size: 16px; font-weight: 600">Lose pro Auktion</span>
-        <span style="font-size: 14px; color: #5E5A52">rund 80 % davon Märklin</span>
-      </div>
-      <div style="border-top: 1px solid #121212; padding-top: 20px; display: flex; flex-direction: column; gap: 10px; container-type: inline-size">
-        <span style="font-size: min(clamp(56px, 6vw, 96px), 19cqi); font-weight: 600; letter-spacing: -0.05em; line-height: 1; white-space: nowrap">25+</span>
-        <span style="font-size: 16px; font-weight: 600">Auktionen</span>
-        <span style="font-size: 14px; color: #5E5A52">seit der ersten Versteigerung 2013</span>
-      </div>
-      <div style="border-top: 1px solid #121212; padding-top: 20px; display: flex; flex-direction: column; gap: 10px; container-type: inline-size">
-        <span style="font-size: min(clamp(56px, 6vw, 96px), 19cqi); font-weight: 600; letter-spacing: -0.05em; line-height: 1; white-space: nowrap">9.500</span>
-        <span style="font-size: 16px; font-weight: 600">Besucher pro Jahr</span>
-        <span style="font-size: 14px; color: #5E5A52">im Saal, am Telefon und online</span>
-      </div>
-      <div style="border-top: 1px solid #121212; padding-top: 20px; display: flex; flex-direction: column; gap: 10px; container-type: inline-size">
-        <span style="font-size: min(clamp(56px, 6vw, 96px), 19cqi); font-weight: 600; letter-spacing: -0.05em; line-height: 1; white-space: nowrap">406.000&nbsp;€</span>
-        <span style="font-size: 16px; font-weight: 600">Weltrekord</span>
-        <span style="font-size: 14px; color: #5E5A52">für ein Spielzeugschiff: Märklins „Brunsvik“</span>
-      </div>
-    </div>
-  </section>
-
       <section class="ah-termine" id="vergangene-auktionen" hidden></section>
       <section class="ab-cta" aria-label="Einliefern">
         <div>
@@ -323,8 +287,8 @@ body:has(.tv-view[open]){overflow:hidden}
           <p>Wir suchen Märklin-Raritäten, historische Eisenbahnen, Blechspielzeug und Dampfmaschinen. Auch Nachlässe und ganze Sammlungen sind willkommen.</p>
         </div>
         <div class="ab-btns">
-          <a class="ab-btn red" href="einlieferung.html?v=d24e8e363120">Zur Einlieferung</a>
-          <a class="ab-btn ghost" href="index.html?v=d24e8e363120#vorschau-2027">Vorschau 2027</a>
+          <a class="ab-btn red" href="einlieferung.html?v=05ca442c9137">Zur Einlieferung</a>
+          <a class="ab-btn ghost" href="index.html?v=05ca442c9137#vorschau-2027">Vorschau 2027</a>
         </div>
       </section>
     </div>
@@ -344,16 +308,16 @@ body:has(.tv-view[open]){overflow:hidden}
         </form>
         <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Auktionen</span>
-          <a href="index.html?v=d24e8e363120#auktion" style="text-decoration: none">Nächste Auktion</a>
-          <a href="index.html?v=d24e8e363120#vorschau-2027" style="text-decoration: none">Vorschau 2027</a>
-          <a href="top-verkaeufe.html?v=d24e8e363120" style="text-decoration: none">Top Verkäufe</a>
-          <a href="index.html?v=d24e8e363120#gebote" style="text-decoration: none">So bieten Sie mit</a>
+          <a href="index.html?v=05ca442c9137#auktion" style="text-decoration: none">Nächste Auktion</a>
+          <a href="index.html?v=05ca442c9137#vorschau-2027" style="text-decoration: none">Vorschau 2027</a>
+          <a href="top-verkaeufe.html?v=05ca442c9137" style="text-decoration: none">Auktions-Highlights</a>
+          <a href="index.html?v=05ca442c9137#gebote" style="text-decoration: none">So bieten Sie mit</a>
         </div>
         <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Verkaufen</span>
-          <a href="einlieferung.html?v=d24e8e363120" style="text-decoration: none">Einlieferung</a>
-          <a href="einlieferung.html?v=d24e8e363120#suchen" style="text-decoration: none">Nachlässe &amp; Sammlungen</a>
-          <a href="ueber-uns.html?v=d24e8e363120" style="text-decoration: none">Über uns</a>
+          <a href="einlieferung.html?v=05ca442c9137" style="text-decoration: none">Einlieferung</a>
+          <a href="einlieferung.html?v=05ca442c9137#suchen" style="text-decoration: none">Nachlässe &amp; Sammlungen</a>
+          <a href="ueber-uns.html?v=05ca442c9137" style="text-decoration: none">Über uns</a>
         </div>
         <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Kontakt</span>
@@ -377,9 +341,9 @@ body:has(.tv-view[open]){overflow:hidden}
       <div class="fuss-abschluss" style="display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; font-size: 13px; padding-top: 24px">
         <span>© 2026 Hohenstaufen Auktionshaus GmbH</span>
         <div style="display: flex; gap: 24px; flex-wrap: wrap">
-          <a href="impressum.html?v=d24e8e363120" style="text-decoration: none">Impressum</a>
-          <a href="datenschutz.html?v=d24e8e363120" style="text-decoration: none">Datenschutz</a>
-          <a href="versteigerungsbedingungen.html?v=d24e8e363120" style="text-decoration: none">AGB</a>
+          <a href="impressum.html?v=05ca442c9137" style="text-decoration: none">Impressum</a>
+          <a href="datenschutz.html?v=05ca442c9137" style="text-decoration: none">Datenschutz</a>
+          <a href="versteigerungsbedingungen.html?v=05ca442c9137" style="text-decoration: none">AGB</a>
         </div>
       </div>
     </div>
@@ -547,6 +511,6 @@ var q=false;addEventListener('scroll',function(){if(!q){q=true;requestAnimationF
   });
 })();
 </script>
-<script src="js/inhalte.js?v=d24e8e363120" defer></script>
+<script src="js/inhalte.js?v=05ca442c9137" defer></script>
 </body>
 </html>

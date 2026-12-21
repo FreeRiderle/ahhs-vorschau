@@ -4,7 +4,10 @@
    - journal.html: neue Beiträge oben in der Liste und im Inhaltsverzeichnis */
 (function () {
   'use strict';
+  var english = document.documentElement.lang === 'en';
+  var uebersetzen = window.ahhsText || function (text) { return text; };
   var MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  if (english) MONATE = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -25,7 +28,7 @@
   function datum(d, lang) {
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || '');
     if (!m) return esc(d || '');
-    return lang ? (+m[3]) + '. ' + MONATE[m[2] - 1] + ' ' + m[1] : m[3] + '.' + m[2] + '.' + m[1];
+    return lang ? (+m[3]) + (english ? ' ' : '. ') + MONATE[m[2] - 1] + ' ' + m[1] : m[3] + '.' + m[2] + '.' + m[1];
   }
   function monat(d) {
     var m = /^(\d{4})-(\d{2})/.exec(d || '');
@@ -120,7 +123,7 @@
     Object.assign(kopfzeile, daten);
     var kopf = document.querySelector('#vorschau [data-h="kopf"]');
     if (kopf) kopf.textContent = [kopfzeile.hero_kopf, kopfzeile.auktion_titel, kopfzeile.auktion_datum]
-      .map(function (wert) { return String(wert || '').trim(); })
+      .map(function (wert) { return uebersetzen(String(wert || '').trim()); })
       .filter(Boolean).join(' · ');
   }
   function auktionsdaten(d) {
@@ -143,6 +146,7 @@
     var objekte = ((d && d.objekte) || []).filter(function (o) { return o && o.bild; });
     if (!objekte.length) { hero.hidden = true; return; }
     zeigeKopf({hero_kopf: d.hero_kopf});
+    objekte.forEach(bildtexte);
     var box = hero.querySelector('.hs-slides');
     // Bild, Titel und Los stammen ab der ersten Anzeige aus derselben CMS-Liste.
     var imgs = objekte.map(function (o, k) {
@@ -318,37 +322,6 @@
   }
 
   /* ---------- Galerie: ganze Seiten mit bis zu drei Reihen ---------- */
-  function rasterTitel(raster) {
-    var titel = raster.querySelectorAll('.vg-titel');
-    if (!titel.length) return;
-    function messen(zeile) {
-      if (!zeile.clientWidth) return;
-      var weg = zeile.firstElementChild.scrollWidth - zeile.clientWidth;
-      zeile.classList.toggle('laeuft', weg > 0);
-      if (weg > 0) {
-        zeile.style.setProperty('--weg', -weg + 'px');
-        // Beide Textenden kurz stehen lassen, vor dem Seitenwechsel das Ende zeigen.
-        zeile.style.setProperty('--dauer', Math.min(9.5, Math.max(3, weg / 32)) + 's');
-      }
-    }
-    if (window.ResizeObserver) {
-      // Reagiert auch auf Seitenwechsel, geladene Schriften und Geräte-Drehung.
-      var beobachter = new ResizeObserver(function (eintraege) {
-        eintraege.forEach(function (eintrag) { messen(eintrag.target.closest('.vg-titel')); });
-      });
-      titel.forEach(function (zeile) {
-        beobachter.observe(zeile);
-        beobachter.observe(zeile.firstElementChild);
-      });
-    } else {
-      var alleMessen = function () { titel.forEach(messen); };
-      window.addEventListener('resize', alleMessen);
-      if (document.fonts) document.fonts.ready.then(alleMessen);
-      new MutationObserver(alleMessen).observe(raster, {subtree:true, attributeFilter:['hidden']});
-      alleMessen();
-    }
-  }
-
   function rasterSeiten(raster) {
     var galerie = raster.closest('.vg-gallery'), bilder = Array.from(raster.children);
     var navi = galerie.querySelector('.vg-nav'), spalten = 0, seite = 0, anzahl = 0;
@@ -407,8 +380,20 @@
   }
 
   /* ---------- Startseite: Vorschau 2027 – ausgewählte Laufbilder + alle Bilder im Raster ---------- */
+  function bildtexte(bild) {
+    if (!english) return;
+    var gespeicherte = {};
+    try { gespeicherte = JSON.parse(bild.englisch || '{}') || {}; } catch (_) { /* frühere CMS-Daten */ }
+    ['titel', 'alt', 'details', 'preis'].forEach(function (key) {
+      if (typeof bild[key] !== 'string') return;
+      var eintrag = gespeicherte[key];
+      bild[key] = eintrag && eintrag.de === bild[key].trim() && typeof eintrag.en === 'string'
+        ? eintrag.en : uebersetzen(bild[key]);
+    });
+  }
   function katalog(d) {
     var alle = ((d && d.bilder) || []).filter(function (b) { return b && b.bild; });
+    alle.forEach(bildtexte);
     if (d.hinweis) setze('katalog_hinweis', d.hinweis);
     var track = document.querySelector('.hs-lots[data-quelle="katalog"]');
     var laufbilder = alle.filter(function (b) { return b.laufbild === true; });
@@ -434,7 +419,6 @@
           (titel ? '<span class="vg-titel"><span>' + esc(titel) + '</span></span>' : '') + '</button>';
       }).join('');
       rasterSeiten(raster);
-      rasterTitel(raster);
       zoomGruppe(raster, alle);
     }
   }
@@ -475,7 +459,10 @@
       }
       num.textContent = (i + 1) + ' / ' + items.length;
       var p = [it.los ? 'Los ' + it.los : '', it.preis ? 'Ausruf ' + it.preis : ''].filter(Boolean).join(' · ');
-      cap.innerHTML = it.titel ? '<span class="t">' + esc(it.titel) + '</span>' + (it.details ? '<span class="d">' + esc(it.details) + '</span>' : '') + (p ? '<span class="p">' + esc(p) + '</span>' : '') : '';
+      var titel = String(it.alt || '').trim() || String(it.titel || '').trim();
+      cap.innerHTML = (titel ? '<span class="t">' + esc(titel) + '</span>' : '') +
+        (it.details ? '<span class="d">' + esc(it.details) + '</span>' : '') +
+        (p ? '<span class="p">' + esc(p) + '</span>' : '');
       cap.scrollTop = 0;
       [items[(i + 1) % items.length], items[(i - 1 + items.length) % items.length]].forEach(function (n) { new Image().src = gross(pfad(n.bild)); });
     }
@@ -554,16 +541,16 @@
       a.className = 'j-art';
       a.id = slug(b);
       var angezeigtesDatum = b.nur_monat ? monat(b.datum) : datum(b.datum, true);
-      var kicker = [b.rubrik, b.quelle, angezeigtesDatum].filter(Boolean).join(' · ');
+      var kicker = [b.rubrik, b.quelle, angezeigtesDatum].filter(Boolean).map(uebersetzen).join(' · ');
       a.innerHTML = '<p class="j-kicker">' + esc(kicker) + '</p>' +
         '<h2 class="j-title">' + esc(b.titel) + '</h2>' +
         (b.untertitel ? '<p class="j-dek">' + esc(b.untertitel) + '</p>' : '') +
-        (b.autor ? '<p class="j-by">Von <strong>' + esc(b.autor) + '</strong></p>' : '') +
+        (b.autor ? '<p class="j-by">' + (english ? 'By ' : 'Von ') + '<strong>' + esc(b.autor) + '</strong></p>' : '') +
         (b.kurztext ? '<p class="j-lead">' + esc(b.kurztext) + '</p>' : '') +
         (b.bild ? '<figure class="j-fig j-fig-wide"><img src="' + esc(pfad(b.bild)) + '" alt="' + esc(b.bild_alt || '') + '" loading="lazy" decoding="async">' +
           (b.bildunterschrift ? '<figcaption>' + esc(b.bildunterschrift) + '</figcaption>' : '') + '</figure>' : '') +
         md(b.text) +
-        (b.quelle ? '<p class="j-source">Quelle: ' + esc(b.quelle) + (angezeigtesDatum ? ', ' + angezeigtesDatum : '') + '</p>' : '') +
+        (b.quelle ? '<p class="j-source">' + (english ? 'Source: ' : 'Quelle: ') + esc(b.quelle) + (angezeigtesDatum ? ', ' + angezeigtesDatum : '') + '</p>' : '') +
         '<a class="j-top" href="#uebersicht">↑ Zur Übersicht</a>';
       frag.appendChild(a);
 
@@ -578,7 +565,7 @@
           toc.insertBefore(gruppe, vor || null);
         }
         var li = document.createElement('li');
-        li.innerHTML = '<a href="#' + a.id + '"><span class="j-toc-t">' + esc(b.titel) + '</span><span class="j-toc-m">' + esc([b.rubrik || b.quelle, monat(b.datum)].filter(Boolean).join(' · ')) + '</span></a>';
+        li.innerHTML = '<a href="#' + a.id + '"><span class="j-toc-t">' + esc(b.titel) + '</span><span class="j-toc-m">' + esc([b.rubrik || b.quelle, monat(b.datum)].filter(Boolean).map(uebersetzen).join(' · ')) + '</span></a>';
         li.dataset.neu = '1';
         var ul = gruppe.querySelector('ul'), nach = [].slice.call(ul.children).filter(function (x) { return !x.dataset.neu; })[0];
         ul.insertBefore(li, nach || null);

@@ -109,6 +109,11 @@
   adresse.form.querySelector('button').type = 'submit';
   adresse.form.addEventListener('submit', event => {
     event.preventDefault();
+    if (document.documentElement.lang === 'en') {
+      entwurf(email, 'Newsletter subscription', 'Hello,\n\nPlease add '
+        + adresse.value.trim() + ' to your newsletter mailing list.\n\nThank you!');
+      return;
+    }
     entwurf(email, 'Anmeldung zum Newsletter', 'Guten Tag,\n\nbitte nehmen Sie die E-Mail-Adresse '
       + adresse.value.trim() + ' in Ihren Newsletter-Verteiler auf.\n\nVielen Dank!');
   });
@@ -189,7 +194,7 @@
       vorabButton.firstChild.nodeValue = !vorab ? vorabLabel :
         mail ? 'Vorgebot per E-Mail senden ' : 'Vorgebot online abgeben ';
       vorabText.innerHTML = mail
-        ? 'Ab etwa <strong>vier Wochen vor Auktionsbeginn</strong> können Sie uns Ihr Vorgebot per E-Mail senden. Bitte nennen Sie die Katalognummer, die Bezeichnung des Loses und Ihr Höchstgebot.'
+        ? 'Ab etwa <strong>zwei Wochen vor Auktionsbeginn</strong> können Sie uns Ihr Vorgebot per E-Mail senden. Bitte nennen Sie die Katalognummer, die Bezeichnung des Loses und Ihr Höchstgebot.'
         : vorabStandard;
       jahrAktualisieren(event.detail);
     });

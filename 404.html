@@ -24,7 +24,7 @@
 <style>
 @font-face{font-family:'Inter Tight';font-weight:100 900;font-display:swap;src:url(fonts/inter-tight-latin-wght.woff2) format('woff2')}
 </style>
-<link rel="stylesheet" href="ergaenzungen.css?v=d24e8e363120">
+<link rel="stylesheet" href="ergaenzungen.css?v=05ca442c9137">
 </template>
 <style>
 body{margin:0;background:#E8E4DC;color:#121212;font-family:'Inter Tight',system-ui,sans-serif}
@@ -50,14 +50,48 @@ document.head.append(document.getElementById('gestaltung').content);
   <h1>Diese Seite gibt es nicht&nbsp;(mehr).</h1>
   <p>Vielleicht wurde sie verschoben. Hier geht es weiter:</p>
   <nav aria-label="Weiter zu">
-    <a class="p" href="index.html?v=d24e8e363120">Zur Startseite</a>
-    <a href="index.html?v=d24e8e363120#auktion">Nächste Auktion</a>
-    <a href="top-verkaeufe.html?v=d24e8e363120">Top Verkäufe</a>
-    <a href="index.html?v=d24e8e363120#kontakt">Kontakt</a>
-    <a href="impressum.html?v=d24e8e363120">Impressum</a>
-    <a href="datenschutz.html?v=d24e8e363120">Datenschutz</a>
-    <a href="versteigerungsbedingungen.html?v=d24e8e363120">AGB</a>
+    <button class="hs-language" type="button" hidden></button>
+    <a class="p" href="index.html?v=05ca442c9137">Zur Startseite</a>
+    <a href="index.html?v=05ca442c9137#auktion">Nächste Auktion</a>
+    <a href="top-verkaeufe.html?v=05ca442c9137">Auktions-Highlights</a>
+    <a href="index.html?v=05ca442c9137#kontakt">Kontakt</a>
+    <a href="impressum.html?v=05ca442c9137">Impressum</a>
+    <a href="datenschutz.html?v=05ca442c9137">Datenschutz</a>
+    <a href="versteigerungsbedingungen.html?v=05ca442c9137">AGB</a>
   </nav>
 </main>
+<script>
+const english = new URLSearchParams(location.search).get('lang') === 'en';
+const language = document.querySelector('.hs-language');
+language.textContent = english ? 'DE' : 'EN';
+language.setAttribute('aria-label', english ? 'Switch to German' : 'Auf Englisch wechseln');
+language.hidden = false;
+language.onclick = () => {
+  const url = new URL(location.href);
+  if (english) url.searchParams.delete('lang');
+  else url.searchParams.set('lang', 'en');
+  location.assign(url);
+};
+if (english) {
+  document.documentElement.lang = 'en';
+  document.title = 'Page not found – Auktionshaus Hohenstaufen';
+  document.querySelector('meta[property="og:locale"]').content = 'en_GB';
+  document.querySelector('meta[property="og:title"]').content = document.title;
+  document.querySelectorAll('meta[property="og:image:alt"], meta[name="twitter:image:alt"]').forEach(meta => {
+    meta.content = 'Auktionshaus Hohenstaufen logo with a black lion and red stripes';
+  });
+  document.querySelector('.s-kick').textContent = 'Error 404';
+  document.querySelector('h1').textContent = 'Page not found.';
+  document.querySelector('p').textContent = 'This page may have moved. Try one of the links below.';
+  document.querySelector('nav').setAttribute('aria-label', 'Go to');
+  const labels = ['Home', 'Next auction', 'Auction highlights', 'Contact', 'Legal notice', 'Privacy policy', 'Terms and conditions'];
+  Array.from(document.links).forEach((a,i) => {
+    const url = new URL(a.href);
+    url.searchParams.set('lang','en');
+    a.href = url;
+    a.textContent = labels[i];
+  });
+}
+</script>
 </body>
 </html>
