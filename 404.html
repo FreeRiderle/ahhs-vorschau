@@ -24,7 +24,7 @@
 <style>
 @font-face{font-family:'Inter Tight';font-weight:100 900;font-display:swap;src:url(fonts/inter-tight-latin-wght.woff2) format('woff2')}
 </style>
-<link rel="stylesheet" href="ergaenzungen.css?v=05ca442c9137">
+<link rel="stylesheet" href="ergaenzungen.css?v=3eba5ffa5c37">
 </template>
 <style>
 body{margin:0;background:#E8E4DC;color:#121212;font-family:'Inter Tight',system-ui,sans-serif}
@@ -50,21 +50,25 @@ document.head.append(document.getElementById('gestaltung').content);
   <h1>Diese Seite gibt es nicht&nbsp;(mehr).</h1>
   <p>Vielleicht wurde sie verschoben. Hier geht es weiter:</p>
   <nav aria-label="Weiter zu">
-    <button class="hs-language" type="button" hidden></button>
-    <a class="p" href="index.html?v=05ca442c9137">Zur Startseite</a>
-    <a href="index.html?v=05ca442c9137#auktion">Nächste Auktion</a>
-    <a href="top-verkaeufe.html?v=05ca442c9137">Auktions-Highlights</a>
-    <a href="index.html?v=05ca442c9137#kontakt">Kontakt</a>
-    <a href="impressum.html?v=05ca442c9137">Impressum</a>
-    <a href="datenschutz.html?v=05ca442c9137">Datenschutz</a>
-    <a href="versteigerungsbedingungen.html?v=05ca442c9137">AGB</a>
+    <button class="hs-language" type="button" hidden><span class="hs-language-label"></span><span class="hs-language-code"></span></button>
+    <a class="p" href="index.html?v=3eba5ffa5c37">Zur Startseite</a>
+    <a href="index.html?v=3eba5ffa5c37#auktion">Nächste Auktion</a>
+    <a href="top-verkaeufe.html?v=3eba5ffa5c37">Auktions-Highlights</a>
+    <a href="index.html?v=3eba5ffa5c37#kontakt">Kontakt</a>
+    <a href="impressum.html?v=3eba5ffa5c37">Impressum</a>
+    <a href="datenschutz.html?v=3eba5ffa5c37">Datenschutz</a>
+    <a href="versteigerungsbedingungen.html?v=3eba5ffa5c37">AGB</a>
   </nav>
 </main>
 <script>
 const english = new URLSearchParams(location.search).get('lang') === 'en';
 const language = document.querySelector('.hs-language');
-language.textContent = english ? 'DE' : 'EN';
-language.setAttribute('aria-label', english ? 'Switch to German' : 'Auf Englisch wechseln');
+const label = language.querySelector('.hs-language-label');
+const code = language.querySelector('.hs-language-code');
+label.textContent = english ? 'Current language' : 'Aktuelle Sprache';
+code.textContent = english ? 'EN' : 'DE';
+language.title = english ? 'Switch to German' : 'Auf Englisch wechseln';
+language.setAttribute('aria-label', label.textContent + ' ' + code.textContent + '. ' + language.title);
 language.hidden = false;
 language.onclick = () => {
   const url = new URL(location.href);

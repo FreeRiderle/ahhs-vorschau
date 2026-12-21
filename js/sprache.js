@@ -3,8 +3,15 @@
   'use strict';
   const english = new URLSearchParams(location.search).get('lang') === 'en';
   const button = document.querySelector('.hs-language');
-  button.textContent = english ? 'DE' : 'EN';
-  button.setAttribute('aria-label', english ? 'Switch to German' : 'Auf Englisch wechseln');
+  const label = document.createElement('span');
+  label.className = 'hs-language-label';
+  label.textContent = english ? 'Current language' : 'Aktuelle Sprache';
+  const code = document.createElement('span');
+  code.className = 'hs-language-code';
+  code.textContent = english ? 'EN' : 'DE';
+  button.replaceChildren(label, code);
+  button.title = english ? 'Switch to German' : 'Auf Englisch wechseln';
+  button.setAttribute('aria-label', label.textContent + ' ' + code.textContent + '. ' + button.title);
   button.hidden = false;
   button.addEventListener('click', () => {
     const url = new URL(location.href);

@@ -83,7 +83,7 @@
 .j-kicker { margin: 0 }
 .j-year h2 { margin: 0 0 12px }
 
-/* Die Flagge zeigt die Zielsprache. Das Kürzel bleibt auch ohne Farben sichtbar. */
+/* Flagge und Kürzel zeigen die aktuelle Sprache. Der Tooltip nennt das Wechselziel. */
 .hs-language:not([hidden]) {
   display: inline-flex;
   align-items: center;
@@ -99,6 +99,14 @@
   font: 600 14px/1 'Inter Tight',system-ui,sans-serif;
   cursor: pointer;
 }
+.hs-language-label {
+  order: -1;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 1.15;
+  font-weight: 500;
+  color: #494741;
+}
 .hs-language:hover { background: #dedcd7 }
 .hs-language:focus-visible { outline: 2px solid #c51415; outline-offset: -2px }
 .hs-language::before {
@@ -106,13 +114,25 @@
   width: 22px;
   height: 14px;
   box-shadow: 0 0 0 1px #12121224;
-  background: center/cover no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 36' preserveAspectRatio='none'%3E%3Cpath fill='%23012169' d='M0 0h60v36H0z'/%3E%3Cpath stroke='white' stroke-width='7' d='m0 0 60 36M0 36 60 0'/%3E%3Cpath stroke='%23c8102e' stroke-width='2.4' d='M0 36 30 18 60 0M0 0l60 36'/%3E%3Cpath stroke='white' stroke-width='12' d='M30 0v36M0 18h60'/%3E%3Cpath stroke='%23c8102e' stroke-width='7' d='M30 0v36M0 18h60'/%3E%3C/svg%3E");
-}
-html:lang(en) .hs-language::before {
   background: linear-gradient(#111 33.33%, #d00 33.33% 66.67%, #ffce00 66.67%);
 }
+html:lang(en) .hs-language::before {
+  background: center/cover no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 36' preserveAspectRatio='none'%3E%3Cpath fill='%23012169' d='M0 0h60v36H0z'/%3E%3Cpath stroke='white' stroke-width='7' d='m0 0 60 36M0 36 60 0'/%3E%3Cpath stroke='%23c8102e' stroke-width='2.4' d='M0 36 30 18 60 0M0 0l60 36'/%3E%3Cpath stroke='white' stroke-width='12' d='M30 0v36M0 18h60'/%3E%3Cpath stroke='%23c8102e' stroke-width='7' d='M30 0v36M0 18h60'/%3E%3C/svg%3E");
+}
+@media (max-width: 439px), (min-width: 941px) and (max-width: 1279px) {
+  .hs-language:not([hidden]) {
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: center;
+    gap: 3px 6px;
+    padding-inline: 4px;
+  }
+  .hs-language-label { grid-area: 1 / 1 / 2 / -1; font-size: 12px }
+  .hs-language::before { grid-area: 2 / 1; justify-self: end }
+  .hs-language-code { grid-area: 2 / 2; justify-self: start }
+}
 @media (min-width: 941px) and (max-width: 1179px) {
-  .hs-nav { gap: 9px; --lh: 25px; padding-left: 16px }
+  .hs-nav { gap: 9px; --lh: clamp(20px,calc(10vw - 74px),25px); padding-left: 16px }
   .hs-links a { padding-inline: clamp(6px, calc(3vw - 22px), 13px) }
 }
 /* Im Querformat bleiben auch die letzten Menüpunkte erreichbar. */

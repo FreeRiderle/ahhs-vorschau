@@ -216,7 +216,7 @@ Object.assign(window.AHHS_EN, {
   "Die Gründer.": "The founders.",
   "Roland Gaugele (links) und Hans Georg Grupp kurz vor der ersten Auktion, Dezember 2013.": "Roland Gaugele (left) and Hans Georg Grupp shortly before the first auction, December 2013.",
   "Hans Georg Grupp": "Hans Georg Grupp",
-  "Öffentlich bestellter und vereidigter Sachverständiger": "Publicly appointed and sworn expert",
+  "Geschäftsführer · Öffentlich bestellter und vereidigter Sachverständiger": "Managing Director · Publicly appointed and sworn expert",
   "Vereidigter Sachverständiger für Blechspielzeug und Eisenbahnen. Er prüft und bewertet die Einlieferungen, ordnet sie historisch ein und führt als Geschäftsführer durch die Versteigerungen am Rosenplatz.": "He is a sworn expert in tinplate toys and railways. He examines and values consignments, places them in their historical context and, as managing director, conducts the auctions at Rosenplatz.",
   "Roland Gaugele": "Roland Gaugele",
   "Mitgründer · Auktionator": "Co-founder · Auctioneer",

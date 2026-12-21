@@ -431,6 +431,117 @@
       lightbox().open(items, +b.dataset.i, b.querySelector('img'));
     });
   }
+  // Das Bild liegt mit object-fit:contain im Ausschnitt. Die Begrenzung
+  // berücksichtigt deshalb das Seitenverhältnis des tatsächlichen Fotos.
+  function bildZoom(el, img, wechseln) {
+    const view = el.querySelector('.lb-viewport');
+    const minus = el.querySelector('.lb-minus'), plus = el.querySelector('.lb-plus');
+    const reset = el.querySelector('.lb-reset');
+    const fingers = new Map();
+    let scale = 1, x = 0, y = 0, start = null, lastTap = null;
+    const limit = (n, max) => Math.min(max, Math.max(-max, n));
+    const clamp = n => Math.max(1, Math.min(5, n));
+
+    function draw() {
+      const w = view.clientWidth, h = view.clientHeight;
+      const ratio = img.naturalWidth / img.naturalHeight || w / h;
+      x = limit(x, Math.max(0, (Math.min(w, h * ratio) * scale - w) / 2));
+      y = limit(y, Math.max(0, (Math.min(h, w / ratio) * scale - h) / 2));
+      img.style.transition = 'none';
+      img.style.transform = scale === 1 ? '' : 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + scale + ')';
+      view.classList.toggle('is-zoomed', scale > 1);
+      const text = Math.round(scale * 100) + '%';
+      if (reset.textContent !== text) {
+        reset.textContent = text;
+        reset.setAttribute('aria-label', text + (english ? ' · Reset zoom' : ' · Zoom zurücksetzen'));
+        minus.setAttribute('aria-disabled', String(scale === 1));
+        plus.setAttribute('aria-disabled', String(scale === 5));
+      }
+    }
+    function clear() {
+      fingers.clear();
+      start = lastTap = null;
+      x = y = 0;
+      scale = 1;
+      draw();
+    }
+    // Beim Zoomen bleibt der Punkt unter Maus oder Fingern am selben Ort.
+    function zoom(value, anchor, dest = anchor) {
+      const next = clamp(value), factor = next / scale;
+      const box = view.getBoundingClientRect();
+      const cx = box.left + box.width / 2, cy = box.top + box.height / 2;
+      x = anchor ? dest.x - cx - (anchor.x - cx - x) * factor : x * factor;
+      y = anchor ? dest.y - cy - (anchor.y - cy - y) * factor : y * factor;
+      scale = next;
+      draw();
+    }
+    function step(direction) { zoom(scale + direction * .5); }
+    minus.onclick = () => step(-1);
+    plus.onclick = () => step(1);
+    reset.onclick = clear;
+    img.addEventListener('load', () => { if (scale > 1) draw(); });
+    new ResizeObserver(() => { if (scale > 1 && !el.hidden) draw(); }).observe(view);
+    view.addEventListener('wheel', e => {
+      if (!e.deltaY) return;
+      e.preventDefault();
+      const amount = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? view.clientHeight : 1);
+      zoom(scale * Math.exp(-limit(amount, 180) * .0035), {x:e.clientX, y:e.clientY});
+    }, {passive:false});
+    const point = e => ({x:e.clientX, y:e.clientY});
+    const distance = (a,b) => Math.hypot(a.x-b.x, a.y-b.y);
+    function pair() {
+      const [a,b] = fingers.values();
+      return {x:(a.x+b.x)/2, y:(a.y+b.y)/2, distance:Math.max(1, distance(a,b))};
+    }
+    view.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || fingers.size >= 2) return;
+      view.setPointerCapture(e.pointerId);
+      fingers.set(e.pointerId, point(e));
+      start = fingers.size === 1 ? {...point(e),time:e.timeStamp,fit:scale===1} : null;
+      if (!start) lastTap = null;
+    });
+    view.addEventListener('pointermove', e => {
+      const prev = fingers.get(e.pointerId);
+      if (!prev) return;
+      const before = fingers.size === 2 && pair();
+      const now = point(e);
+      fingers.set(e.pointerId, now);
+      if (before) {
+        const after = pair();
+        zoom(scale * after.distance / before.distance, before, after);
+      } else if (scale > 1) {
+        x += now.x - prev.x;
+        y += now.y - prev.y;
+        if (start && distance(now, start) > 6) start = null;
+        draw();
+      }
+    });
+    function end(e) {
+      if (!fingers.delete(e.pointerId)) return;
+      const first = start;
+      start = null;
+      if (e.type !== 'pointerup' || !first || fingers.size) return;
+      const now = point(e), dx = now.x - first.x, dy = now.y - first.y;
+      if (first.fit && scale === 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        wechseln(dx < 0 ? 1 : -1);
+      } else if (distance(first,now) < 7 && e.timeStamp - first.time < 400) {
+        if (lastTap && e.timeStamp - lastTap.time < 330 && distance(lastTap,now) < 28) {
+          zoom(scale > 1 ? 1 : 2, now);
+          lastTap = null;
+        } else lastTap = {...now, time:e.timeStamp};
+      }
+    }
+    ['pointerup','pointercancel','lostpointercapture'].forEach(name => view.addEventListener(name, end));
+    function key(e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return false;
+      if (e.key === '+' || e.key === '=') step(1);
+      else if (e.key === '-') step(-1);
+      else if (e.key === '0') clear();
+      else return false;
+      return true;
+    }
+    return {clear, key, active:() => scale > 1};
+  }
   var lb = null;
   function lightbox() {
     if (lb) return lb;
@@ -441,13 +552,19 @@
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
     el.setAttribute('aria-label', 'Bildansicht');
-    el.innerHTML = '<div class="lb-top"><span class="lb-n"></span><button type="button" class="lb-x" aria-label="Schließen">✕</button></div>' +
-      '<div class="lb-stage"><img class="lb-img" alt=""><button type="button" class="lb-nav prev" aria-label="Vorheriges Bild">←</button><button type="button" class="lb-nav next" aria-label="Nächstes Bild">→</button></div>' +
+    el.innerHTML = '<div class="lb-top"><span class="lb-n"></span><div class="lb-tools" role="group" aria-label="Zoom">' +
+      '<button type="button" class="lb-minus" aria-label="Zoom verkleinern" title="Zoom verkleinern">−</button>' +
+      '<button type="button" class="lb-reset" title="Zoom zurücksetzen"></button>' +
+      '<button type="button" class="lb-plus" aria-label="Zoom vergrößern" title="Zoom vergrößern">+</button></div>' +
+      '<button type="button" class="lb-x" aria-label="Schließen">✕</button></div>' +
+      '<div class="lb-stage"><div class="lb-viewport"><img class="lb-img" alt="" draggable="false"></div><button type="button" class="lb-nav prev" aria-label="Vorheriges Bild">←</button><button type="button" class="lb-nav next" aria-label="Nächstes Bild">→</button></div>' +
       '<div class="lb-cap" aria-live="polite"></div>';
     document.body.appendChild(el);
     var img = el.querySelector('.lb-img'), cap = el.querySelector('.lb-cap'), num = el.querySelector('.lb-n'), stage = el.querySelector('.lb-stage');
     var items = [], i = 0, zurueck = null, timer = 0;
+    var zoom = bildZoom(el, img, function (delta) { show(i + delta); });
     function show(k) {
+      zoom.clear();
       i = (k + items.length) % items.length;
       var it = items[i], klein = pfad(it.bild), gr = gross(klein);
       img.src = klein;
@@ -489,10 +606,9 @@
       document.documentElement.style.overflow = 'hidden';
       andere(true);
       show(k);
-      if (thumb && thumb.currentSrc) img.src = thumb.currentSrc;
       requestAnimationFrame(function () {
         el.classList.add('is-on');
-        if (thumb && !still) flip(thumb);
+        if (thumb && !still && !zoom.active()) flip(thumb);
       });
       el.querySelector('.lb-x').focus({ preventScroll: true });
     }
@@ -506,26 +622,20 @@
     el.querySelector('.lb-x').addEventListener('click', close);
     el.querySelector('.prev').addEventListener('click', function () { show(i - 1); });
     el.querySelector('.next').addEventListener('click', function () { show(i + 1); });
-    var gewischt = false;
-    stage.addEventListener('click', function (e) { if (e.target === stage && !gewischt) close(); gewischt = false; });
-    el.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') close();
+    stage.addEventListener('click', function (e) { if (e.target === stage) close(); });
+    // Nach Klick oder Fingergeste auf das Foto kann der Fokus am Dokument liegen.
+    document.addEventListener('keydown', function (e) {
+      if (!el.classList.contains('is-on') || e.defaultPrevented) return;
+      if (zoom.key(e)) e.preventDefault();
+      else if (e.key === 'Escape') close();
       else if (e.key === 'ArrowLeft') show(i - 1);
       else if (e.key === 'ArrowRight') show(i + 1);
       else if (e.key === 'Tab') {
         var f = [].slice.call(el.querySelectorAll('button')), a = f.indexOf(document.activeElement);
         e.preventDefault();
-        f[(a + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+        f[a < 0 ? (e.shiftKey ? f.length - 1 : 0) : (a + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
       }
     });
-    var sx = null, sy = 0;
-    stage.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; });
-    stage.addEventListener('pointerup', function (e) {
-      if (sx === null) return;
-      var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { gewischt = true; show(i + (dx < 0 ? 1 : -1)); }
-    });
-    stage.addEventListener('pointercancel', function () { sx = null; });
     lb = { open: open, close: close };
     return lb;
   }
