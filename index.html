@@ -366,18 +366,19 @@ body:has(.ai-dialog[open]){overflow:hidden}
 .ai-dialog > .btn{width:100%;justify-content:space-between;white-space:normal;padding-block:10px;text-wrap:balance}
 .ai-dialog > .btn[aria-disabled="true"]{background:#595754;color:#fff;cursor:not-allowed}
 .ai-dialog > .btn[aria-disabled="true"] span{display:none}
-/* Bietauftrag: Die Sprache öffnet das PDF, der zweite Link speichert es direkt. */
-.biet-sprache{display:flex;align-items:center;background:white}
-.biet-sprache+.biet-sprache{margin-top:10px}
-.biet-sprache a{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:14px clamp(12px,3vw,22px);box-sizing:border-box;text-decoration:none;font-size:15px}
-.biet-sprache a:first-child{flex:1;align-items:flex-start;color:#C51415;font-weight:500}
-.biet-sprache strong{font-size:clamp(20px,3vw,24px);font-weight:600;letter-spacing:-.02em;color:#121212}
-.biet-sprache a[download]{align-items:center;min-width:36%;padding-block:4px;border-left:1px solid #D9D5CE;font-size:14px}
+/* Beide Aktionen verwenden das Formular der angezeigten Sprache. */
+.biet-sprache{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#D9D5CE}
+.biet-sprache a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:64px;padding:10px;box-sizing:border-box;text-decoration:none;font-size:16px;font-weight:500;background:white;color:#121212}
+.biet-sprache [aria-hidden]{color:#C51415;font-size:22px;line-height:1}
 .biet-sprache a:hover,.biet-sprache a:focus-visible{color:#C51415;text-decoration:underline;text-underline-offset:4px}
+@media (max-width: 400px){
+  .biet-sprache{grid-template-columns:1fr}
+  .biet-sprache a{min-height:54px;justify-content:space-between;padding-inline:16px}
+}
 @media (max-height:420px){
   .ai-dialog{padding-block:12px}
   .ai-dialog header{margin-bottom:10px}
-  .biet-sprache a:first-child{padding-block:8px}
+  .biet-sprache a{min-height:48px}
 }
 @media (max-width: 900px){
   .ai{grid-template-columns:1fr}
@@ -422,11 +423,11 @@ body:has(.ai-dialog[open]){overflow:hidden}
 }
 @media (prefers-reduced-motion: reduce){.lb,.lb-img{transition:none!important}.vg-i,.ai-b{transition:none}}
 </style>
-<link rel="stylesheet" href="ergaenzungen.css?v=3eba5ffa5c37">
-<script src="js/en-common.js?v=3eba5ffa5c37" defer></script>
-<script src="js/en-pages.js?v=3eba5ffa5c37" defer></script>
-<script src="js/sprache.js?v=3eba5ffa5c37" defer></script>
-<script src="js/gemeinsam.js?v=3eba5ffa5c37" defer></script>
+<link rel="stylesheet" href="ergaenzungen.css?v=22ec0a15e2f6">
+<script src="js/en-common.js?v=22ec0a15e2f6" defer></script>
+<script src="js/en-pages.js?v=22ec0a15e2f6" defer></script>
+<script src="js/sprache.js?v=22ec0a15e2f6" defer></script>
+<script src="js/gemeinsam.js?v=22ec0a15e2f6" defer></script>
 </head>
 <body>
 
@@ -441,10 +442,10 @@ body:has(.ai-dialog[open]){overflow:hidden}
         <a href="#top" aria-current="page" data-spy="top">Start</a>
         <a href="#auktion" data-spy="auktion">Auktion</a>
         <a href="#vorschau-2027" data-spy="vorschau-2027">Vorschau 2027</a>
-        <a href="top-verkaeufe.html?v=3eba5ffa5c37">Auktions-Highlights</a>
-        <a href="einlieferung.html?v=3eba5ffa5c37">Einlieferung</a>
-        <a href="journal.html?v=3eba5ffa5c37">Historie</a>
-        <a href="ueber-uns.html?v=3eba5ffa5c37">Über uns</a>
+        <a href="top-verkaeufe.html?v=22ec0a15e2f6">Auktions-Highlights</a>
+        <a href="einlieferung.html?v=22ec0a15e2f6">Einlieferung</a>
+        <a href="journal.html?v=22ec0a15e2f6">Historie</a>
+        <a href="ueber-uns.html?v=22ec0a15e2f6">Über uns</a>
         <a href="#kontakt">Kontakt</a>
       </div>
       <button class="hs-language" type="button" hidden></button>
@@ -533,7 +534,7 @@ body:has(.ai-dialog[open]){overflow:hidden}
       <button type="button" class="ai-b light" id="schriftliche-vorgebote" aria-haspopup="dialog" aria-controls="bietauftrag">
         <small>Per E-Mail oder Brief</small>
         <strong>Schriftliche Vorgebote</strong>
-        <span>Bietauftrag als PDF · Deutsch / English<b aria-hidden="true">→</b></span>
+        <span>Bietauftrag (PDF)<b aria-hidden="true">→</b></span>
       </button>
     </div>
     <dialog class="ai-dialog" id="lot-hinweis" aria-labelledby="lot-titel" aria-describedby="lot-text" closedby="any">
@@ -557,22 +558,13 @@ body:has(.ai-dialog[open]){overflow:hidden}
         <h2 id="bietauftrag-titel">Bietauftrag</h2>
         <form method="dialog"><button type="submit" aria-label="Schließen" autofocus>×</button></form>
       </header>
-      <div class="biet-sprache">
-        <a href="medien/Bietauftrag_Hohenstaufen_DE.pdf" type="application/pdf" hreflang="de" target="_blank" rel="noopener" aria-label="Deutsch – Bietauftrag als PDF in neuem Tab öffnen">
-          <strong>Deutsch</strong><span>PDF öffnen <span aria-hidden="true">↗</span></span>
+      <div class="biet-sprache" data-pdf-en="medien/Bid_Form_Hohenstaufen_EN.pdf">
+        <a href="medien/Bietauftrag_Hohenstaufen_DE.pdf" type="application/pdf" hreflang="de" target="_blank" rel="noopener" aria-label="PDF öffnen – Bietauftrag in neuem Tab">
+          PDF öffnen <span aria-hidden="true">↗</span>
         </a>
-        <a href="medien/Bietauftrag_Hohenstaufen_DE.pdf" download aria-label="Deutschen Bietauftrag speichern">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
-          Speichern
-        </a>
-      </div>
-      <div class="biet-sprache" lang="en">
-        <a href="medien/Bid_Form_Hohenstaufen_EN.pdf" type="application/pdf" hreflang="en" target="_blank" rel="noopener" aria-label="English – Open bid form PDF in a new tab">
-          <strong>English</strong><span>Open PDF <span aria-hidden="true">↗</span></span>
-        </a>
-        <a href="medien/Bid_Form_Hohenstaufen_EN.pdf" download aria-label="Download English bid form">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
-          Download
+        <a href="medien/Bietauftrag_Hohenstaufen_DE.pdf" type="application/pdf" hreflang="de" download>
+          Herunterladen
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
         </a>
       </div>
     </dialog>
@@ -611,14 +603,14 @@ body:has(.ai-dialog[open]){overflow:hidden}
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Auktionen</span>
           <a href="#auktion" style="text-decoration: none">Nächste Auktion</a>
           <a href="#vorschau-2027" style="text-decoration: none">Vorschau 2027</a>
-          <a href="top-verkaeufe.html?v=3eba5ffa5c37" style="text-decoration: none">Auktions-Highlights</a>
+          <a href="top-verkaeufe.html?v=22ec0a15e2f6" style="text-decoration: none">Auktions-Highlights</a>
           <a href="#gebote" style="text-decoration: none">So bieten Sie mit</a>
         </div>
         <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Verkaufen</span>
-          <a href="einlieferung.html?v=3eba5ffa5c37" style="text-decoration: none">Einlieferung</a>
-          <a href="einlieferung.html?v=3eba5ffa5c37#suchen" style="text-decoration: none">Nachlässe &amp; Sammlungen</a>
-          <a href="ueber-uns.html?v=3eba5ffa5c37" style="text-decoration: none">Über uns</a>
+          <a href="einlieferung.html?v=22ec0a15e2f6" style="text-decoration: none">Einlieferung</a>
+          <a href="einlieferung.html?v=22ec0a15e2f6#suchen" style="text-decoration: none">Nachlässe &amp; Sammlungen</a>
+          <a href="ueber-uns.html?v=22ec0a15e2f6" style="text-decoration: none">Über uns</a>
         </div>
         <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Kontakt</span>
@@ -642,9 +634,9 @@ body:has(.ai-dialog[open]){overflow:hidden}
       <div class="fuss-abschluss" style="display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; font-size: 13px; padding-top: 24px">
         <span>© 2026 Hohenstaufen Auktionshaus GmbH</span>
         <div style="display: flex; gap: 24px; flex-wrap: wrap">
-          <a href="impressum.html?v=3eba5ffa5c37" style="text-decoration: none">Impressum</a>
-          <a href="datenschutz.html?v=3eba5ffa5c37" style="text-decoration: none">Datenschutz</a>
-          <a href="versteigerungsbedingungen.html?v=3eba5ffa5c37" style="text-decoration: none">AGB</a>
+          <a href="impressum.html?v=22ec0a15e2f6" style="text-decoration: none">Impressum</a>
+          <a href="datenschutz.html?v=22ec0a15e2f6" style="text-decoration: none">Datenschutz</a>
+          <a href="versteigerungsbedingungen.html?v=22ec0a15e2f6" style="text-decoration: none">AGB</a>
         </div>
       </div>
     </div>
@@ -675,6 +667,6 @@ function upd(){var y=Math.min(innerHeight*.35,240),id='top';secs.forEach(functio
   if(id===cur)return;cur=id;links.forEach(function(a){if(a.dataset.spy===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 var q=false;addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(function(){q=false;upd()})}},{passive:true});upd();})();
 </script>
-<script src="js/inhalte.js?v=3eba5ffa5c37" defer></script>
+<script src="js/inhalte.js?v=22ec0a15e2f6" defer></script>
 </body>
 </html>

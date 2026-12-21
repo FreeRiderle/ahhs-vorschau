@@ -56,6 +56,12 @@
     if (after !== before) el.setAttribute(name, after);
   }
   function link(a) {
+    const pdf = a.closest('[data-pdf-en]');
+    if (pdf) {
+      a.href = pdf.dataset.pdfEn;
+      a.hreflang = 'en';
+      return;
+    }
     const href = a.getAttribute('href');
     if (!href || href.startsWith('#')) return;
     const url = new URL(href, document.baseURI);
