@@ -138,15 +138,6 @@
       "alt": "Märklin H0 E-Lok 3015"
     },
     {
-      "bild": "/bilder/uploads/5-3.webp",
-      "laufbild": false,
-      "titel": "Märklin H0 E-Lok",
-      "details": "",
-      "los": "",
-      "preis": "",
-      "alt": "Märklin H0 E-Lok 3015"
-    },
-    {
       "bild": "/bilder/uploads/5-4.webp",
       "laufbild": false,
       "titel": "Märklin H0 Dampflok",
@@ -181,6 +172,15 @@
       "los": "",
       "preis": "",
       "alt": "Märklin H0 Elektrolok 3019"
+    },
+    {
+      "bild": "/bilder/uploads/5-3.webp",
+      "laufbild": false,
+      "titel": "Märklin H0 E-Lok",
+      "details": "",
+      "los": "",
+      "preis": "",
+      "alt": "Märklin H0 E-Lok 3015"
     },
     {
       "bild": "/bilder/uploads/5-9.webp",
