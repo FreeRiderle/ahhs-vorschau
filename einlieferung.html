@@ -204,6 +204,22 @@ a{color:#121212}a:hover{color:#C51415}
 html:has(#einlieferung-dialog[open]){overflow:hidden}
 .el-dia{overscroll-behavior:contain}
 .el-dia form{margin:0}
+.el-dia [hidden]{display:none}
+.el-dia:has(.el-danke:not([hidden])){width:min(780px,calc(100vw - 24px))}
+.el-dia:has(.el-danke:not([hidden])) .el-hd{padding:25px 56px 25px clamp(16px,4vw,36px)}
+.el-dia:has(.el-danke:not([hidden])) .el-hd::after{width:192px}
+.el-danke{text-align:center;padding:clamp(34px,7vh,68px) clamp(18px,4vw,44px);overflow-wrap:anywhere}
+.el-danke svg{display:block;width:60px;height:60px;margin:0 auto 22px;fill:none;stroke:#c51415;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.el-danke h2{margin:0;font:650 clamp(32px,5.4vw,54px)/1.07 'Inter Tight',sans-serif;letter-spacing:-.04em;text-wrap:balance}
+.el-danke h2 span{color:#c51415}
+.el-dia .el-danke h2:focus{outline:none}
+.el-danke p{margin:18px auto 0;color:#504e49;font:450 clamp(18px,2.4vw,23px)/1.4 'Inter Tight',sans-serif;text-wrap:balance}
+@media(max-height:460px){
+  .el-danke{padding-block:22px}
+  .el-danke svg{width:40px;height:40px;margin-bottom:12px}
+  .el-danke h2{font-size:clamp(30px,5vw,40px)}
+  .el-danke p{margin-top:12px;font-size:18px}
+}
 .el-dia :focus-visible,.el-auf:focus-visible{outline:2px solid #c51415;outline-offset:3px}
 .el-dia .el-zu:focus-visible{outline-color:white}
 .el-auf:hover,.el-ab:hover{background:#a51011}
@@ -247,28 +263,28 @@ html:has(#einlieferung-dialog[open]){overflow:hidden}
   .el-auf{gap:28px}
 }
 </style>
-<link rel="stylesheet" href="ergaenzungen.css?v=3970d33cd79f">
-<script src="js/gemeinsam.js?v=3970d33cd79f" defer></script>
-<script src="js/einlieferung.js?v=3970d33cd79f" defer></script>
+<link rel="stylesheet" href="ergaenzungen.css?v=90c9c62d8289">
+<script src="js/gemeinsam.js?v=90c9c62d8289" defer></script>
+<script src="js/einlieferung.js?v=90c9c62d8289" defer></script>
 </head>
 <body>
 <div style="background: #E8E4DC; color: #121212; font-family: 'Inter Tight', system-ui, sans-serif; min-height: 100vh">
   <!-- Kopf: Briefkopf (verkleinert) + Menüzeile -->
-  <div class="bk"><a class="bk-logo" href="index.html?v=3970d33cd79f" aria-label="Auktionshaus Hohenstaufen – zur Startseite"><img src="bilder/logo-hohenstaufen.svg" alt="" width="1192" height="100"></a></div>
+  <div class="bk"><a class="bk-logo" href="index.html?v=90c9c62d8289" aria-label="Auktionshaus Hohenstaufen – zur Startseite"><img src="bilder/logo-hohenstaufen.svg" alt="" width="1192" height="100"></a></div>
   <div class="navwrap">
     <nav class="hs-nav" aria-label="Hauptnavigation">
       <button type="button" class="hs-menu-btn" aria-expanded="false" aria-controls="hs-links" aria-label="Menü öffnen"><span></span><span></span></button>
       <div class="hs-links" id="hs-links">
-        <a href="index.html?v=3970d33cd79f">Start</a>
-        <a href="index.html?v=3970d33cd79f#auktion">Auktion</a>
-        <a href="index.html?v=3970d33cd79f#vorschau-2027">Vorschau 2027</a>
-        <a href="top-verkaeufe.html?v=3970d33cd79f">Top Verkäufe</a>
-        <a href="einlieferung.html?v=3970d33cd79f" aria-current="page">Einlieferung</a>
-        <a href="journal.html?v=3970d33cd79f">Journal</a>
-        <a href="ueber-uns.html?v=3970d33cd79f">Über uns</a>
+        <a href="index.html?v=90c9c62d8289">Start</a>
+        <a href="index.html?v=90c9c62d8289#auktion">Auktion</a>
+        <a href="index.html?v=90c9c62d8289#vorschau-2027">Vorschau 2027</a>
+        <a href="top-verkaeufe.html?v=90c9c62d8289">Top Verkäufe</a>
+        <a href="einlieferung.html?v=90c9c62d8289" aria-current="page">Einlieferung</a>
+        <a href="journal.html?v=90c9c62d8289">Journal</a>
+        <a href="ueber-uns.html?v=90c9c62d8289">Über uns</a>
         <a href="#kontakt">Kontakt</a>
       </div>
-      <a href="index.html?v=3970d33cd79f" class="hs-brand" aria-label="Auktionshaus Hohenstaufen – zur Startseite"><span class="hs-logo"><img src="bilder/logo-hohenstaufen.svg" alt="" width="1192" height="100"></span></a>
+      <a href="index.html?v=90c9c62d8289" class="hs-brand" aria-label="Auktionshaus Hohenstaufen – zur Startseite"><span class="hs-logo"><img src="bilder/logo-hohenstaufen.svg" alt="" width="1192" height="100"></span></a>
     </nav>
   </div>
 
@@ -367,7 +383,7 @@ html:has(#einlieferung-dialog[open]){overflow:hidden}
           </section>
         </div>
         <div class="el-end">
-          <label><input type="checkbox" name="datenschutz" value="ja" required><span>Ich habe die <a href="datenschutz.html?v=3970d33cd79f" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen. *</span></label>
+          <label><input type="checkbox" name="datenschutz" value="ja" required><span>Ich habe die <a href="datenschutz.html?v=90c9c62d8289" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen. *</span></label>
           <button type="submit" class="el-ab"><span>Anfrage prüfen</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></button>
         </div>
         <div class="el-ende">
@@ -375,6 +391,11 @@ html:has(#einlieferung-dialog[open]){overflow:hidden}
           <p class="el-status" role="status" tabindex="-1"></p>
         </div>
       </form>
+      <div class="el-danke" hidden>
+        <svg aria-hidden="true" viewBox="0 0 56 56"><circle cx="28" cy="28" r="25"/><path d="m16 28 8 8 16-17"/></svg>
+        <h2 id="el-dank-titel" tabindex="-1" aria-describedby="el-dank-text">Vielen Dank für Ihre Anfrage<span>!</span></h2>
+        <p id="el-dank-text"></p>
+      </div>
     </dialog>
   </main>
 
@@ -392,16 +413,16 @@ html:has(#einlieferung-dialog[open]){overflow:hidden}
         </form>
         <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Auktionen</span>
-          <a href="index.html?v=3970d33cd79f#auktion" style="text-decoration: none">Nächste Auktion</a>
-          <a href="index.html?v=3970d33cd79f#vorschau-2027" style="text-decoration: none">Vorschau 2027</a>
-          <a href="top-verkaeufe.html?v=3970d33cd79f" style="text-decoration: none">Top Verkäufe</a>
-          <a href="index.html?v=3970d33cd79f#gebote" style="text-decoration: none">So bieten Sie mit</a>
+          <a href="index.html?v=90c9c62d8289#auktion" style="text-decoration: none">Nächste Auktion</a>
+          <a href="index.html?v=90c9c62d8289#vorschau-2027" style="text-decoration: none">Vorschau 2027</a>
+          <a href="top-verkaeufe.html?v=90c9c62d8289" style="text-decoration: none">Top Verkäufe</a>
+          <a href="index.html?v=90c9c62d8289#gebote" style="text-decoration: none">So bieten Sie mit</a>
         </div>
         <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Verkaufen</span>
-          <a href="einlieferung.html?v=3970d33cd79f" style="text-decoration: none">Einlieferung</a>
-          <a href="einlieferung.html?v=3970d33cd79f#suchen" style="text-decoration: none">Nachlässe &amp; Sammlungen</a>
-          <a href="ueber-uns.html?v=3970d33cd79f" style="text-decoration: none">Über uns</a>
+          <a href="einlieferung.html?v=90c9c62d8289" style="text-decoration: none">Einlieferung</a>
+          <a href="einlieferung.html?v=90c9c62d8289#suchen" style="text-decoration: none">Nachlässe &amp; Sammlungen</a>
+          <a href="ueber-uns.html?v=90c9c62d8289" style="text-decoration: none">Über uns</a>
         </div>
         <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Kontakt</span>
@@ -425,9 +446,9 @@ html:has(#einlieferung-dialog[open]){overflow:hidden}
       <div class="fuss-abschluss" style="display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; font-size: 13px; padding-top: 24px">
         <span>© 2026 Hohenstaufen Auktionshaus GmbH</span>
         <div style="display: flex; gap: 24px; flex-wrap: wrap">
-          <a href="impressum.html?v=3970d33cd79f" style="text-decoration: none">Impressum</a>
-          <a href="datenschutz.html?v=3970d33cd79f" style="text-decoration: none">Datenschutz</a>
-          <a href="versteigerungsbedingungen.html?v=3970d33cd79f" style="text-decoration: none">AGB</a>
+          <a href="impressum.html?v=90c9c62d8289" style="text-decoration: none">Impressum</a>
+          <a href="datenschutz.html?v=90c9c62d8289" style="text-decoration: none">Datenschutz</a>
+          <a href="versteigerungsbedingungen.html?v=90c9c62d8289" style="text-decoration: none">AGB</a>
         </div>
       </div>
     </div>

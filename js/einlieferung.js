@@ -12,6 +12,10 @@
   const galerie = form.querySelector('.el-bilder');
   const status = form.querySelector('.el-status');
   const senden = form.querySelector('[type=submit]');
+  const titel = dialog.querySelector('#el-titel');
+  const danke = dialog.querySelector('.el-danke');
+  const dankTitel = dialog.querySelector('#el-dank-titel');
+  const dankText = dialog.querySelector('#el-dank-text');
   const fotos = [];
   let beschaeftigt = false;
 
@@ -29,9 +33,27 @@
     }
   }
   beschriften();
+  function dankAnzeigen(bestaetigung) {
+    form.reset();
+    [...fotos].forEach(entfernen);
+    dankText.textContent = bestaetigung === true
+      ? 'Wir haben Ihnen eine Bestätigungs-E-Mail gesendet.'
+      : 'Ihre Anfrage ist eingegangen. Auch ohne Bestätigungs-E-Mail müssen Sie nichts weiter tun.';
+    form.hidden = titel.hidden = true;
+    danke.hidden = false;
+    dialog.setAttribute('aria-labelledby', dankTitel.id);
+    dialog.scrollTop = 0;
+    if (dialog.open) dankTitel.focus({preventScroll:true});
+  }
+
   document.querySelectorAll('[aria-controls="einlieferung-dialog"]').forEach(link => {
     link.addEventListener('click', event => {
       event.preventDefault();
+      if (!danke.hidden) {
+        danke.hidden = true;
+        form.hidden = titel.hidden = false;
+        dialog.setAttribute('aria-labelledby', titel.id);
+      }
       dialog.showModal();
       dialog.scrollTop = 0;
     });
@@ -121,7 +143,7 @@
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (beschaeftigt) return;
+    if (beschaeftigt || form.hidden) return;
     fotofehler.textContent = '';
     for (const feld of form.querySelectorAll('input[required]:not([type=checkbox]),textarea[required]')) {
       if (!feld.value.trim()) {
@@ -145,16 +167,14 @@
     try {
       const antwort = await fetch(form.dataset.endpoint, {
         method:'POST', body:daten, mode:'same-origin', redirect:'error',
-        headers:{'X-AHHS-Formular':'Einlieferung'}, signal:AbortSignal.timeout(60000)
+        headers:{'X-AHHS-Formular':'Einlieferung'}, signal:AbortSignal.timeout(90000)
       });
       const ergebnis = await antwort.json().catch(() => null);
       if (!antwort.ok || ergebnis?.ok !== true) {
         meldung(ergebnis?.fehler || 'Versand fehlgeschlagen. Ihre Angaben und Fotos bleiben für einen neuen Versuch erhalten.', true);
         return;
       }
-      form.reset();
-      [...fotos].forEach(entfernen);
-      meldung('Vielen Dank. Ihre Anfrage wurde zum Versand an das Auktionshaus übergeben.');
+      dankAnzeigen(ergebnis.bestaetigung);
     } catch {
       meldung('Der Versand konnte nicht bestätigt werden. Ihre Angaben sind noch im Formular.', true);
     } finally {

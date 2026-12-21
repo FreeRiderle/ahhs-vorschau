@@ -11,10 +11,11 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
-function antwort(int $status, string $fehler = ''): never
+function antwort(int $status, string $fehler = '', bool $bestaetigung = false): never
 {
     http_response_code($status);
-    echo json_encode($fehler === '' ? ['ok' => true] : ['ok' => false, 'fehler' => $fehler]);
+    echo json_encode($fehler === '' ? ['ok' => true, 'bestaetigung' => $bestaetigung]
+                                   : ['ok' => false, 'fehler' => $fehler]);
     exit;
 }
 
@@ -40,7 +41,7 @@ function feld(string $name, int $max, bool $pflicht = false): string
 
 // Gemeinsame, gesperrte Zählerdatei außerhalb des Webordners. Pro Zeitfenster
 // wird ein neuer Schlüssel erzeugt. Keine Klartextadressen oder Formulardaten.
-function versandBegrenzen(): void
+function versandBegrenzen(string $email): bool
 {
     $ordner = sys_get_temp_dir() . '/ahhs-' . hash('sha256', __FILE__);
     if ((!is_dir($ordner) && !@mkdir($ordner, 0700) && !is_dir($ordner)) || is_link($ordner)) {
@@ -63,11 +64,35 @@ function versandBegrenzen(): void
         antwort(429, 'Zu viele Anfragen. Bitte versuchen Sie es in einigen Minuten erneut.');
     }
     $daten['anzahl'][$kennung] = $anzahl + 1;
+    // Auch bei wechselnden IP-Adressen höchstens fünf Bestätigungen je
+    // Zieladresse und Zeitfenster. Weitere Anfragen erreichen das Haus dennoch.
+    $ziel = hash_hmac('sha256', strtolower($email), $daten['schluessel']);
+    $anzahlZiel = ($daten['ziele'][$ziel] ?? 0) + 1;
+    $daten['ziele'][$ziel] = $anzahlZiel;
     $json = json_encode($daten, JSON_THROW_ON_ERROR);
     if (!rewind($datei) || !ftruncate($datei, 0) || fwrite($datei, $json) !== strlen($json) || !fflush($datei)) {
         antwort(503, NICHT_VERFUEGBAR);
     }
     fclose($datei);
+    return $anzahlZiel <= 5;
+}
+
+function versenden(string $ziel, string $betreff, string $inhalt, string $kopf, int $zeitlimit): bool
+{
+    require_once __DIR__ . '/smtp.php';
+    return smtpSenden(POSTFACH, $ziel, $betreff, $inhalt, $kopf, $zeitlimit);
+}
+
+function eingangBestaetigen(string $email): bool
+{
+    // Keine Formulardaten oder Anhänge an eine vom Besucher angegebene Adresse zurücksenden.
+    $text = "Guten Tag,\r\n\r\nvielen Dank für Ihre Nachricht. Wir haben Ihre Einlieferungsanfrage erhalten.\r\n\r\n"
+        . "Ihr Team vom Auktionshaus Hohenstaufen\r\n";
+    $kopf = 'From: Auktionshaus Hohenstaufen <' . POSTFACH . ">\r\n"
+        . "Auto-Submitted: auto-replied\r\nMIME-Version: 1.0\r\n"
+        . "Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64";
+    return versenden($email, 'Ihre Einlieferungsanfrage beim Auktionshaus Hohenstaufen',
+        chunk_split(base64_encode($text)), $kopf, 10);
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -144,9 +169,15 @@ foreach ($fehler as $index => $code) {
 $inhalt .= "--$grenze--\r\n";
 $kopf = 'From: Auktionshaus Hohenstaufen <' . POSTFACH . ">\r\nReply-To: $email\r\n"
     . "MIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"$grenze\"";
-versandBegrenzen();
-require_once __DIR__ . '/smtp.php';
-if (!smtpSenden(POSTFACH, $inhalt, $kopf)) {
+$bestaetigungErlaubt = versandBegrenzen($email);
+if (!versenden(POSTFACH, 'Einlieferungsanfrage', $inhalt, $kopf, 45)) {
     antwort(503, NICHT_VERFUEGBAR);
 }
-antwort(200);
+// Das Haus hat die Anfrage bereits angenommen. Auch wenn die zweite E-Mail
+// scheitert, darf das Formular keinen erneuten Versand der Anfrage anbieten.
+try {
+    $bestaetigt = $bestaetigungErlaubt && eingangBestaetigen($email);
+} catch (Throwable) {
+    $bestaetigt = false;
+}
+antwort(200, '', $bestaetigt);

@@ -5,7 +5,7 @@ declare(strict_types=1);
 // liest beim Versand die zwei Zeilen eine Ebene oberhalb des Webordners.
 const SMTP_URL = 'smtp://smtp.albguard4mail.de:25';
 
-function smtpSenden(string $postfach, string $inhalt, string $kopf): bool
+function smtpSenden(string $postfach, string $ziel, string $betreff, string $inhalt, string $kopf, int $zeitlimit): bool
 {
     $zugang = dirname(__DIR__) . '/ahhs-smtp.txt';
     if (($_SERVER['HTTPS'] ?? '') !== 'on'
@@ -32,7 +32,7 @@ function smtpSenden(string $postfach, string $inhalt, string $kopf): bool
 
     $id = bin2hex(random_bytes(16)) . '@auktion-hohenstaufen.de';
     $kopf = 'Date: ' . date(DATE_RFC2822) . "\r\nMessage-ID: <$id>\r\n"
-        . "To: $postfach\r\nSubject: Einlieferungsanfrage\r\n$kopf\r\n\r\n";
+        . "To: $ziel\r\nSubject: $betreff\r\n$kopf\r\n\r\n";
     $offset = 0;
     $laenge = strlen($kopf);
     $smtp = curl_init(SMTP_URL);
@@ -46,9 +46,9 @@ function smtpSenden(string $postfach, string $inhalt, string $kopf): bool
         CURLOPT_USERNAME => $benutzer,
         CURLOPT_PASSWORD => $passwort,
         CURLOPT_MAIL_FROM => "<$postfach>",
-        CURLOPT_MAIL_RCPT => ["<$postfach>"],
+        CURLOPT_MAIL_RCPT => ["<$ziel>"],
         CURLOPT_CONNECTTIMEOUT => 10,
-        CURLOPT_TIMEOUT => 45,
+        CURLOPT_TIMEOUT => $zeitlimit,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_UPLOAD => true,
         CURLOPT_INFILESIZE => $laenge + strlen($inhalt),
