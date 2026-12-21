@@ -1,19 +1,48 @@
 /* Bildauswahl für Vorschaubilder und große Highlights. */
 .bildimport { display: none }
-.bildmatrix:not(.bilddetails) .toolbar.top:has(.bildimport) { flex-wrap: wrap; height: auto; row-gap: 6px }
+.bildmatrix:has(.bildimport) .toolbar.bottom { display: none !important }
+.bildmatrix:not(.bilddetails) .toolbar.top:has(.bildimport) {
+  container-type: inline-size;
+  flex-wrap: wrap;
+  height: auto;
+  gap: 6px 10px;
+}
 .bildmatrix:not(.bilddetails) .bildimport {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  gap: 6px 8px;
+  min-width: 0;
+  max-width: 100%;
+  margin-inline-start: auto;
+}
+.bildimport label {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 12px;
-  min-width: 0;
-  margin-inline-start: 12px;
+  gap: 6px;
+  font-size: 14px;
+  white-space: nowrap;
 }
+.bildimport input[type=number] {
+  width: 5.2em;
+  min-height: 38px;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 4px 6px;
+  color: inherit;
+  background: var(--sui-control-background-color);
+  border: 1px solid currentColor;
+  border-radius: 6px;
+}
+.bildimport input[aria-invalid=true] { border-color: #ce3535 }
+.bildimport input:focus-visible { outline: 2px solid var(--sui-primary-accent-color); outline-offset: 1px }
 .bildimport button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
   min-height: 38px;
   padding: 4px 12px;
   border: 0;
@@ -29,14 +58,20 @@
 .bildimport button:hover { filter: brightness(1.1) }
 .bildimport button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px }
 .bildimport button:disabled { opacity: .65; cursor: default }
-.bildimport [role=status] { font-size: 13px; overflow-wrap: anywhere; max-height: 4.5em; overflow-y: auto }
+.bildimport [role=status] { grid-column: 1 / -1; font-size: 13px; white-space: normal; overflow-wrap: anywhere; max-height: 4.5em; overflow-y: auto }
 .bildimport [role=status]:empty { display: none }
 @media (pointer: coarse) {
-  .bildimport button { min-height: 44px }
+  .bildimport button, .bildimport input[type=number] { min-height: 44px }
+  .bildimport input[type=number] { font-size: 16px }
 }
-@media (max-width: 760px) {
-  .bildmatrix:not(.bilddetails) .bildimport { order: 2; flex-basis: 100%; margin-inline-start: 0 }
-  .bildimport button { width: 100% }
+@container (max-width: 590px) {
+  .bildmatrix:not(.bilddetails) .bildimport { flex-basis: 100%; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) }
+  .bildimport label { grid-column: 1 / -1; justify-self: end }
+  .bildimport button { padding-inline: 5px; gap: 3px }
+}
+@container (max-width: 340px) {
+  .bildmatrix:not(.bilddetails) .bildimport { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .bildimport button { font-size: 13px }
 }
 .bildansicht, .bildauswahl {
   display: flex;

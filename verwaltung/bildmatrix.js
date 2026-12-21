@@ -204,29 +204,79 @@
     return anzeigen;
   }
 
-  function mehrfachUpload(raster, leiste) {
+  function bildimport(raster, aktionen) {
     const gruppe = document.createElement('div');
     gruppe.className = 'bildimport';
     gruppe.innerHTML =
-      '<button type="button"><span aria-hidden="true">+</span> Mehrere Bilder hinzufügen</button>' +
+      '<label title="Nummer der ersten neuen Kachel. Leer lassen, um die Bilder am Ende anzufügen.">' +
+      'Ab Position <input type="number" min="1" step="1" inputmode="numeric" placeholder="Ende" autocomplete="off"></label>' +
+      '<button type="button" data-mehrere><span aria-hidden="true">+</span> Mehrere Bilder hinzufügen</button>' +
+      '<button type="button" data-einzeln><span aria-hidden="true">+</span> Bild hinzufügen</button>' +
       '<input type="file" multiple hidden accept="image/jpeg,image/png,image/webp,image/avif,image/gif,.heic,.heif">' +
       '<span role="status" aria-live="polite"></span>';
-    leiste.querySelector('.label').after(gruppe);
-    const taste = gruppe.querySelector('button');
-    const eingabe = gruppe.querySelector('input');
+    aktionen.before(gruppe);
+    const position = gruppe.querySelector('input[type=number]');
+    const mehrere = gruppe.querySelector('[data-mehrere]');
+    const einzeln = gruppe.querySelector('[data-einzeln]');
+    const eingabe = gruppe.querySelector('input[type=file]');
     const status = gruppe.querySelector('[role=status]');
-    taste.disabled = raster.ahhsNurLesen();
-    taste.addEventListener('click', () => eingabe.click());
+    let beschaeftigt = false;
+
+    function aktualisieren() {
+      position.max = String(raster.ahhsAnzahl() + 1);
+      position.disabled = einzeln.disabled = mehrere.disabled = beschaeftigt || !raster.ahhsEinfuegbar();
+    }
+
+    // Die sichtbaren Kacheln zählen ab 1, Sveltia zählt ab 0.
+    function startindex() {
+      aktualisieren();
+      if (position.disabled) return;
+      if (!position.validity.valid) {
+        status.textContent = 'Bitte eine ganze Zahl von 1 bis ' + position.max + ' eingeben oder das Feld leer lassen.';
+        position.setAttribute('aria-invalid', 'true');
+        position.focus();
+        return;
+      }
+      position.removeAttribute('aria-invalid');
+      status.textContent = '';
+      return position.value === '' ? raster.ahhsAnzahl() : position.valueAsNumber - 1;
+    }
+    position.addEventListener('input', () => {
+      position.removeAttribute('aria-invalid');
+      status.textContent = '';
+    });
+    position.addEventListener('keydown', e => {
+      if (e.key === 'Enter') e.preventDefault();
+    });
+    einzeln.addEventListener('click', async () => {
+      const index = startindex();
+      if (index === undefined) return;
+      beschaeftigt = true;
+      aktualisieren();
+      try {
+        if (await raster.ahhsBildEinfuegen(index)) position.value = '';
+        else status.textContent = 'Das Bild konnte nicht eingefügt werden.';
+      } finally {
+        beschaeftigt = false;
+        if (raster.isConnected) aktualisieren();
+      }
+    });
+    mehrere.addEventListener('click', () => {
+      if (startindex() !== undefined) eingabe.click();
+    });
     eingabe.addEventListener('change', async () => {
       const dateien = Array.from(eingabe.files);
       eingabe.value = '';
-      if (!dateien.length || taste.disabled) return;
+      if (!dateien.length) return;
+      const start = startindex();
+      if (start === undefined) return;
       const stapel = raster.ahhsBildimport();
       if (!stapel) {
         status.textContent = 'In dieser Ansicht können gerade keine Bilder hinzugefügt werden.';
         return;
       }
-      taste.disabled = true;
+      beschaeftigt = true;
+      aktualisieren();
       const pfade = [], fehler = [];
       try {
         // Nacheinander verarbeiten, damit die Reihenfolge erhalten bleibt und
@@ -242,18 +292,22 @@
             fehler.push(datei.name);
           }
         }
-        if (pfade.length && !stapel.append(pfade)) {
+        if (pfade.length && !stapel.insert(pfade, start)) {
           status.textContent = 'Die Bilder konnten nicht übernommen werden. Bitte erneut auswählen.';
           return;
         }
-        const erfolg = pfade.length === 1 ? '1 Bild hinzugefügt.' : pfade.length + ' Bilder hinzugefügt.';
+        if (pfade.length) position.value = '';
+        const erfolg = pfade.length === 1 ? '1 Bild auf Platz ' + (start + 1) + ' eingefügt.' :
+          pfade.length + ' Bilder auf den Plätzen ' + (start + 1) + ' bis ' + (start + pfade.length) + ' eingefügt.';
         status.textContent = (pfade.length ? erfolg + ' Bitte speichern.' : '') +
           (fehler.length ? ' Nicht übernommen: ' + fehler.join(', ') : '');
         planen();
       } finally {
-        if (raster.isConnected) taste.disabled = raster.ahhsNurLesen();
+        beschaeftigt = false;
+        if (raster.isConnected) aktualisieren();
       }
     });
+    return aktualisieren;
   }
 
   function einrichten(bilder, leiste, eintrag) {
@@ -271,9 +325,14 @@
       '<button type="button" data-ansicht="matrix"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v4H2zM10 2h4v4h-4zM2 10h4v4H2zM10 10h4v4h-4z"/></svg>Matrix</button>' +
       '<button type="button" data-zurueck>← Zur Matrix</button>';
     leiste.insertBefore(wahl, aktionen);
-    if (eintrag.feld === 'bilder') mehrfachUpload(raster, leiste);
+    const importAktualisieren = eintrag.feld === 'bilder' && raster.ahhsEinfuegbar
+      ? bildimport(raster, aktionen) : null;
     werkzeuge = wahl;
-    auswahlAktualisieren = sortierung(bilder, wahl);
+    const sortierungAktualisieren = sortierung(bilder, wahl);
+    auswahlAktualisieren = () => {
+      importAktualisieren?.();
+      sortierungAktualisieren();
+    };
     offen = null;
 
     function wechseln(wert) {
