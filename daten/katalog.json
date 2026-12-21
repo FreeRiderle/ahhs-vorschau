@@ -2,6 +2,16 @@
   "hinweis": "",
   "bilder": [
     {
+      "bild": "/bilder/uploads/4-1.webp",
+      "laufbild": false,
+      "titel": "Märklin H0 Bahnhof",
+      "englisch": "{\"titel\":{\"de\":\"Märklin H0 Bahnhof\",\"en\":\"Märklin H0 station\"},\"alt\":{\"de\":\"Märklin H0 Bahnhof Prototyp\",\"en\":\"Märklin H0 Prototyp station\"}}",
+      "details": "",
+      "los": "",
+      "preis": "",
+      "alt": "Märklin H0 Bahnhof Prototyp"
+    },
+    {
       "bild": "/bilder/uploads/1-1.webp",
       "laufbild": false,
       "titel": "Märklin Spur 1 Brücke",
