@@ -309,9 +309,12 @@ a{color:#121212}a:hover{color:#C51415}
 .vg-gallery{margin-top:8px}
 .vg{--spalten:6;--abstand:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--abstand);touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
 .vg-nav{--steuerung:64px;margin-top:clamp(12px,2vw,24px)}
-.vg-nav .hs-seg.is-on i::after{animation-duration:10s}
-.vg-gallery.is-away .hs-seg.is-on i::after,.vg-gallery:has(:focus-visible) .hs-seg.is-on i::after,body:has(.lb:not([hidden])) .vg-nav .hs-seg.is-on i::after{animation-play-state:paused}
-@media (prefers-reduced-motion: reduce){.vg-nav .hs-seg.is-on i::after{animation:none;transform:none}}
+.vg-seite{min-width:5.5em;text-align:center;white-space:nowrap;font-size:clamp(16px,1.5vw,20px);font-weight:600;font-variant-numeric:tabular-nums}
+.vg-seite strong{color:#C51415;animation:vg-wechsel 10s}
+/* Die aktuelle Zahl kurz hervorheben, nach zehn Sekunden weiterblättern. */
+@keyframes vg-wechsel{from{color:#121212}2%,to{color:#C51415}}
+.vg-gallery.is-away .vg-seite strong,.vg-gallery:has(:focus-visible) .vg-seite strong,body:has(.lb:not([hidden])) .vg-seite strong{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){.vg-seite strong{animation:none}}
 .vg img{-webkit-user-drag:none}
 .vg-i{display:block;width:calc((100% + var(--abstand)) / var(--spalten) - var(--abstand));min-width:0;padding:0;border:0;background:#FFFFFF;cursor:zoom-in;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease;position:relative}
 .vg-i[hidden]{display:none}
@@ -406,8 +409,8 @@ body:has(.ai-dialog[open]){overflow:hidden}
 }
 @media (prefers-reduced-motion: reduce){.lb,.lb-img{transition:none!important}.vg-i,.ai-b{transition:none}}
 </style>
-<link rel="stylesheet" href="ergaenzungen.css?v=fb7ec495a6f9">
-<script src="js/gemeinsam.js?v=fb7ec495a6f9" defer></script>
+<link rel="stylesheet" href="ergaenzungen.css?v=e600e18b59ca">
+<script src="js/gemeinsam.js?v=e600e18b59ca" defer></script>
 </head>
 <body>
 
@@ -422,10 +425,10 @@ body:has(.ai-dialog[open]){overflow:hidden}
         <a href="#top" aria-current="page" data-spy="top">Start</a>
         <a href="#auktion" data-spy="auktion">Auktion</a>
         <a href="#vorschau-2027" data-spy="vorschau-2027">Vorschau 2027</a>
-        <a href="top-verkaeufe.html?v=fb7ec495a6f9">Top Verkäufe</a>
-        <a href="einlieferung.html?v=fb7ec495a6f9">Einlieferung</a>
-        <a href="journal.html?v=fb7ec495a6f9">Journal</a>
-        <a href="ueber-uns.html?v=fb7ec495a6f9">Über uns</a>
+        <a href="top-verkaeufe.html?v=e600e18b59ca">Top Verkäufe</a>
+        <a href="einlieferung.html?v=e600e18b59ca">Einlieferung</a>
+        <a href="journal.html?v=e600e18b59ca">Journal</a>
+        <a href="ueber-uns.html?v=e600e18b59ca">Über uns</a>
         <a href="#kontakt">Kontakt</a>
       </div>
       <a href="#top" class="hs-brand" aria-label="Auktionshaus Hohenstaufen – zum Seitenanfang"><span class="hs-logo"><img src="bilder/logo-hohenstaufen.svg" alt="" width="1192" height="100"></span></a>
@@ -591,14 +594,14 @@ body:has(.ai-dialog[open]){overflow:hidden}
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Auktionen</span>
           <a href="#auktion" style="text-decoration: none">Nächste Auktion</a>
           <a href="#vorschau-2027" style="text-decoration: none">Vorschau 2027</a>
-          <a href="top-verkaeufe.html?v=fb7ec495a6f9" style="text-decoration: none">Top Verkäufe</a>
+          <a href="top-verkaeufe.html?v=e600e18b59ca" style="text-decoration: none">Top Verkäufe</a>
           <a href="#gebote" style="text-decoration: none">So bieten Sie mit</a>
         </div>
         <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Verkaufen</span>
-          <a href="einlieferung.html?v=fb7ec495a6f9" style="text-decoration: none">Einlieferung</a>
-          <a href="einlieferung.html?v=fb7ec495a6f9#suchen" style="text-decoration: none">Nachlässe &amp; Sammlungen</a>
-          <a href="ueber-uns.html?v=fb7ec495a6f9" style="text-decoration: none">Über uns</a>
+          <a href="einlieferung.html?v=e600e18b59ca" style="text-decoration: none">Einlieferung</a>
+          <a href="einlieferung.html?v=e600e18b59ca#suchen" style="text-decoration: none">Nachlässe &amp; Sammlungen</a>
+          <a href="ueber-uns.html?v=e600e18b59ca" style="text-decoration: none">Über uns</a>
         </div>
         <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Kontakt</span>
@@ -622,9 +625,9 @@ body:has(.ai-dialog[open]){overflow:hidden}
       <div class="fuss-abschluss" style="display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; font-size: 13px; padding-top: 24px">
         <span>© 2026 Hohenstaufen Auktionshaus GmbH</span>
         <div style="display: flex; gap: 24px; flex-wrap: wrap">
-          <a href="impressum.html?v=fb7ec495a6f9" style="text-decoration: none">Impressum</a>
-          <a href="datenschutz.html?v=fb7ec495a6f9" style="text-decoration: none">Datenschutz</a>
-          <a href="versteigerungsbedingungen.html?v=fb7ec495a6f9" style="text-decoration: none">AGB</a>
+          <a href="impressum.html?v=e600e18b59ca" style="text-decoration: none">Impressum</a>
+          <a href="datenschutz.html?v=e600e18b59ca" style="text-decoration: none">Datenschutz</a>
+          <a href="versteigerungsbedingungen.html?v=e600e18b59ca" style="text-decoration: none">AGB</a>
         </div>
       </div>
     </div>
@@ -655,6 +658,6 @@ function upd(){var y=Math.min(innerHeight*.35,240),id='top';secs.forEach(functio
   if(id===cur)return;cur=id;links.forEach(function(a){if(a.dataset.spy===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 var q=false;addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(function(){q=false;upd()})}},{passive:true});upd();})();
 </script>
-<script src="js/inhalte.js?v=fb7ec495a6f9" defer></script>
+<script src="js/inhalte.js?v=e600e18b59ca" defer></script>
 </body>
 </html>

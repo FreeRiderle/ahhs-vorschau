@@ -320,12 +320,17 @@
   /* ---------- Galerie: ganze Seiten mit bis zu drei Reihen ---------- */
   function rasterSeiten(raster) {
     var galerie = raster.closest('.vg-gallery'), bilder = Array.from(raster.children);
-    var navi = galerie.querySelector('.vg-nav'), spalten = 0, seite = 0, anzahl = 0, segmente = [];
-    function zeige(k) {
+    var navi = galerie.querySelector('.vg-nav'), spalten = 0, seite = 0, anzahl = 0;
+    navi.innerHTML = pfeil(-1, 'Vorherige Galerieseite') +
+      '<span class="vg-seite" aria-atomic="true"></span>' + pfeil(1, 'Nächste Galerieseite');
+    var stand = navi.querySelector('.vg-seite');
+    function zeige(k, manuell) {
       seite = (k + anzahl) % anzahl;
       var start = seite * spalten * 3, ende = Math.min(start + spalten * 3, bilder.length);
       bilder.forEach(function (b, i) { b.hidden = i < start || i >= ende; });
-      if (anzahl > 1) fortschritt(segmente, seite);
+      // Nur bewusstes Blättern ansagen. Die neue Zahl startet jeweils die vollen zehn Sekunden.
+      stand.setAttribute('aria-live', manuell ? 'polite' : 'off');
+      stand.innerHTML = '<strong>' + (seite + 1) + '</strong> von ' + anzahl;
     }
     function einteilen() {
       var neu = Number(getComputedStyle(raster).getPropertyValue('--spalten'));
@@ -334,26 +339,20 @@
       spalten = neu;
       anzahl = Math.ceil(bilder.length / (spalten * 3));
       navi.hidden = anzahl < 2;
-      navi.innerHTML = navi.hidden ? '' : pfeil(-1, 'Vorherige Galerieseite') +
-        '<div class="hs-segs">' + Array.from({ length: anzahl }, function (_, j) {
-          return '<button type="button" class="hs-seg" aria-label="Galerieseite ' + (j + 1) + ' von ' + anzahl + '"><i></i></button>';
-        }).join('') + '</div>' + pfeil(1, 'Nächste Galerieseite');
-      segmente = Array.from(navi.querySelectorAll('.hs-seg'));
       zeige(Math.floor(erstes / (spalten * 3)));
     }
     navi.addEventListener('click', function (e) {
       var b = e.target.closest('button');
-      if (b) zeige(b.dataset.r ? seite + Number(b.dataset.r) : segmente.indexOf(b));
+      if (b) zeige(seite + Number(b.dataset.r), true);
     });
-    navi.addEventListener('animationend', function (e) {
-      if (e.animationName === 'hs-prog' && e.target.closest('.hs-seg') === segmente[seite]) zeige(seite + 1);
+    stand.addEventListener('animationend', function (e) {
+      if (e.animationName === 'vg-wechsel' && anzahl > 1) zeige(seite + 1);
     });
     galerie.addEventListener('keydown', function (e) {
       if (anzahl < 2 || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
       e.preventDefault();
-      zeige(seite + (e.key === 'ArrowLeft' ? -1 : 1));
+      zeige(seite + (e.key === 'ArrowLeft' ? -1 : 1), true);
       if (raster.contains(e.target)) bilder[seite * spalten * 3].focus({ preventScroll: true });
-      else if (e.target.matches('.hs-seg')) segmente[seite].focus({ preventScroll: true });
     });
     var start = null;
     raster.addEventListener('pointerdown', function (e) { start = e.isPrimary && e.button === 0 ? e : null; });
@@ -365,7 +364,7 @@
       if (Math.abs(dx) < 40 || Math.abs(dy) > Math.abs(dx)) return;
       raster.dataset.gezogen = '1';
       setTimeout(function () { delete raster.dataset.gezogen; }, 0);
-      zeige(seite + (dx < 0 ? 1 : -1));
+      zeige(seite + (dx < 0 ? 1 : -1), true);
     });
     if (window.IntersectionObserver) {
       new IntersectionObserver(function (entries) {

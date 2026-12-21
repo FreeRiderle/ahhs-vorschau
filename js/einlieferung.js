@@ -1,4 +1,4 @@
-// Erst die Ausgabe für den Webserver erhält einen Versand-Endpunkt.
+// Die gemeinsame Seitenlogik setzt den Versand-Endpunkt nur für den Webserver.
 (() => {
   'use strict';
   const dialog = document.getElementById('einlieferung-dialog');
@@ -149,7 +149,7 @@
       });
       const ergebnis = await antwort.json().catch(() => null);
       if (!antwort.ok || ergebnis?.ok !== true) {
-        meldung(ergebnis?.fehler || 'Versand fehlgeschlagen. Ihre Angaben bleiben für einen neuen Versuch erhalten.', true);
+        meldung(ergebnis?.fehler || 'Versand fehlgeschlagen. Ihre Angaben und Fotos bleiben für einen neuen Versuch erhalten.', true);
         return;
       }
       form.reset();

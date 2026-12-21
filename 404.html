@@ -18,9 +18,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://freeriderle.github.io/ahhs-vorschau/bilder/og-hohenstaufen.png">
 <meta name="twitter:image:alt" content="Logo des Auktionshauses Hohenstaufen mit schwarzem Löwen und roten Balken">
-<link rel="icon" href="https://freeriderle.github.io/ahhs-vorschau/favicon.ico" sizes="any">
+<base href="/">
+<template id="gestaltung">
+<link rel="icon" href="favicon.ico" sizes="any">
 <style>
-@font-face{font-family:'Inter Tight';font-weight:100 900;font-display:swap;src:url(https://freeriderle.github.io/ahhs-vorschau/fonts/inter-tight-latin-wght.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:100 900;font-display:swap;src:url(fonts/inter-tight-latin-wght.woff2) format('woff2')}
+</style>
+<link rel="stylesheet" href="ergaenzungen.css?v=e600e18b59ca">
+</template>
+<style>
 body{margin:0;background:#E8E4DC;color:#121212;font-family:'Inter Tight',system-ui,sans-serif}
 main{min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:48px clamp(16px,3vw,40px)}
 h1{margin:0;font-size:clamp(40px,7vw,80px);line-height:.95;letter-spacing:-.04em;font-weight:700}
@@ -30,7 +36,13 @@ a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-r
 a.p{background:#121212;color:#FFFFFF;border-color:#121212}
 a:hover{border-color:#C51415}
 </style>
-<link rel="stylesheet" href="https://freeriderle.github.io/ahhs-vorschau/ergaenzungen.css?v=fb7ec495a6f9">
+<script>
+// Bei unbekannten Unterseiten gilt der Webordner des aktuellen Servers.
+// Erst danach die Gestaltung laden, damit der Browser keine falschen Pfade vorlädt.
+const webordner = new URL('.', document.querySelector('meta[property="og:url"]').content);
+if (webordner.origin === location.origin) document.querySelector('base').href = webordner.href;
+document.head.append(document.getElementById('gestaltung').content);
+</script>
 </head>
 <body>
 <main>
@@ -38,13 +50,13 @@ a:hover{border-color:#C51415}
   <h1>Diese Seite gibt es nicht&nbsp;(mehr).</h1>
   <p>Vielleicht wurde sie verschoben. Hier geht es weiter:</p>
   <nav aria-label="Weiter zu">
-    <a class="p" href="https://freeriderle.github.io/ahhs-vorschau/?v=fb7ec495a6f9">Zur Startseite</a>
-    <a href="https://freeriderle.github.io/ahhs-vorschau/?v=fb7ec495a6f9#auktion">Nächste Auktion</a>
-    <a href="https://freeriderle.github.io/ahhs-vorschau/top-verkaeufe.html?v=fb7ec495a6f9">Top Verkäufe</a>
-    <a href="https://freeriderle.github.io/ahhs-vorschau/?v=fb7ec495a6f9#kontakt">Kontakt</a>
-    <a href="https://freeriderle.github.io/ahhs-vorschau/impressum.html?v=fb7ec495a6f9">Impressum</a>
-    <a href="https://freeriderle.github.io/ahhs-vorschau/datenschutz.html?v=fb7ec495a6f9">Datenschutz</a>
-    <a href="https://freeriderle.github.io/ahhs-vorschau/versteigerungsbedingungen.html?v=fb7ec495a6f9">AGB</a>
+    <a class="p" href="index.html?v=e600e18b59ca">Zur Startseite</a>
+    <a href="index.html?v=e600e18b59ca#auktion">Nächste Auktion</a>
+    <a href="top-verkaeufe.html?v=e600e18b59ca">Top Verkäufe</a>
+    <a href="index.html?v=e600e18b59ca#kontakt">Kontakt</a>
+    <a href="impressum.html?v=e600e18b59ca">Impressum</a>
+    <a href="datenschutz.html?v=e600e18b59ca">Datenschutz</a>
+    <a href="versteigerungsbedingungen.html?v=e600e18b59ca">AGB</a>
   </nav>
 </main>
 </body>
