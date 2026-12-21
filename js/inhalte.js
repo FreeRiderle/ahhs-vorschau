@@ -318,6 +318,37 @@
   }
 
   /* ---------- Galerie: ganze Seiten mit bis zu drei Reihen ---------- */
+  function rasterTitel(raster) {
+    var titel = raster.querySelectorAll('.vg-titel');
+    if (!titel.length) return;
+    function messen(zeile) {
+      if (!zeile.clientWidth) return;
+      var weg = zeile.firstElementChild.scrollWidth - zeile.clientWidth;
+      zeile.classList.toggle('laeuft', weg > 0);
+      if (weg > 0) {
+        zeile.style.setProperty('--weg', -weg + 'px');
+        // Beide Textenden kurz stehen lassen, vor dem Seitenwechsel das Ende zeigen.
+        zeile.style.setProperty('--dauer', Math.min(9.5, Math.max(3, weg / 32)) + 's');
+      }
+    }
+    if (window.ResizeObserver) {
+      // Reagiert auch auf Seitenwechsel, geladene Schriften und Geräte-Drehung.
+      var beobachter = new ResizeObserver(function (eintraege) {
+        eintraege.forEach(function (eintrag) { messen(eintrag.target.closest('.vg-titel')); });
+      });
+      titel.forEach(function (zeile) {
+        beobachter.observe(zeile);
+        beobachter.observe(zeile.firstElementChild);
+      });
+    } else {
+      var alleMessen = function () { titel.forEach(messen); };
+      window.addEventListener('resize', alleMessen);
+      if (document.fonts) document.fonts.ready.then(alleMessen);
+      new MutationObserver(alleMessen).observe(raster, {subtree:true, attributeFilter:['hidden']});
+      alleMessen();
+    }
+  }
+
   function rasterSeiten(raster) {
     var galerie = raster.closest('.vg-gallery'), bilder = Array.from(raster.children);
     var navi = galerie.querySelector('.vg-nav'), spalten = 0, seite = 0, anzahl = 0;
@@ -396,10 +427,14 @@
     var raster = document.querySelector('[data-katalog-raster]');
     if (raster && alle.length) {
       raster.innerHTML = alle.map(function (b, k) {
-        return '<button type="button" class="vg-i" data-i="' + k + '" aria-label="Bild ' + (k + 1) + ' von ' + alle.length + ' vergrößern' + (b.alt || b.titel ? ': ' + esc(b.alt || b.titel) : '') + '">' +
-          '<img src="' + esc(pfad(b.bild)) + '" alt="" width="600" height="450" loading="lazy" decoding="async"></button>';
+        var titel = String(b.titel || '').trim(), alt = String(b.alt || '').trim();
+        var name = titel && alt && titel !== alt ? titel + ' – ' + alt : titel || alt;
+        return '<button type="button" class="vg-i" data-i="' + k + '" aria-label="Bild ' + (k + 1) + ' von ' + alle.length + ' vergrößern' + (name ? ': ' + esc(name) : '') + '">' +
+          '<img src="' + esc(pfad(b.bild)) + '" alt="" width="600" height="450" loading="lazy" decoding="async">' +
+          (titel ? '<span class="vg-titel"><span>' + esc(titel) + '</span></span>' : '') + '</button>';
       }).join('');
       rasterSeiten(raster);
+      rasterTitel(raster);
       zoomGruppe(raster, alle);
     }
   }
@@ -441,6 +476,7 @@
       num.textContent = (i + 1) + ' / ' + items.length;
       var p = [it.los ? 'Los ' + it.los : '', it.preis ? 'Ausruf ' + it.preis : ''].filter(Boolean).join(' · ');
       cap.innerHTML = it.titel ? '<span class="t">' + esc(it.titel) + '</span>' + (it.details ? '<span class="d">' + esc(it.details) + '</span>' : '') + (p ? '<span class="p">' + esc(p) + '</span>' : '') : '';
+      cap.scrollTop = 0;
       [items[(i + 1) % items.length], items[(i - 1 + items.length) % items.length]].forEach(function (n) { new Image().src = gross(pfad(n.bild)); });
     }
     function flip(thumb) {
