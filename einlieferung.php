@@ -2,7 +2,8 @@
 declare(strict_types=1);
 
 // Nur auf dem eigenen HTTPS-Webserver mit eingerichtetem PHP-Mailversand.
-const POSTFACH = 'mail@auktion-hohenstaufen.de';
+const FORMULAR_ABSENDER = 'mail@auktion-hohenstaufen.de';
+const HAUSPOSTFACH = 'info@auktion-hohenstaufen.de';
 const FOTOLIMIT = 15 * 1024 * 1024;
 const NICHT_VERFUEGBAR = 'Der Versand ist derzeit nicht möglich. Bitte versuchen Sie es später erneut.';
 
@@ -77,10 +78,11 @@ function versandBegrenzen(string $email): bool
     return $anzahlZiel <= 5;
 }
 
-function versenden(string $ziel, string $betreff, string $inhalt, string $kopf, int $zeitlimit): bool
+function versenden(string $absender, string $ziel, string $betreff, string $inhalt, string $kopf, int $zeitlimit): bool
 {
+    $kopf = "From: Auktionshaus Hohenstaufen <$absender>\r\n" . $kopf;
     require_once __DIR__ . '/smtp.php';
-    return smtpSenden(POSTFACH, $ziel, $betreff, $inhalt, $kopf, $zeitlimit);
+    return smtpSenden($absender, $ziel, $betreff, $inhalt, $kopf, $zeitlimit);
 }
 
 function eingangBestaetigen(string $email): bool
@@ -88,10 +90,10 @@ function eingangBestaetigen(string $email): bool
     // Keine Formulardaten oder Anhänge an eine vom Besucher angegebene Adresse zurücksenden.
     $text = "Guten Tag,\r\n\r\nvielen Dank für Ihre Nachricht. Wir haben Ihre Einlieferungsanfrage erhalten.\r\n\r\n"
         . "Ihr Team vom Auktionshaus Hohenstaufen\r\n";
-    $kopf = 'From: Auktionshaus Hohenstaufen <' . POSTFACH . ">\r\n"
+    $kopf = 'Reply-To: ' . HAUSPOSTFACH . "\r\n"
         . "Auto-Submitted: auto-replied\r\nMIME-Version: 1.0\r\n"
         . "Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64";
-    return versenden($email, 'Ihre Einlieferungsanfrage beim Auktionshaus Hohenstaufen',
+    return versenden(HAUSPOSTFACH, $email, 'Ihre Einlieferungsanfrage beim Auktionshaus Hohenstaufen',
         chunk_split(base64_encode($text)), $kopf, 10);
 }
 
@@ -167,10 +169,10 @@ foreach ($fehler as $index => $code) {
     unset($bytes);
 }
 $inhalt .= "--$grenze--\r\n";
-$kopf = 'From: Auktionshaus Hohenstaufen <' . POSTFACH . ">\r\nReply-To: $email\r\n"
+$kopf = "Reply-To: $email\r\n"
     . "MIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"$grenze\"";
 $bestaetigungErlaubt = versandBegrenzen($email);
-if (!versenden(POSTFACH, 'Einlieferungsanfrage', $inhalt, $kopf, 45)) {
+if (!versenden(FORMULAR_ABSENDER, HAUSPOSTFACH, 'Einlieferungsanfrage', $inhalt, $kopf, 45)) {
     antwort(503, NICHT_VERFUEGBAR);
 }
 // Das Haus hat die Anfrage bereits angenommen. Auch wenn die zweite E-Mail
