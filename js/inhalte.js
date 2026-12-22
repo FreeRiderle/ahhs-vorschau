@@ -332,7 +332,7 @@
       seite = (k + anzahl) % anzahl;
       var start = seite * spalten * 3, ende = Math.min(start + spalten * 3, bilder.length);
       bilder.forEach(function (b, i) { b.hidden = i < start || i >= ende; });
-      // Nur bewusstes Blättern ansagen. Die neue Zahl startet jeweils die vollen zehn Sekunden.
+      // Nur bewusstes Blättern ansagen, nicht die Neueinteilung beim Drehen des Geräts.
       stand.setAttribute('aria-live', manuell ? 'polite' : 'off');
       stand.innerHTML = '<strong>' + (seite + 1) + '</strong> von ' + anzahl;
     }
@@ -348,9 +348,6 @@
     navi.addEventListener('click', function (e) {
       var b = e.target.closest('button');
       if (b) zeige(seite + Number(b.dataset.r), true);
-    });
-    stand.addEventListener('animationend', function (e) {
-      if (e.animationName === 'vg-wechsel' && anzahl > 1) zeige(seite + 1);
     });
     galerie.addEventListener('keydown', function (e) {
       if (anzahl < 2 || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
@@ -370,11 +367,6 @@
       setTimeout(function () { delete raster.dataset.gezogen; }, 0);
       zeige(seite + (dx < 0 ? 1 : -1), true);
     });
-    if (window.IntersectionObserver) {
-      new IntersectionObserver(function (entries) {
-        galerie.classList.toggle('is-away', !entries[0].isIntersecting);
-      }).observe(galerie);
-    } else galerie.classList.remove('is-away');
     window.addEventListener('resize', einteilen);
     einteilen();
   }
