@@ -2,16 +2,12 @@
   'use strict';
   const mailDomain = 'auktion-hohenstaufen.de';
   const email = 'mail@' + mailDomain;
-  // Auf GitHub Pages bleibt das Formular eine rein lokale Vorschau. Nur die
-  // HTTPS-Auftritte des Auktionshauses verwenden den eigenen PHP-Endpunkt.
+  // Nur die HTTPS-Auftritte des Auktionshauses verwenden den eigenen PHP-Endpunkt.
   const direkt = location.protocol === 'https:' &&
     ['auktion-hohenstaufen.staging.ctl.de', mailDomain, 'www.' + mailDomain].includes(location.hostname);
   if (direkt) {
     const formular = document.querySelector('#einlieferung-dialog form');
     if (formular) formular.dataset.endpoint = 'einlieferung.php';
-    const hosting = document.getElementById('ds-hosting');
-    if (hosting) hosting.hidden = false;
-    document.getElementById('ds-github')?.remove();
     document.getElementById('ds-vorschau')?.remove();
   }
   const footer = document.getElementById('kontakt');

@@ -10,10 +10,10 @@ backend:
     uploadMedia: "Bild hochgeladen: {{path}}"
     deleteMedia: "Bild gelöscht: {{path}}"
 
-site_url: https://freeriderle.github.io/ahhs-vorschau/
-display_url: https://freeriderle.github.io/ahhs-vorschau/
+site_url: https://auktion-hohenstaufen.staging.ctl.de/
+display_url: https://auktion-hohenstaufen.staging.ctl.de/
 logo:
-  src: https://freeriderle.github.io/ahhs-vorschau/icon-192.png
+  src: https://auktion-hohenstaufen.staging.ctl.de/icon-192.png
 
 media_folder: bilder/uploads
 public_folder: /bilder/uploads

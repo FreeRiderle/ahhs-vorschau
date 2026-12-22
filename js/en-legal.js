@@ -85,10 +85,6 @@ Object.assign(window.AHHS_EN, {
   "Widerspruchsrecht": "right to object",
   "in Abschnitt 10.2.": "in section 10.2.",
   // Public preview and mail delivery details added during export
-  "Die öffentliche Vorschau auf GitHub Pages wird von GitHub bereitgestellt. GitHub protokolliert und speichert beim Aufruf die IP-Adresse der Besucher zu Sicherheitszwecken, auch ohne Anmeldung bei GitHub. Mehr dazu finden Sie in der": "GitHub hosts the public preview on GitHub Pages. When visitors access the preview, GitHub logs and stores their IP addresses for security purposes, even if they are not signed in to GitHub. For more information, see the",
-  "Dokumentation von GitHub Pages": "GitHub Pages documentation",
-  "und der": "and the",
-  "Datenschutzerklärung von GitHub": "GitHub Privacy Statement",
   "Bei aktivem Direktversand übermittelt das Formular Ihre Angaben und Fotos an unseren Webserver. Dieser verarbeitet die Dateien vorübergehend und leitet die Anfrage mit den Fotos per E-Mail an das Auktionshaus weiter. An Ihre angegebene E-Mail-Adresse senden wir eine kurze Eingangsbestätigung ohne Fotos und ohne den Inhalt Ihrer Anfrage. Die Verbindung vom Webserver zum ersten Mailserver wird mit STARTTLS verschlüsselt. Für die weitere Zustellung ist eine durchgängige Verschlüsselung nicht gewährleistet. Die Fotos werden dadurch nicht auf der Website veröffentlicht.": "When direct submission is enabled, the form sends your details and photographs to our web server. The server processes the files temporarily and forwards your enquiry and photographs to the auction house by email. We send a brief acknowledgement to the email address you provide, without the photographs or the contents of your enquiry. The connection from the web server to the first mail server is encrypted using STARTTLS. Uninterrupted encryption cannot be guaranteed for the rest of the delivery process. Your photographs are not published on the website as part of this process.",
   // Legal notice
   "Impressum – Auktionshaus Hohenstaufen": "Legal notice – Auktionshaus Hohenstaufen",
