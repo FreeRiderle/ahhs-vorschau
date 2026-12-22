@@ -39,15 +39,6 @@
       "alt": "Märklin Spur 2 Zwiebelturmbahnhof 2142"
     },
     {
-      "bild": "/bilder/uploads/1-7.webp",
-      "laufbild": false,
-      "titel": "Märklin Spur 0 Krokodil",
-      "details": "",
-      "los": "",
-      "preis": "",
-      "alt": "Märklin Spur 0 Krokodil CCS 66/12920"
-    },
-    {
       "bild": "/bilder/uploads/1-11.webp",
       "laufbild": false,
       "titel": "Märklin Bekohlungsanlage",
@@ -55,6 +46,15 @@
       "los": "",
       "preis": "",
       "alt": "Märklin Bekohlungsanlage"
+    },
+    {
+      "bild": "/bilder/uploads/1-7.webp",
+      "laufbild": false,
+      "titel": "Märklin Spur 0 Krokodil",
+      "details": "",
+      "los": "",
+      "preis": "",
+      "alt": "Märklin Spur 0 Krokodil CCS 66/12920"
     },
     {
       "bild": "/bilder/uploads/1-12.webp",
