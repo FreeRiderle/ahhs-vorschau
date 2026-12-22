@@ -143,12 +143,18 @@ a{color:#121212}a:hover{color:#C51415}
 .ab-card .n{font-size:13px;font-weight:600;color:#C51415;letter-spacing:.1em}
 .ab-card h3{margin:0;font-size:22px;line-height:1.15;font-weight:600;letter-spacing:-.015em}
 .ab-card p{margin:0;font-size:16px;line-height:1.55;color:#4A463F}
-.ab-time{margin:48px 0 0;padding:0;list-style:none;border-top:1px solid #121212}
-.ab-time li{display:grid;grid-template-columns:clamp(220px,18vw,260px) minmax(0,1fr) auto;gap:12px 32px;align-items:baseline;padding:26px 0;border-bottom:1px solid #CFCAC1}
-.ab-year{font-size:clamp(24px,2.4vw,34px);font-weight:600;letter-spacing:-.03em;color:#C51415;line-height:1}
-.ab-time strong{display:block;font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
-.ab-time span.t{display:block;margin-top:6px;font-size:16px;line-height:1.5;color:#4A463F}
-.ab-time a{font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.ab-time{--ab-space:clamp(26px,2.7vw,48px);margin-top:clamp(28px,4vw,60px);border-bottom:1px solid #121212}
+/* Wie bei den Auktions-Highlights begrenzt jeder Abschnitt sein feststehendes Jahr. */
+.ab-period{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(20px,4vw,72px);border-top:1px solid #121212}
+.ab-year{position:sticky;top:100px;align-self:start;margin:var(--ab-space) 0 0;color:#C51415;font-size:clamp(64px,6.7vw,118px);line-height:1;font-weight:700;letter-spacing:-.05em}
+.ab-period ol{list-style:none;padding:0;margin:0}
+.ab-period li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:center;padding:var(--ab-space) 0}
+.ab-period li+li{border-top:1px solid #CFCAC1}
+.ab-period time{display:block;margin-bottom:8px;font-size:15px;line-height:1.4;font-weight:600;color:#C51415}
+.ab-period strong{display:block;font-size:clamp(21px,1.65vw,28px);font-weight:600;letter-spacing:-.025em;line-height:1.2;text-wrap:balance}
+.ab-period span.t{display:block;margin-top:8px;max-width:65ch;font-size:16px;line-height:1.5;color:#4A463F;text-wrap:pretty}
+.ab-period a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;scroll-margin-top:160px}
+.ab-period a:is(:hover,:focus-visible){color:#C51415;text-decoration:underline;text-underline-offset:.25em}
 .ab-cta{margin:clamp(96px,10vw,140px) 0 140px;background:#121212;color:#F4F2EE;border-radius:24px;padding:clamp(28px,4vw,56px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;box-sizing:border-box}
 .ab-cta h2{margin:0;max-width:640px;font-size:clamp(30px,3.4vw,48px);line-height:1.05;font-weight:600;letter-spacing:-.03em}
 .ab-cta p{margin:14px 0 0;max-width:560px;font-size:16px;line-height:1.5;color:#CFCBC2}
@@ -156,33 +162,44 @@ a{color:#121212}a:hover{color:#C51415}
 .ab-btn{display:inline-flex;align-items:center;min-height:48px;box-sizing:border-box;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none}
 .ab-btn.red{background:#C51415;color:#FFFFFF}.ab-btn.red:hover{background:#A51011;color:#FFFFFF}
 .ab-btn.ghost{border:1px solid #4A4842;color:#F4F2EE}.ab-btn.ghost:hover{border-color:#F4F2EE;color:#FFFFFF}
-@media (max-width:800px){.ab-time li{grid-template-columns:1fr}.ab-time a{justify-self:start}}
+@media (max-width:1000px){
+  .ab-period li{grid-template-columns:minmax(0,1fr);padding-bottom:calc(var(--ab-space) - 10px)}
+  .ab-period a{justify-self:start}
+}
+@media (max-width:640px){
+  .ab-year{font-size:52px;top:80px}
+}
+@media (max-width:540px){
+  .ab-period{display:block}
+  .ab-year{top:60px;z-index:1;margin:0;padding:14px 0;background:#E8E4DC;border-bottom:1px solid #CFCAC1;font-size:clamp(42px,11vw,56px)}
+  .ab-period li{padding-top:20px}
+}
 </style>
-<link rel="stylesheet" href="ergaenzungen.css?v=9c551c9d33fe">
-<script src="js/en-common.js?v=9c551c9d33fe" defer></script>
-<script src="js/en-pages.js?v=9c551c9d33fe" defer></script>
-<script src="js/sprache.js?v=9c551c9d33fe" defer></script>
-<script src="js/gemeinsam.js?v=9c551c9d33fe" defer></script>
+<link rel="stylesheet" href="ergaenzungen.css?v=ffff6f0ec290">
+<script src="js/en-common.js?v=ffff6f0ec290" defer></script>
+<script src="js/en-pages.js?v=ffff6f0ec290" defer></script>
+<script src="js/sprache.js?v=ffff6f0ec290" defer></script>
+<script src="js/gemeinsam.js?v=ffff6f0ec290" defer></script>
 </head>
 <body>
 <div style="background: #E8E4DC; color: #121212; font-family: 'Inter Tight', system-ui, sans-serif; min-height: 100vh">
   <!-- Kopf: Briefkopf (verkleinert) + Menüzeile -->
-  <div class="bk"><a class="bk-logo" href="index.html?v=9c551c9d33fe" aria-label="Auktionshaus Hohenstaufen – zur Startseite"><img src="bilder/logo-hohenstaufen.svg" alt="" width="1192" height="100"></a></div>
+  <div class="bk"><a class="bk-logo" href="index.html?v=ffff6f0ec290" aria-label="Auktionshaus Hohenstaufen – zur Startseite"><img src="bilder/logo-hohenstaufen.svg" alt="" width="1192" height="100"></a></div>
   <div class="navwrap">
     <nav class="hs-nav" aria-label="Hauptnavigation">
       <button type="button" class="hs-menu-btn" aria-expanded="false" aria-controls="hs-links" aria-label="Menü öffnen"><span></span><span></span></button>
       <div class="hs-links" id="hs-links">
-        <a href="index.html?v=9c551c9d33fe">Start</a>
-        <a href="index.html?v=9c551c9d33fe#auktion">Auktion</a>
-        <a href="index.html?v=9c551c9d33fe#vorschau-2027">Vorschau 2027</a>
-        <a href="top-verkaeufe.html?v=9c551c9d33fe">Auktions-Highlights</a>
-        <a href="einlieferung.html?v=9c551c9d33fe">Einlieferung</a>
-        <a href="journal.html?v=9c551c9d33fe">Historie</a>
-        <a href="ueber-uns.html?v=9c551c9d33fe" aria-current="page">Über uns</a>
+        <a href="index.html?v=ffff6f0ec290">Start</a>
+        <a href="index.html?v=ffff6f0ec290#auktion">Auktion</a>
+        <a href="index.html?v=ffff6f0ec290#vorschau-2027">Vorschau 2027</a>
+        <a href="top-verkaeufe.html?v=ffff6f0ec290">Auktions-Highlights</a>
+        <a href="einlieferung.html?v=ffff6f0ec290">Einlieferung</a>
+        <a href="journal.html?v=ffff6f0ec290">Historie</a>
+        <a href="ueber-uns.html?v=ffff6f0ec290" aria-current="page">Über uns</a>
         <a href="#kontakt">Kontakt</a>
       </div>
       <button class="hs-language" type="button" hidden></button>
-      <a href="index.html?v=9c551c9d33fe" class="hs-brand" aria-label="Auktionshaus Hohenstaufen – zur Startseite"><span class="hs-logo"><img src="bilder/logo-hohenstaufen.svg" alt="" width="1192" height="100"></span></a>
+      <a href="index.html?v=ffff6f0ec290" class="hs-brand" aria-label="Auktionshaus Hohenstaufen – zur Startseite"><span class="hs-logo"><img src="bilder/logo-hohenstaufen.svg" alt="" width="1192" height="100"></span></a>
     </nav>
   </div>
 
@@ -205,16 +222,46 @@ a{color:#121212}a:hover{color:#C51415}
 
     <section class="ab-sec" aria-labelledby="ab-meilensteine">
       <h2 class="ab-h2" id="ab-meilensteine">Meilensteine.</h2>
-      <ol class="ab-time">
-        <li><span class="ab-year">Dez 2026</span><div><strong>Die Geschichte geht weiter</strong><span class="t">Zum Jahreswechsel 2026/2027 übernimmt Stephan Häusele das Auktionshaus Hohenstaufen.</span></div><a href="journal.html?v=9c551c9d33fe#geschichte-2026">Zum Bericht →</a></li>
-        <li><span class="ab-year">Jan 2026</span><div><strong>150.000&nbsp;€ für das Musik-Karussell</strong><span class="t">Märklin 1131 von 1903 – das einzige bekannte Exemplar – ist der Spitzenzuschlag der Winterauktion.</span></div><a href="top-verkaeufe.html?v=9c551c9d33fe">Top Verkäufe →</a></li>
-        <li><span class="ab-year">Feb 2019</span><div><strong>Weltrekord: 406.000&nbsp;€ für die „Brunsvik“</strong><span class="t">Das 1,20 Meter lange Kriegsschiff von 1907 stellt einen Weltrekord für ein Spielzeugschiff auf.</span></div><a href="journal.html?v=9c551c9d33fe#brunsvik-2019">Zum Bericht →</a></li>
-        <li><span class="ab-year">Feb 2016</span><div><strong>440.000&nbsp;€ für die Dampfmaschinenfabrik</strong><span class="t">Das größte Objekt, das Märklin je gebaut hat, geht an einen Sammler aus den USA – Rekord für ein Märklin-Produkt.</span></div><a href="journal.html?v=9c551c9d33fe#rekord-2016">Zum Bericht →</a></li>
-        <li><span class="ab-year">Feb 2015</span><div><strong>Die „Augusta Victoria“</strong><span class="t">Der 2005 aus dem Märklin-Museum geraubte und wiederbeschaffte Schnelldampfer kommt bei Hohenstaufen unter den Hammer.</span></div><a href="journal.html?v=9c551c9d33fe#faz-2015-01-19">Zum Bericht →</a></li>
-        <li><span class="ab-year">Jan 2014</span><div><strong>Erste Auktion am Rosenplatz</strong><span class="t">Rund 100 Bieter im Saal. Märklins erstes Schiff, die „Resolution“, erzielt 86.000&nbsp;€.</span></div><a href="journal.html?v=9c551c9d33fe#stz-2014-01-28">Zum Bericht →</a></li>
-        <li><span class="ab-year">Dez 2013</span><div><strong>Eugen Märklins Kutsche von 1895</strong><span class="t">Für die erste Auktion kündigt das Auktionshaus die Kutsche an, mit der Eugen Märklin und seine Kinder spielten.</span></div><a href="journal.html?v=9c551c9d33fe#pm-2013-12-17">Zum Bericht →</a></li>
-        <li><span class="ab-year">Dez 2013</span><div><strong>Gründung in Göppingen</strong><span class="t">Hans Georg Grupp gründet zusammen mit Roland Gaugele das Auktionshaus Hohenstaufen.</span></div><a href="journal.html?v=9c551c9d33fe#gruender-2013">Zum Bericht →</a></li>
-      </ol>
+      <div class="ab-time">
+        <section class="ab-period" aria-labelledby="meilenstein-2026">
+          <h3 class="ab-year" id="meilenstein-2026">2026</h3>
+          <ol>
+            <li><div><time datetime="2026-12">Dezember</time><strong>Die Geschichte geht weiter</strong><span class="t">Zum Jahreswechsel 2026/2027 übernimmt Stephan Häusele das Auktionshaus Hohenstaufen.</span></div><a href="journal.html?v=ffff6f0ec290#geschichte-2026">Zum Bericht →</a></li>
+            <li><div><time datetime="2026-01-17">17. Januar</time><strong>150.000&nbsp;€ für das Musik-Karussell</strong><span class="t">Märklin 1131 von 1903 – das einzige bekannte Exemplar – ist der Spitzenzuschlag der Winterauktion.</span></div><a href="top-verkaeufe.html?v=ffff6f0ec290#auktion-2026">Auktions-Highlights →</a></li>
+          </ol>
+        </section>
+        <section class="ab-period" aria-labelledby="meilenstein-2019">
+          <h3 class="ab-year" id="meilenstein-2019">2019</h3>
+          <ol>
+            <li><div><time datetime="2019-02">22. und 23. Februar</time><strong>Weltrekord: 406.000&nbsp;€ für die „Brunsvik“</strong><span class="t">Das 1,20 Meter lange Kriegsschiff von 1907 stellt einen Weltrekord für ein Spielzeugschiff auf.</span></div><a href="journal.html?v=ffff6f0ec290#brunsvik-2019">Zum Bericht →</a></li>
+          </ol>
+        </section>
+        <section class="ab-period" aria-labelledby="meilenstein-2016">
+          <h3 class="ab-year" id="meilenstein-2016">2016</h3>
+          <ol>
+            <li><div><time datetime="2016-02">5. und 6. Februar</time><strong>440.000&nbsp;€ für die Dampfmaschinenfabrik</strong><span class="t">Das größte Objekt, das Märklin je gebaut hat, geht an einen Sammler aus den USA – Rekord für ein Märklin-Produkt.</span></div><a href="journal.html?v=ffff6f0ec290#rekord-2016">Zum Bericht →</a></li>
+          </ol>
+        </section>
+        <section class="ab-period" aria-labelledby="meilenstein-2015">
+          <h3 class="ab-year" id="meilenstein-2015">2015</h3>
+          <ol>
+            <li><div><time datetime="2015-02-21">21. Februar</time><strong>Die „Augusta Victoria“</strong><span class="t">Der 2005 aus dem Märklin-Museum geraubte und wiederbeschaffte Schnelldampfer kommt bei Hohenstaufen unter den Hammer.</span></div><a href="journal.html?v=ffff6f0ec290#faz-2015-01-19">Zum Bericht →</a></li>
+          </ol>
+        </section>
+        <section class="ab-period" aria-labelledby="meilenstein-2014">
+          <h3 class="ab-year" id="meilenstein-2014">2014</h3>
+          <ol>
+            <li><div><time datetime="2014-01-25">25. Januar</time><strong>Erste Auktion am Rosenplatz</strong><span class="t">Rund 100 Bieter im Saal. Märklins erstes Schiff, die „Resolution“, erzielt 86.000&nbsp;€.</span></div><a href="journal.html?v=ffff6f0ec290#stz-2014-01-28">Zum Bericht →</a></li>
+          </ol>
+        </section>
+        <section class="ab-period" aria-labelledby="meilenstein-2013">
+          <h3 class="ab-year" id="meilenstein-2013">2013</h3>
+          <ol>
+            <li><div><time datetime="2013-12-17">17. Dezember</time><strong>Eugen Märklins Kutsche von 1895</strong><span class="t">Für die erste Auktion kündigt das Auktionshaus die Kutsche an, mit der Eugen Märklin und seine Kinder spielten.</span></div><a href="journal.html?v=ffff6f0ec290#pm-2013-12-17">Zum Bericht →</a></li>
+            <li><div><time datetime="2013-12">Dezember</time><strong>Gründung in Göppingen</strong><span class="t">Hans Georg Grupp gründet zusammen mit Roland Gaugele das Auktionshaus Hohenstaufen.</span></div><a href="journal.html?v=ffff6f0ec290#gruender-2013">Zum Bericht →</a></li>
+          </ol>
+        </section>
+      </div>
     </section>
 
     <section class="ab-cta" aria-labelledby="ab-cta">
@@ -227,8 +274,8 @@ a{color:#121212}a:hover{color:#C51415}
         </p>
       </div>
       <div class="ab-btns">
-        <a class="ab-btn red" href="einlieferung.html?v=9c551c9d33fe">Objekt bewerten lassen</a>
-        <a class="ab-btn ghost" href="index.html?v=9c551c9d33fe#auktion">Nächste Auktion</a>
+        <a class="ab-btn red" href="einlieferung.html?v=ffff6f0ec290">Objekt bewerten lassen</a>
+        <a class="ab-btn ghost" href="index.html?v=ffff6f0ec290#auktion">Nächste Auktion</a>
       </div>
     </section>
   </main>
@@ -247,16 +294,16 @@ a{color:#121212}a:hover{color:#C51415}
         </form>
         <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Auktionen</span>
-          <a href="index.html?v=9c551c9d33fe#auktion" style="text-decoration: none">Nächste Auktion</a>
-          <a href="index.html?v=9c551c9d33fe#vorschau-2027" style="text-decoration: none">Vorschau 2027</a>
-          <a href="top-verkaeufe.html?v=9c551c9d33fe" style="text-decoration: none">Auktions-Highlights</a>
-          <a href="index.html?v=9c551c9d33fe#gebote" style="text-decoration: none">So bieten Sie mit</a>
+          <a href="index.html?v=ffff6f0ec290#auktion" style="text-decoration: none">Nächste Auktion</a>
+          <a href="index.html?v=ffff6f0ec290#vorschau-2027" style="text-decoration: none">Vorschau 2027</a>
+          <a href="top-verkaeufe.html?v=ffff6f0ec290" style="text-decoration: none">Auktions-Highlights</a>
+          <a href="index.html?v=ffff6f0ec290#gebote" style="text-decoration: none">So bieten Sie mit</a>
         </div>
         <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Verkaufen</span>
-          <a href="einlieferung.html?v=9c551c9d33fe" style="text-decoration: none">Einlieferung</a>
-          <a href="einlieferung.html?v=9c551c9d33fe#suchen" style="text-decoration: none">Nachlässe &amp; Sammlungen</a>
-          <a href="ueber-uns.html?v=9c551c9d33fe" style="text-decoration: none">Über uns</a>
+          <a href="einlieferung.html?v=ffff6f0ec290" style="text-decoration: none">Einlieferung</a>
+          <a href="einlieferung.html?v=ffff6f0ec290#suchen" style="text-decoration: none">Nachlässe &amp; Sammlungen</a>
+          <a href="ueber-uns.html?v=ffff6f0ec290" style="text-decoration: none">Über uns</a>
         </div>
         <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Kontakt</span>
@@ -280,9 +327,9 @@ a{color:#121212}a:hover{color:#C51415}
       <div class="fuss-abschluss" style="display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; font-size: 13px; padding-top: 24px">
         <span>© 2026 Hohenstaufen Auktionshaus GmbH</span>
         <div style="display: flex; gap: 24px; flex-wrap: wrap">
-          <a href="impressum.html?v=9c551c9d33fe" style="text-decoration: none">Impressum</a>
-          <a href="datenschutz.html?v=9c551c9d33fe" style="text-decoration: none">Datenschutz</a>
-          <a href="versteigerungsbedingungen.html?v=9c551c9d33fe" style="text-decoration: none">AGB</a>
+          <a href="impressum.html?v=ffff6f0ec290" style="text-decoration: none">Impressum</a>
+          <a href="datenschutz.html?v=ffff6f0ec290" style="text-decoration: none">Datenschutz</a>
+          <a href="versteigerungsbedingungen.html?v=ffff6f0ec290" style="text-decoration: none">AGB</a>
         </div>
       </div>
     </div>

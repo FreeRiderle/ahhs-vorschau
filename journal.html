@@ -158,10 +158,13 @@ a{color:#121212}a:hover{color:#C51415}
   --rand:calc(2 * var(--passepartout) + 2px);
   --medienbreite:min(100%,420px);
 }
-.j-fig,.j-pages,.ab-founders figure,.j-record figure,.j-media.j-video{width:var(--medienbreite)}
+.j-fig,.j-pages,.ab-founders figure,.j-record figure,.j-media{width:var(--medienbreite)}
 .j-fig,.j-pages,.ab-founders figure{margin:clamp(26px,3vw,40px) 0 0}
 .j-fig img,.ab-founders img,.j-pages img,.j-record video,.j-video video{
-  display:block;box-sizing:border-box;width:100%;height:auto;
+  display:block;width:100%;height:auto;
+}
+.j-fig img,.ab-founders img,.j-pages img,.j-record video,.j-video video,.j-media:not(.j-video){
+  box-sizing:border-box;
   padding:var(--passepartout);border:1px solid #d6d0c6;background:#fdfcf9;
   box-shadow:0 2px 3px #3128150a,0 10px 24px -14px #31281540;
 }
@@ -185,9 +188,8 @@ a{color:#121212}a:hover{color:#C51415}
 .j-art .ab-person p{margin:14px 0 0;font-size:17px;line-height:1.6;color:#2B2925}
 .ab-quote{margin:0;padding-top:24px;border-top:2px solid #C51415;font-size:clamp(20px,1.8vw,24px);line-height:1.4;font-weight:500;letter-spacing:-.01em}
 .ab-quote cite{display:block;margin-top:10px;font-size:14px;font-style:normal;color:#5E5A52;font-weight:400}
-.j-media{margin:32px 0 0;padding:18px 20px;background:#E8E4DC;border-radius:16px;display:flex;flex-direction:column;gap:12px;font-size:14px;font-weight:600}
-.j-media audio{width:100%}
-.j-media.j-video{box-sizing:border-box;padding:0;background:transparent}
+.j-media{margin:32px 0 0;display:flex;flex-direction:column;gap:12px;font-size:14px;font-weight:600;line-height:1.45;text-wrap:pretty}
+.j-media audio{width:100%;min-width:0}
 .j-pages{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
 .j-link{margin:28px 0 0;font-size:15px;font-weight:600}
 .j-source{margin:40px 0 0!important;font-size:13px!important;color:#8A867D!important}
@@ -195,31 +197,31 @@ a{color:#121212}a:hover{color:#C51415}
 .j-ul{margin:22px 0 0;padding-left:1.2em;font-size:18px;line-height:1.7;color:#2B2925}
 @media (max-width:600px){.j-art p:not([class]){font-size:17px}}
 </style>
-<link rel="stylesheet" href="ergaenzungen.css?v=9c551c9d33fe">
-<script src="js/en-common.js?v=9c551c9d33fe" defer></script>
-<script src="js/en-journal.js?v=9c551c9d33fe" defer></script>
-<script src="js/sprache.js?v=9c551c9d33fe" defer></script>
-<script src="js/gemeinsam.js?v=9c551c9d33fe" defer></script>
+<link rel="stylesheet" href="ergaenzungen.css?v=ffff6f0ec290">
+<script src="js/en-common.js?v=ffff6f0ec290" defer></script>
+<script src="js/en-journal.js?v=ffff6f0ec290" defer></script>
+<script src="js/sprache.js?v=ffff6f0ec290" defer></script>
+<script src="js/gemeinsam.js?v=ffff6f0ec290" defer></script>
 </head>
 <body>
 <div style="background: #E8E4DC; color: #121212; font-family: 'Inter Tight', system-ui, sans-serif; min-height: 100vh">
   <!-- Kopf: Briefkopf (verkleinert) + Menüzeile -->
-  <div class="bk"><a class="bk-logo" href="index.html?v=9c551c9d33fe" aria-label="Auktionshaus Hohenstaufen – zur Startseite"><img src="bilder/logo-hohenstaufen.svg" alt="" width="1192" height="100"></a></div>
+  <div class="bk"><a class="bk-logo" href="index.html?v=ffff6f0ec290" aria-label="Auktionshaus Hohenstaufen – zur Startseite"><img src="bilder/logo-hohenstaufen.svg" alt="" width="1192" height="100"></a></div>
   <div class="navwrap">
     <nav class="hs-nav" aria-label="Hauptnavigation">
       <button type="button" class="hs-menu-btn" aria-expanded="false" aria-controls="hs-links" aria-label="Menü öffnen"><span></span><span></span></button>
       <div class="hs-links" id="hs-links">
-        <a href="index.html?v=9c551c9d33fe">Start</a>
-        <a href="index.html?v=9c551c9d33fe#auktion">Auktion</a>
-        <a href="index.html?v=9c551c9d33fe#vorschau-2027">Vorschau 2027</a>
-        <a href="top-verkaeufe.html?v=9c551c9d33fe">Auktions-Highlights</a>
-        <a href="einlieferung.html?v=9c551c9d33fe">Einlieferung</a>
-        <a href="journal.html?v=9c551c9d33fe" aria-current="page">Historie</a>
-        <a href="ueber-uns.html?v=9c551c9d33fe">Über uns</a>
+        <a href="index.html?v=ffff6f0ec290">Start</a>
+        <a href="index.html?v=ffff6f0ec290#auktion">Auktion</a>
+        <a href="index.html?v=ffff6f0ec290#vorschau-2027">Vorschau 2027</a>
+        <a href="top-verkaeufe.html?v=ffff6f0ec290">Auktions-Highlights</a>
+        <a href="einlieferung.html?v=ffff6f0ec290">Einlieferung</a>
+        <a href="journal.html?v=ffff6f0ec290" aria-current="page">Historie</a>
+        <a href="ueber-uns.html?v=ffff6f0ec290">Über uns</a>
         <a href="#kontakt">Kontakt</a>
       </div>
       <button class="hs-language" type="button" hidden></button>
-      <a href="index.html?v=9c551c9d33fe" class="hs-brand" aria-label="Auktionshaus Hohenstaufen – zur Startseite"><span class="hs-logo"><img src="bilder/logo-hohenstaufen.svg" alt="" width="1192" height="100"></span></a>
+      <a href="index.html?v=ffff6f0ec290" class="hs-brand" aria-label="Auktionshaus Hohenstaufen – zur Startseite"><span class="hs-logo"><img src="bilder/logo-hohenstaufen.svg" alt="" width="1192" height="100"></span></a>
     </nav>
   </div>
 
@@ -256,7 +258,7 @@ a{color:#121212}a:hover{color:#C51415}
 <p class="j-kicker">Weltrekord · Pressemitteilung · Februar 2019</p>
 <h2 class="j-title">Im Angebot: Das größte von Märklin jemals erbaute Schiff</h2>
 <figure class="j-fig j-fig-wide"><img width="940" height="530" src="bilder/presse/2019-brunsvic-porsche.jpg" alt="Märklin-Schiff „Brunsvic“ neben einem silbernen Porsche 356 im Märklineum" loading="lazy" decoding="async"><figcaption>Die 1,20 Meter lange „Brunsvic“ zusammen mit einem Porsche 356 bei der Vorstellung des Porsche-Museumswagens im Märklineum.</figcaption></figure>
-<div class="j-media"><span>SWR 4 – Radioreportage zur Auktion 2019: „Märklin-Schlachtschiff ist versteigert“</span><audio controls preload="none" src="medien/swr4-2019-maerklin-schlachtschiff-versteigert.mp3"></audio></div>
+<div class="j-media"><span id="swr4-2019">SWR 4 – Radioreportage zur Auktion 2019: „Märklin-Schlachtschiff ist versteigert“</span><audio controls aria-labelledby="swr4-2019" preload="none" src="medien/swr4-2019-maerklin-schlachtschiff-versteigert.mp3"></audio></div>
 <p>Das größte von Märklin jemals gebaute Schiff ist das Highlight der Winterauktion des Auktionshauses Hohenstaufen am 22. und 23. Februar. Die 1,20 Meter lange „Brunsvic“ – hier zusammen mit einem Porsche 356 anlässlich der Vorstellung des Porsche-Museumswagens im Märklineum – stammt aus dem Jahr 1907. „Es sind noch weltweit drei Exemplare bekannt“, berichtet der Inhaber des Auktionshauses Hans Georg Grupp. Ein Exemplar schenkte der deutsche Kaiser Wilhelm II. dem Kaiser von China. Das geht aus Aufzeichnungen von Märklin hervor. Insgesamt kommen 1000 meist hochwertige Objekte zum Aufruf. Neben Autos, Flugzeugen und Karussells sind das auch Märklin-Eisenbahnen und deren Zubehör.</p>
 <p class="j-source">Quelle: Pressemitteilung, Februar 2019</p>
 <a class="j-top" href="#uebersicht">↑ Zur Übersicht</a>
@@ -268,7 +270,7 @@ a{color:#121212}a:hover{color:#C51415}
 <p class="j-by">Von <strong>Andreas Pflüger</strong></p>
 <p class="j-lead">Die wichtigsten Stücke der Märklin-Winterauktion, die am 2. und am 3. März im Auktionshaus Hohenstaufen am Göppinger Rosenplatz stattfindet werden im Museum des Modellbahnherstellers gezeigt.</p>
 <figure class="j-fig j-fig-wide"><img width="1024" height="673" src="bilder/presse/2018-museum-kaiser-wilhelm.jpg" alt="Großes Märklin-Schlachtschiff in einer Vitrine des Märklin-Museums, darüber ein Zeppelin-Modell" loading="lazy" decoding="async"><figcaption>Die „Kaiser Wilhelm der Große“ und der Märklin-Zeppelin sind zwei der Schmuckstücke der Auktionsausstellung. Foto: Veranstalter</figcaption></figure>
-<div class="j-media"><span>SWR – Radiobeitrag zur Auktion 2018: „Wertvolle Märklin-Sammlerstücke unter dem Hammer“</span><audio controls preload="none" src="medien/swr-2018-wertvolle-maerklin-sammlerstuecke.mp3"></audio></div>
+<div class="j-media"><span id="swr-2018">SWR – Radiobeitrag zur Auktion 2018: „Wertvolle Märklin-Sammlerstücke unter dem Hammer“</span><audio controls aria-labelledby="swr-2018" preload="none" src="medien/swr-2018-wertvolle-maerklin-sammlerstuecke.mp3"></audio></div>
 <p>Göppingen - Für gewöhnlich sorgen Spielsachen ja dafür, dass Kinderaugen leuchten. Einige besondere Raritäten, wie sie noch bis Ende Februar in mehreren Vitrinen im Göppinger Märklinmuseum an der Ecke Ulmer Straße/Reutlinger Straße zu sehen sind, dürften aber vor allem die Herzen von Sammlern höherschlagen lassen. Was in den Schaukästen gerade ausgestellt wird, kommt am Freitag, 2. März, und am Samstag, 3. März, unter den Hammer, wenn das Auktionshaus Hohenstaufen zu einem weiteren Versteigerungsmarathon in seine Räume am Rosenplatz bittet.</p>
 <p>Die sogenannte Winterauktion, bei der neben einer Vielzahl an Loks und Waggons auch seltenes und wertvolles Blechspielzeug den Besitzer wechseln wird, dürfte abermals ein internationales Publikum anlocken. „Wir rechnen erneut mit einem vollen Haus. Das zeigt sich aus meiner Sicht bereits jetzt an dem großen Interesse an den Stücken, die gerade im Märklinmuseum gezeigt werden“, gibt sich Hans Georg Grupp, der Leiter des Auktionshauses, zuversichtlich.</p>
 <p>Dort ist unter anderem die „Kaiser Wilhelm der Große“ aufgebaut. Bei einer Länge von 1,05 Metern ist sie nicht nur ein großes, sondern auch das früheste von Märklin hergestellte Schlachtschiff: im Jahr 1899 gefertigt, von Hand bemalt und nach dem ersten deutschen Kaiser benannt. Nur wenige solche Exemplare haben nach Grupps Worten die Zeit überdauert. Nicht minder spannend ist für die Experten ein Märklin-Zeppelin von 1904, der in der Ausstellung über der „Kaiser Wilhelm der Große“ schwebt und ebenso wie dieses uhrwerk­betrieben und voll funktionsfähig ist. Was das Schlachtschiff und der Zeppelin sowie einige weitere Exponate im Betriebszustand alles können, ist in der Schau zwar leider nicht zu sehen, dafür aber auf der Homepage des Auktionshauses, wo ein gut zehnminütiger Videoclip eingestellt ist.</p>
@@ -506,16 +508,16 @@ a{color:#121212}a:hover{color:#C51415}
         </form>
         <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Auktionen</span>
-          <a href="index.html?v=9c551c9d33fe#auktion" style="text-decoration: none">Nächste Auktion</a>
-          <a href="index.html?v=9c551c9d33fe#vorschau-2027" style="text-decoration: none">Vorschau 2027</a>
-          <a href="top-verkaeufe.html?v=9c551c9d33fe" style="text-decoration: none">Auktions-Highlights</a>
-          <a href="index.html?v=9c551c9d33fe#gebote" style="text-decoration: none">So bieten Sie mit</a>
+          <a href="index.html?v=ffff6f0ec290#auktion" style="text-decoration: none">Nächste Auktion</a>
+          <a href="index.html?v=ffff6f0ec290#vorschau-2027" style="text-decoration: none">Vorschau 2027</a>
+          <a href="top-verkaeufe.html?v=ffff6f0ec290" style="text-decoration: none">Auktions-Highlights</a>
+          <a href="index.html?v=ffff6f0ec290#gebote" style="text-decoration: none">So bieten Sie mit</a>
         </div>
         <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Verkaufen</span>
-          <a href="einlieferung.html?v=9c551c9d33fe" style="text-decoration: none">Einlieferung</a>
-          <a href="einlieferung.html?v=9c551c9d33fe#suchen" style="text-decoration: none">Nachlässe &amp; Sammlungen</a>
-          <a href="ueber-uns.html?v=9c551c9d33fe" style="text-decoration: none">Über uns</a>
+          <a href="einlieferung.html?v=ffff6f0ec290" style="text-decoration: none">Einlieferung</a>
+          <a href="einlieferung.html?v=ffff6f0ec290#suchen" style="text-decoration: none">Nachlässe &amp; Sammlungen</a>
+          <a href="ueber-uns.html?v=ffff6f0ec290" style="text-decoration: none">Über uns</a>
         </div>
         <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Kontakt</span>
@@ -539,9 +541,9 @@ a{color:#121212}a:hover{color:#C51415}
       <div class="fuss-abschluss" style="display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; font-size: 13px; padding-top: 24px">
         <span>© 2026 Hohenstaufen Auktionshaus GmbH</span>
         <div style="display: flex; gap: 24px; flex-wrap: wrap">
-          <a href="impressum.html?v=9c551c9d33fe" style="text-decoration: none">Impressum</a>
-          <a href="datenschutz.html?v=9c551c9d33fe" style="text-decoration: none">Datenschutz</a>
-          <a href="versteigerungsbedingungen.html?v=9c551c9d33fe" style="text-decoration: none">AGB</a>
+          <a href="impressum.html?v=ffff6f0ec290" style="text-decoration: none">Impressum</a>
+          <a href="datenschutz.html?v=ffff6f0ec290" style="text-decoration: none">Datenschutz</a>
+          <a href="versteigerungsbedingungen.html?v=ffff6f0ec290" style="text-decoration: none">AGB</a>
         </div>
       </div>
     </div>
@@ -560,6 +562,6 @@ function set(v){if(v===f)return;if(!v)w.style.minHeight=n.offsetHeight+'px';f=v;
 function upd(){if(!f)w.style.minHeight=n.offsetHeight+'px';var r=w.getBoundingClientRect();if(!f&&r.bottom<=0)set(true);else if(f&&r.top>=0)set(false)}
 var q=false;addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(function(){q=false;upd()})}},{passive:true});addEventListener('resize',upd);addEventListener('load',upd);upd();})();
 </script>
-<script src="js/inhalte.js?v=9c551c9d33fe" defer></script>
+<script src="js/inhalte.js?v=ffff6f0ec290" defer></script>
 </body>
 </html>
