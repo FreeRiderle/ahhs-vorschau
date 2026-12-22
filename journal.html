@@ -133,14 +133,11 @@ a{color:#121212}a:hover{color:#C51415}
 @media (prefers-reduced-motion: reduce){.hs-track,.hs-lots{animation:none}.hs-lots-wrap{overflow-x:auto}.hs-lot{transition:none}}
 </style>
 <style>
-.j-record{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,84px);margin-top:clamp(32px,4vw,60px);padding-top:32px;border-top:2px solid #C51415;overflow-wrap:anywhere}
-.j-record h2{margin:16px 0;font-size:clamp(28px,3.8vw,60px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance;hyphens:auto}
+.j-record{margin-top:clamp(32px,4vw,60px);padding-top:clamp(24px,3vw,32px);border-top:2px solid #C51415;overflow-wrap:anywhere}
+.j-record h2{margin:16px 0;max-width:29ch;font-size:clamp(28px,3.8vw,60px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance;hyphens:auto;scroll-margin-top:118px}
 .j-record p{margin:0;max-width:62ch;font-size:clamp(17px,1.4vw,21px);line-height:1.5;text-wrap:pretty}
 .j-record a{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-weight:600;text-underline-offset:.2em}
-.j-record figure{margin:0}
-.j-record video{display:block;width:100%;aspect-ratio:16/9;max-height:62svh;background:#121212;border-radius:10px}
-.j-record figcaption{margin-top:8px;font-size:14px;color:#5E5A52}
-@media(max-width:780px){.j-record{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:24px}}
+.j-record figure{margin:18px 0 0}
 .j-toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 48px;margin-top:clamp(32px,4vw,60px);border-top:1px solid #121212;padding-top:32px}
 .j-year ul{list-style:none;margin:0;padding:0}
 .j-year li a{display:flex;flex-direction:column;gap:4px;padding:14px 0;border-bottom:1px solid #CFCAC1;text-decoration:none}
@@ -155,56 +152,74 @@ a{color:#121212}a:hover{color:#C51415}
 .j-lead{margin:28px 0 0;padding-top:24px;border-top:2px solid #C51415;font-size:clamp(20px,1.8vw,23px);line-height:1.45;font-weight:500;letter-spacing:-.01em;color:#2B2925}
 .j-art p:not([class]){margin:22px 0 0;font-size:18px;line-height:1.7;color:#2B2925}
 .j-sub{margin:40px 0 0;font-size:22px;font-weight:600;letter-spacing:-.015em}
-.j-fig{margin:40px 0 0}
-.j-fig img{display:block;max-width:100%;height:auto;border-radius:12px;margin:0 auto}
-.j-fig-wide img{width:100%}
-.j-fig figcaption{margin-top:10px;font-size:14px;line-height:1.45;color:#5E5A52}
-.ab-founders{margin:32px 0 20px;display:grid;grid-template-columns:minmax(260px,420px) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start;box-sizing:border-box}
-.ab-founders figure{margin:0}
-.ab-founders img{width:100%;height:auto;display:block}
-.ab-founders figcaption{margin-top:10px;font-size:13px;line-height:1.45;color:#5E5A52}
+/* Einheitliche Breite wie beim Gründerporträt, jeweils im Originalformat. */
+.j-list,.j-record{
+  --passepartout:clamp(7px,1vw,10px);
+  --rand:calc(2 * var(--passepartout) + 2px);
+  --medienbreite:min(100%,420px);
+}
+.j-fig,.j-pages,.ab-founders figure,.j-record figure,.j-media.j-video{width:var(--medienbreite)}
+.j-fig,.j-pages,.ab-founders figure{margin:clamp(26px,3vw,40px) 0 0}
+.j-fig img,.ab-founders img,.j-pages img,.j-record video,.j-video video{
+  display:block;box-sizing:border-box;width:100%;height:auto;
+  padding:var(--passepartout);border:1px solid #d6d0c6;background:#fdfcf9;
+  box-shadow:0 2px 3px #3128150a,0 10px 24px -14px #31281540;
+}
+.j-record video,.j-video video{box-sizing:content-box;width:calc(100% - var(--rand));aspect-ratio:16/9}
+.j-record video:fullscreen,.j-video video:fullscreen{padding:0;border:0;background:#000;width:100%;height:100%;object-fit:contain}
+.j-open{position:relative;display:block;width:100%;margin:0;padding:0;border:0;background:none;color:inherit;cursor:zoom-in}
+.j-open:focus-visible{outline:2px solid #C51415;outline-offset:4px}
+.j-open::after{
+  content:"";position:absolute;right:var(--passepartout);bottom:var(--passepartout);
+  width:36px;height:36px;pointer-events:none;
+  background:#fdfcf9ec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23121212' stroke-width='1.7' stroke-linecap='round' fill='none'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6M7 10h6M10 7v6'/%3E%3C/svg%3E") center/20px no-repeat;
+}
+.j-open:is(:hover,:focus-visible)::after{background-color:#fff;box-shadow:inset 0 -2px #C51415}
+.j-fig figcaption,.ab-founders figcaption,.j-record figcaption{
+  margin:14px 0 0;padding-left:12px;border-left:2px solid #C51415;
+  font-size:14px;line-height:1.45;color:#5E5A52;text-wrap:pretty;
+}
+.ab-founders{margin:32px 0 20px}
 .ab-people{max-width:90ch;display:flex;flex-direction:column;gap:36px}
 .ab-person h3{margin:0;font-size:clamp(26px,2.4vw,34px);font-weight:600;letter-spacing:-.025em;line-height:1.1}
 .j-art .ab-person p{margin:14px 0 0;font-size:17px;line-height:1.6;color:#2B2925}
 .ab-quote{margin:0;padding-top:24px;border-top:2px solid #C51415;font-size:clamp(20px,1.8vw,24px);line-height:1.4;font-weight:500;letter-spacing:-.01em}
 .ab-quote cite{display:block;margin-top:10px;font-size:14px;font-style:normal;color:#5E5A52;font-weight:400}
-@media (max-width:800px){.ab-founders{grid-template-columns:1fr}.ab-founders figure{max-width:420px}}
 .j-media{margin:32px 0 0;padding:18px 20px;background:#E8E4DC;border-radius:16px;display:flex;flex-direction:column;gap:12px;font-size:14px;font-weight:600}
 .j-media audio{width:100%}
-.j-media video{width:100%;border-radius:10px;background:#000}
-.j-pages{margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.j-pages img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid #E2DED6}
+.j-media.j-video{box-sizing:border-box;padding:0;background:transparent}
+.j-pages{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
 .j-link{margin:28px 0 0;font-size:15px;font-weight:600}
 .j-source{margin:40px 0 0!important;font-size:13px!important;color:#8A867D!important}
 .j-top{display:inline-flex;min-height:44px;align-items:center;font-size:14px;font-weight:600;text-decoration:none;margin-top:8px}
 .j-ul{margin:22px 0 0;padding-left:1.2em;font-size:18px;line-height:1.7;color:#2B2925}
-@media (max-width:600px){.j-pages{grid-template-columns:1fr 1fr}.j-art p:not([class]){font-size:17px}}
+@media (max-width:600px){.j-art p:not([class]){font-size:17px}}
 </style>
-<link rel="stylesheet" href="ergaenzungen.css?v=22ec0a15e2f6">
-<script src="js/en-common.js?v=22ec0a15e2f6" defer></script>
-<script src="js/en-journal.js?v=22ec0a15e2f6" defer></script>
-<script src="js/sprache.js?v=22ec0a15e2f6" defer></script>
-<script src="js/gemeinsam.js?v=22ec0a15e2f6" defer></script>
+<link rel="stylesheet" href="ergaenzungen.css?v=9c551c9d33fe">
+<script src="js/en-common.js?v=9c551c9d33fe" defer></script>
+<script src="js/en-journal.js?v=9c551c9d33fe" defer></script>
+<script src="js/sprache.js?v=9c551c9d33fe" defer></script>
+<script src="js/gemeinsam.js?v=9c551c9d33fe" defer></script>
 </head>
 <body>
 <div style="background: #E8E4DC; color: #121212; font-family: 'Inter Tight', system-ui, sans-serif; min-height: 100vh">
   <!-- Kopf: Briefkopf (verkleinert) + Menüzeile -->
-  <div class="bk"><a class="bk-logo" href="index.html?v=22ec0a15e2f6" aria-label="Auktionshaus Hohenstaufen – zur Startseite"><img src="bilder/logo-hohenstaufen.svg" alt="" width="1192" height="100"></a></div>
+  <div class="bk"><a class="bk-logo" href="index.html?v=9c551c9d33fe" aria-label="Auktionshaus Hohenstaufen – zur Startseite"><img src="bilder/logo-hohenstaufen.svg" alt="" width="1192" height="100"></a></div>
   <div class="navwrap">
     <nav class="hs-nav" aria-label="Hauptnavigation">
       <button type="button" class="hs-menu-btn" aria-expanded="false" aria-controls="hs-links" aria-label="Menü öffnen"><span></span><span></span></button>
       <div class="hs-links" id="hs-links">
-        <a href="index.html?v=22ec0a15e2f6">Start</a>
-        <a href="index.html?v=22ec0a15e2f6#auktion">Auktion</a>
-        <a href="index.html?v=22ec0a15e2f6#vorschau-2027">Vorschau 2027</a>
-        <a href="top-verkaeufe.html?v=22ec0a15e2f6">Auktions-Highlights</a>
-        <a href="einlieferung.html?v=22ec0a15e2f6">Einlieferung</a>
-        <a href="journal.html?v=22ec0a15e2f6" aria-current="page">Historie</a>
-        <a href="ueber-uns.html?v=22ec0a15e2f6">Über uns</a>
+        <a href="index.html?v=9c551c9d33fe">Start</a>
+        <a href="index.html?v=9c551c9d33fe#auktion">Auktion</a>
+        <a href="index.html?v=9c551c9d33fe#vorschau-2027">Vorschau 2027</a>
+        <a href="top-verkaeufe.html?v=9c551c9d33fe">Auktions-Highlights</a>
+        <a href="einlieferung.html?v=9c551c9d33fe">Einlieferung</a>
+        <a href="journal.html?v=9c551c9d33fe" aria-current="page">Historie</a>
+        <a href="ueber-uns.html?v=9c551c9d33fe">Über uns</a>
         <a href="#kontakt">Kontakt</a>
       </div>
       <button class="hs-language" type="button" hidden></button>
-      <a href="index.html?v=22ec0a15e2f6" class="hs-brand" aria-label="Auktionshaus Hohenstaufen – zur Startseite"><span class="hs-logo"><img src="bilder/logo-hohenstaufen.svg" alt="" width="1192" height="100"></span></a>
+      <a href="index.html?v=9c551c9d33fe" class="hs-brand" aria-label="Auktionshaus Hohenstaufen – zur Startseite"><span class="hs-logo"><img src="bilder/logo-hohenstaufen.svg" alt="" width="1192" height="100"></span></a>
     </nav>
   </div>
 
@@ -455,10 +470,6 @@ a{color:#121212}a:hover{color:#C51415}
 <p class="j-kicker">Porträt · Auktionshaus Hohenstaufen · Dezember 2013</p>
 <h2 class="j-title">Die Gründer.</h2>
 <div class="ab-founders">
-  <figure>
-    <img src="bilder/presse/2013-gaugele-grupp.jpg" width="421" height="368" alt="Roland Gaugele und Hans Georg Grupp an einer großen Märklin-Dampfmaschine" loading="lazy" decoding="async">
-    <figcaption>Roland Gaugele (links) und Hans Georg Grupp kurz vor der ersten Auktion, Dezember 2013.</figcaption>
-  </figure>
   <div class="ab-people">
     <div class="ab-person">
       <h3>Hans Georg Grupp</h3>
@@ -472,6 +483,10 @@ a{color:#121212}a:hover{color:#C51415}
     </div>
     <blockquote class="ab-quote">„Ein Kundenstamm von über 1000 Adressen bietet für Sammler und Händler alter Spielsachen eine Plattform, Objekte zu marktgerechten Preisen zu veräußern oder zu erwerben.“<cite>Hans Georg Grupp zur Gründung, Dezember 2013</cite></blockquote>
   </div>
+  <figure>
+    <img src="bilder/presse/2013-gaugele-grupp.jpg" width="421" height="368" alt="Roland Gaugele und Hans Georg Grupp an einer großen Märklin-Dampfmaschine" loading="lazy" decoding="async">
+    <figcaption>Roland Gaugele (links) und Hans Georg Grupp kurz vor der ersten Auktion, Dezember 2013.</figcaption>
+  </figure>
 </div>
 <a class="j-top" href="#uebersicht">↑ Zur Übersicht</a>
 </article>
@@ -491,16 +506,16 @@ a{color:#121212}a:hover{color:#C51415}
         </form>
         <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Auktionen</span>
-          <a href="index.html?v=22ec0a15e2f6#auktion" style="text-decoration: none">Nächste Auktion</a>
-          <a href="index.html?v=22ec0a15e2f6#vorschau-2027" style="text-decoration: none">Vorschau 2027</a>
-          <a href="top-verkaeufe.html?v=22ec0a15e2f6" style="text-decoration: none">Auktions-Highlights</a>
-          <a href="index.html?v=22ec0a15e2f6#gebote" style="text-decoration: none">So bieten Sie mit</a>
+          <a href="index.html?v=9c551c9d33fe#auktion" style="text-decoration: none">Nächste Auktion</a>
+          <a href="index.html?v=9c551c9d33fe#vorschau-2027" style="text-decoration: none">Vorschau 2027</a>
+          <a href="top-verkaeufe.html?v=9c551c9d33fe" style="text-decoration: none">Auktions-Highlights</a>
+          <a href="index.html?v=9c551c9d33fe#gebote" style="text-decoration: none">So bieten Sie mit</a>
         </div>
         <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Verkaufen</span>
-          <a href="einlieferung.html?v=22ec0a15e2f6" style="text-decoration: none">Einlieferung</a>
-          <a href="einlieferung.html?v=22ec0a15e2f6#suchen" style="text-decoration: none">Nachlässe &amp; Sammlungen</a>
-          <a href="ueber-uns.html?v=22ec0a15e2f6" style="text-decoration: none">Über uns</a>
+          <a href="einlieferung.html?v=9c551c9d33fe" style="text-decoration: none">Einlieferung</a>
+          <a href="einlieferung.html?v=9c551c9d33fe#suchen" style="text-decoration: none">Nachlässe &amp; Sammlungen</a>
+          <a href="ueber-uns.html?v=9c551c9d33fe" style="text-decoration: none">Über uns</a>
         </div>
         <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Kontakt</span>
@@ -524,9 +539,9 @@ a{color:#121212}a:hover{color:#C51415}
       <div class="fuss-abschluss" style="display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; font-size: 13px; padding-top: 24px">
         <span>© 2026 Hohenstaufen Auktionshaus GmbH</span>
         <div style="display: flex; gap: 24px; flex-wrap: wrap">
-          <a href="impressum.html?v=22ec0a15e2f6" style="text-decoration: none">Impressum</a>
-          <a href="datenschutz.html?v=22ec0a15e2f6" style="text-decoration: none">Datenschutz</a>
-          <a href="versteigerungsbedingungen.html?v=22ec0a15e2f6" style="text-decoration: none">AGB</a>
+          <a href="impressum.html?v=9c551c9d33fe" style="text-decoration: none">Impressum</a>
+          <a href="datenschutz.html?v=9c551c9d33fe" style="text-decoration: none">Datenschutz</a>
+          <a href="versteigerungsbedingungen.html?v=9c551c9d33fe" style="text-decoration: none">AGB</a>
         </div>
       </div>
     </div>
@@ -545,6 +560,6 @@ function set(v){if(v===f)return;if(!v)w.style.minHeight=n.offsetHeight+'px';f=v;
 function upd(){if(!f)w.style.minHeight=n.offsetHeight+'px';var r=w.getBoundingClientRect();if(!f&&r.bottom<=0)set(true);else if(f&&r.top>=0)set(false)}
 var q=false;addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(function(){q=false;upd()})}},{passive:true});addEventListener('resize',upd);addEventListener('load',upd);upd();})();
 </script>
-<script src="js/inhalte.js?v=22ec0a15e2f6" defer></script>
+<script src="js/inhalte.js?v=9c551c9d33fe" defer></script>
 </body>
 </html>

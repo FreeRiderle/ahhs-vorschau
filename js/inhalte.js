@@ -576,7 +576,7 @@
       }
       num.textContent = (i + 1) + ' / ' + items.length;
       var p = [it.los ? 'Los ' + it.los : '', it.preis ? 'Ausruf ' + it.preis : ''].filter(Boolean).join(' · ');
-      var titel = String(it.alt || '').trim() || String(it.titel || '').trim();
+      var titel = String(it.bildunterschrift || '').trim() || String(it.alt || '').trim() || String(it.titel || '').trim();
       cap.innerHTML = (titel ? '<span class="t">' + esc(titel) + '</span>' : '') +
         (it.details ? '<span class="d">' + esc(it.details) + '</span>' : '') +
         (p ? '<span class="p">' + esc(p) + '</span>' : '');
@@ -641,6 +641,36 @@
   }
 
   /* ---------- journal.html ---------- */
+  // Fotos und verlinkte Scans in ihrer Lesereihenfolge öffnen. Beschriftungen
+  // erst beim Öffnen lesen, damit die aktuelle Sprachfassung angezeigt wird.
+  function journalBilder(root) {
+    root.querySelectorAll('.j-art img').forEach(function (foto) {
+      var ausloeser = foto.closest('a');
+      if (!ausloeser) {
+        ausloeser = document.createElement('button');
+        ausloeser.type = 'button';
+        foto.replaceWith(ausloeser);
+        ausloeser.appendChild(foto);
+      }
+      ausloeser.classList.add('j-open');
+      ausloeser.setAttribute('aria-haspopup', 'dialog');
+      ausloeser.title = english ? 'Enlarge image' : 'Bild vergrößern';
+      var name = foto.alt || foto.closest('.j-art').querySelector('.j-title').textContent;
+      ausloeser.setAttribute('aria-label', ausloeser.title + ' · ' + uebersetzen(name));
+      ausloeser.addEventListener('click', function (e) {
+        if (ausloeser.tagName === 'A' && (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) return;
+        e.preventDefault();
+        var bilder = Array.from(document.querySelectorAll('.j-art .j-open img'));
+        var gruppe = bilder.map(function (img) {
+          var caption = img.closest('figure')?.querySelector('figcaption');
+          return {bild:img.src, alt:img.alt, bildunterschrift:caption?.textContent,
+                  titel:img.closest('.j-art').querySelector('.j-title').textContent};
+        });
+        lightbox().open(gruppe, bilder.indexOf(foto), foto);
+      });
+    });
+  }
+
   function journalSeite(d) {
     var liste = document.querySelector('main.j-list'), toc = document.querySelector('.j-toc');
     var neu = journalSortiert(d);
@@ -681,6 +711,7 @@
         ul.insertBefore(li, nach || null);
       }
     });
+    journalBilder(frag);
     liste.insertBefore(frag, liste.firstChild);
     if (location.hash) {
       var ziel = document.getElementById(decodeURIComponent(location.hash.slice(1)));
@@ -701,7 +732,11 @@
     }));
   }
   if (document.querySelector('[data-quelle="katalog"]') || document.querySelector('[data-katalog-raster]')) aufbau.push(laden('katalog').then(katalog).catch(function () {}));
-  if (document.querySelector('main.j-list')) laden('journal').then(journalSeite).catch(function () {});
+  var journal = document.querySelector('main.j-list');
+  if (journal) {
+    journalBilder(journal);
+    laden('journal').then(journalSeite).catch(function () {});
+  }
   if (document.querySelector('.ah-termine')) aufbau.push(laden('auktionen').then(termine).catch(function (error) {
     console.error('Die Auktionen konnten nicht angezeigt werden.', error);
   }));
