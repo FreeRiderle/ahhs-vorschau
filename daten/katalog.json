@@ -291,6 +291,16 @@
       "alt": "Märklin Dampf-Feuerspritze 4067/3"
     },
     {
+      "bild": "/bilder/uploads/2-14.webp",
+      "laufbild": false,
+      "titel": "Märklin Spur 1 Panzermannschaftswagen",
+      "englisch": "{\"titel\":{\"de\":\"Märklin Spur 1 Panzermannschaftswagen\",\"en\":\"Märklin Gauge 1 Tank crew cars\"},\"alt\":{\"de\":\"Märklin Spur 1 Panzermannschaftswagen 1854\",\"en\":\"Märklin Gauge 1 Tank crew cars 1854\"}}",
+      "details": "",
+      "los": "",
+      "preis": "",
+      "alt": "Märklin Spur 1 Panzermannschaftswagen 1854"
+    },
+    {
       "bild": "/bilder/uploads/vorschau/2026.12.17-jpeg/2-12.webp",
       "laufbild": false,
       "titel": "Märklin Spur 3 Dampflok",
@@ -317,16 +327,6 @@
       "los": "",
       "preis": "",
       "alt": "Märklin Spur 1 Panzer Geschützwagen 1853"
-    },
-    {
-      "bild": "/bilder/uploads/2-14.webp",
-      "laufbild": false,
-      "titel": "Märklin Spur 1 Panzermannschaftswagen",
-      "englisch": "{\"titel\":{\"de\":\"Märklin Spur 1 Panzermannschaftswagen\",\"en\":\"Märklin Gauge 1 Tank crew cars\"},\"alt\":{\"de\":\"Märklin Spur 1 Panzermannschaftswagen 1854\",\"en\":\"Märklin Gauge 1 Tank crew cars 1854\"}}",
-      "details": "",
-      "los": "",
-      "preis": "",
-      "alt": "Märklin Spur 1 Panzermannschaftswagen 1854"
     },
     {
       "bild": "/bilder/uploads/vorschau/2026.12.17-jpeg/2-16.webp",
