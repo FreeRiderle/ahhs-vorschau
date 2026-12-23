@@ -127,7 +127,7 @@ collections:
             required: false
             add_to_top: true
             summary: "{{fields.datum}} – {{fields.titel}}"
-            hint: "Die Hauptauktion bearbeiten Sie unter Startseite → Auktionsdaten. Weitere Termine erscheinen mit „Vorschau“ darunter. Mit „Vergangen“ wechseln sie zu Top Verkäufe."
+            hint: "Die Hauptauktion bearbeiten Sie unter Startseite → Auktionsdaten. Weitere Termine erscheinen mit „Vorschau“ darunter. Mit „Vergangen“ erscheinen sie unter „Auktions-Highlights“."
             fields:
               - { name: titel, label: Auktionstitel, widget: string }
               - { name: datum, label: Datum, widget: string, hint: "Zum Beispiel 12. bis 13. März 2027" }
@@ -149,7 +149,7 @@ collections:
                   - { name: preis, label: Ausruf oder Zuschlag, widget: string, required: false, hint: "Zum Beispiel 4.500 €" }
 
   - name: top-verkaeufe
-    label: Top Verkäufe
+    label: Auktions-Highlights
     media_folder: /bilder/top-verkaeufe
     public_folder: /bilder/top-verkaeufe
     editor:
@@ -192,6 +192,15 @@ collections:
                         config:
                           transformations: {}
                   - { name: alt, label: Bildbeschreibung, widget: string, hint: "Welche Objekte sind auf dem Blatt zu sehen?" }
+                  - name: sprache
+                    label: Sprachfassung des Blatts
+                    widget: select
+                    default: alle
+                    hint: "Bei gemeinsamen Blättern beide Sprachen beibehalten. Bei eigenen Sprachfassungen jedes Blatt getrennt zuordnen."
+                    options:
+                      - { label: Beide Sprachen, value: alle }
+                      - { label: Deutsch, value: de }
+                      - { label: Englisch, value: en }
                   - { name: breite, widget: hidden, default: 0 }
                   - { name: hoehe, widget: hidden, default: 0 }
 

@@ -10,7 +10,8 @@
           "bild": "bilder/top-verkaeufe/2026-1.jpg",
           "alt": "Die beiden Karussells, der Raddampfer „Rheingold“, eine Straßenbahn und weitere Spielzeuge mit Verkaufspreisen",
           "breite": 4096,
-          "hoehe": 2896
+          "hoehe": 2896,
+          "sprache": "alle"
         }
       ]
     },
@@ -24,7 +25,8 @@
           "bild": "bilder/top-verkaeufe/2024-1.jpg",
           "alt": "Modellschiffe, Lokomotiven, Personenwagen und Automobile mit Verkaufspreisen",
           "breite": 1160,
-          "hoehe": 825
+          "hoehe": 825,
+          "sprache": "alle"
         }
       ]
     },
@@ -38,7 +40,30 @@
           "bild": "bilder/top-verkaeufe/2023-1.jpg",
           "alt": "Zeppelin, Flugzeuge, Modelleisenbahnen und Zubehör mit Verkaufspreisen",
           "breite": 1160,
-          "hoehe": 820
+          "hoehe": 820,
+          "sprache": "alle"
+        }
+      ]
+    },
+    {
+      "jahr": 2021,
+      "datum": "März · Rückblick",
+      "beschreibung": "Märklin-Fabrikanlage von 1905",
+      "preis": "508.000 US-$",
+      "blaetter": [
+        {
+          "bild": "bilder/top-verkaeufe/2021-1.jpg",
+          "alt": "Rückblick auf frühere Auktionen mit Märklin-Fabrikanlage von 1905, Zentralbahnhof, Schiffen und Güterwagen. Preise in US-Dollar.",
+          "breite": 2671,
+          "hoehe": 3456,
+          "sprache": "alle"
+        },
+        {
+          "bild": "bilder/top-verkaeufe/2021-2.jpg",
+          "alt": "Frühere Auktionsergebnisse für Märklin-Flugzeuge, Schiffe, Feuerwehrmagazin und Spur 0 Krokodil. Preise in US-Dollar.",
+          "breite": 2671,
+          "hoehe": 3456,
+          "sprache": "alle"
         }
       ]
     },
@@ -52,13 +77,15 @@
           "bild": "bilder/top-verkaeufe/2020-1.jpg",
           "alt": "Große Spielzeugauktion mit Straßenbahnzug, Bahnhöfen, Windmühle und weiteren Modellen",
           "breite": 1160,
-          "hoehe": 798
+          "hoehe": 798,
+          "sprache": "alle"
         },
         {
           "bild": "bilder/top-verkaeufe/2020-2.jpg",
           "alt": "Dampflokomotive, Hochbahn, Modellschiffe und Eisenbahnzubehör mit Verkaufspreisen",
           "breite": 1160,
-          "hoehe": 1596
+          "hoehe": 1596,
+          "sprache": "alle"
         }
       ]
     },
@@ -72,19 +99,22 @@
           "bild": "bilder/top-verkaeufe/2019-1.jpg",
           "alt": "Flugzeug, Schiffe, Lokomotiven und Fahrzeuge mit Verkaufspreisen",
           "breite": 1160,
-          "hoehe": 1640
+          "hoehe": 1640,
+          "sprache": "alle"
         },
         {
           "bild": "bilder/top-verkaeufe/2019-2.jpg",
           "alt": "Reisebus, Teddybär, Waggons und weitere Spielzeuge mit Verkaufspreisen",
           "breite": 1160,
-          "hoehe": 1640
+          "hoehe": 1640,
+          "sprache": "alle"
         },
         {
           "bild": "bilder/top-verkaeufe/2019-3.jpg",
           "alt": "Das historische Märklin-Schiff in der Seitenansicht",
           "breite": 1160,
-          "hoehe": 820
+          "hoehe": 820,
+          "sprache": "alle"
         }
       ]
     },
@@ -98,13 +128,15 @@
           "bild": "bilder/top-verkaeufe/2018-1.jpg",
           "alt": "Schiffsmodell, Feuerwehrmagazin, Zeppeline und weiteres Blechspielzeug mit Verkaufspreisen",
           "breite": 1160,
-          "hoehe": 1640
+          "hoehe": 1640,
+          "sprache": "alle"
         },
         {
           "bild": "bilder/top-verkaeufe/2018-2.jpg",
           "alt": "Kaufmannsladen, Passagierschiff, Eisenbahnen und weitere Sammlerstücke mit Verkaufspreisen",
           "breite": 1160,
-          "hoehe": 1640
+          "hoehe": 1640,
+          "sprache": "alle"
         }
       ]
     },
@@ -118,13 +150,15 @@
           "bild": "bilder/top-verkaeufe/2017-1.jpg",
           "alt": "Dampfmaschine, Flugzeug, Eisenbahnwagen und Schiffe mit Verkaufspreisen",
           "breite": 1160,
-          "hoehe": 1640
+          "hoehe": 1640,
+          "sprache": "alle"
         },
         {
           "bild": "bilder/top-verkaeufe/2017-2.jpg",
           "alt": "Feuerwehrmagazin mit Fahrzeugen und drei Schiffsmodelle mit Verkaufspreisen",
           "breite": 1160,
-          "hoehe": 1640
+          "hoehe": 1640,
+          "sprache": "alle"
         }
       ]
     },
@@ -138,13 +172,66 @@
           "bild": "bilder/top-verkaeufe/2016-1.jpg",
           "alt": "Große Fabrikanlage, Schraubendampfer „Jolanda“, Flugzeug und Berglandschaft mit Verkaufspreisen",
           "breite": 1160,
-          "hoehe": 1627
+          "hoehe": 1627,
+          "sprache": "alle"
         },
         {
           "bild": "bilder/top-verkaeufe/2016-2.jpg",
           "alt": "Lokomotiven, Bahnhöfe, Eisenbahnwagen und Modellschiffe mit Verkaufspreisen",
           "breite": 1160,
-          "hoehe": 1627
+          "hoehe": 1627,
+          "sprache": "alle"
+        }
+      ]
+    },
+    {
+      "jahr": 2015,
+      "datum": "20. und 21. Februar",
+      "beschreibung": "Märklin-Ozeandampfer „Augusta Victoria“",
+      "preis": "165.000 €",
+      "blaetter": [
+        {
+          "bild": "bilder/top-verkaeufe/2015-1.jpg",
+          "alt": "Märklin 5050/11 E/D „Augusta Victoria“, Hochbahn, Zeppelinhalle und Eisenbahnwagen mit Verkaufspreisen",
+          "breite": 4600,
+          "hoehe": 3006,
+          "sprache": "de"
+        },
+        {
+          "bild": "bilder/top-verkaeufe/2015-en-1.jpg",
+          "alt": "Märklin 5050/11 E/D „Augusta Victoria“, Hochbahn, Zeppelinhalle und Eisenbahnwagen mit Preisen in US-Dollar und Euro",
+          "breite": 4600,
+          "hoehe": 3006,
+          "sprache": "en"
+        }
+      ]
+    },
+    {
+      "jahr": 2014,
+      "datum": "25. Januar",
+      "beschreibung": "Märklin-Schiff „Resolution“",
+      "preis": "86.000 €",
+      "blaetter": [
+        {
+          "bild": "bilder/top-verkaeufe/2014-1.jpg",
+          "alt": "Märklin-Schiff „Resolution“, Südbahnhof, Lokomotive und Kutsche mit Verkaufspreisen",
+          "breite": 2546,
+          "hoehe": 3600,
+          "sprache": "de"
+        },
+        {
+          "bild": "bilder/top-verkaeufe/2014-2.jpg",
+          "alt": "Dampfmaschinen, Festung, Lokomotive, Spielzeugpferd und Schwan mit Verkaufspreisen",
+          "breite": 2546,
+          "hoehe": 3600,
+          "sprache": "de"
+        },
+        {
+          "bild": "bilder/top-verkaeufe/2014-en-1.jpg",
+          "alt": "Märklin-Schiff „Resolution“, Südbahnhof, Dampfmaschinen und Lokomotiven mit Verkaufspreisen",
+          "breite": 4154,
+          "hoehe": 2691,
+          "sprache": "en"
         }
       ]
     }

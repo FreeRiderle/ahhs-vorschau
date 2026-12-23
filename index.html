@@ -404,11 +404,11 @@ body:has(.ai-dialog[open]){overflow:hidden}
 @media (max-width: 700px){.s-meta{align-items:flex-start;text-align:left}}
 @media (prefers-reduced-motion: reduce){.vg-i,.ai-b{transition:none}}
 </style>
-<link rel="stylesheet" href="ergaenzungen.css?v=059663883e6c">
-<script src="js/en-common.js?v=059663883e6c" defer></script>
-<script src="js/en-pages.js?v=059663883e6c" defer></script>
-<script src="js/sprache.js?v=059663883e6c" defer></script>
-<script src="js/gemeinsam.js?v=059663883e6c" defer></script>
+<link rel="stylesheet" href="ergaenzungen.css?v=5faedb631735">
+<script src="js/en-common.js?v=5faedb631735" defer></script>
+<script src="js/en-pages.js?v=5faedb631735" defer></script>
+<script src="js/sprache.js?v=5faedb631735" defer></script>
+<script src="js/gemeinsam.js?v=5faedb631735" defer></script>
 </head>
 <body>
 
@@ -423,10 +423,10 @@ body:has(.ai-dialog[open]){overflow:hidden}
         <a href="#top" aria-current="page" data-spy="top">Start</a>
         <a href="#auktion" data-spy="auktion">Auktion</a>
         <a href="#vorschau-2027" data-spy="vorschau-2027">Vorschau 2027</a>
-        <a href="top-verkaeufe.html?v=059663883e6c">Auktions-Highlights</a>
-        <a href="einlieferung.html?v=059663883e6c">Einlieferung</a>
-        <a href="journal.html?v=059663883e6c">Historie</a>
-        <a href="ueber-uns.html?v=059663883e6c">Über uns</a>
+        <a href="top-verkaeufe.html?v=5faedb631735">Auktions-Highlights</a>
+        <a href="einlieferung.html?v=5faedb631735">Einlieferung</a>
+        <a href="journal.html?v=5faedb631735">Historie</a>
+        <a href="ueber-uns.html?v=5faedb631735">Über uns</a>
         <a href="#kontakt">Kontakt</a>
       </div>
       <button class="hs-language" type="button" hidden></button>
@@ -584,14 +584,14 @@ body:has(.ai-dialog[open]){overflow:hidden}
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Auktionen</span>
           <a href="#auktion" style="text-decoration: none">Nächste Auktion</a>
           <a href="#vorschau-2027" style="text-decoration: none">Vorschau 2027</a>
-          <a href="top-verkaeufe.html?v=059663883e6c" style="text-decoration: none">Auktions-Highlights</a>
+          <a href="top-verkaeufe.html?v=5faedb631735" style="text-decoration: none">Auktions-Highlights</a>
           <a href="#gebote" style="text-decoration: none">So bieten Sie mit</a>
         </div>
         <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Verkaufen</span>
-          <a href="einlieferung.html?v=059663883e6c" style="text-decoration: none">Einlieferung</a>
-          <a href="einlieferung.html?v=059663883e6c#suchen" style="text-decoration: none">Nachlässe &amp; Sammlungen</a>
-          <a href="ueber-uns.html?v=059663883e6c" style="text-decoration: none">Über uns</a>
+          <a href="einlieferung.html?v=5faedb631735" style="text-decoration: none">Einlieferung</a>
+          <a href="einlieferung.html?v=5faedb631735#suchen" style="text-decoration: none">Nachlässe &amp; Sammlungen</a>
+          <a href="ueber-uns.html?v=5faedb631735" style="text-decoration: none">Über uns</a>
         </div>
         <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5">
           <span class="fuss-hinweis" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Kontakt</span>
@@ -599,9 +599,9 @@ body:has(.ai-dialog[open]){overflow:hidden}
           <span>Tel. <a class="kontakt-telefon" href="tel:+4915774111181">+49 157 74 11 11 81</a><br><span class="kontakt-fax">Fax +49 7066 18 09 994</span><br><a class="kontakt-mail" href="mailto:mail@auktion-hohenstaufen.de" style="text-underline-offset: 3px">mail@auktion-hohenstaufen.de</a></span>
           <button type="button" data-anfrage aria-haspopup="dialog">Kontaktformular</button>
         </div>
-        <div class="kontakt-zeiten">
+        <div class="kontakt-zeiten" id="oeffnungszeiten">
           <div>
-            <h3>Öffnungszeiten</h3>
+            <h3>Öffnungszeiten für Auktionen</h3>
             <p>9:00 bis 16:00 Uhr</p>
             <small>Zur Vorbesichtigung in der Woche vor der Auktion sowie an den Auktionstagen.<br>Weitere Termine nach Absprache.</small>
           </div>
@@ -615,9 +615,9 @@ body:has(.ai-dialog[open]){overflow:hidden}
       <div class="fuss-abschluss" style="display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; font-size: 13px; padding-top: 24px">
         <span>© 2026 Hohenstaufen Auktionshaus GmbH</span>
         <div style="display: flex; gap: 24px; flex-wrap: wrap">
-          <a href="impressum.html?v=059663883e6c" style="text-decoration: none">Impressum</a>
-          <a href="datenschutz.html?v=059663883e6c" style="text-decoration: none">Datenschutz</a>
-          <a href="versteigerungsbedingungen.html?v=059663883e6c" style="text-decoration: none">AGB</a>
+          <a href="impressum.html?v=5faedb631735" style="text-decoration: none">Impressum</a>
+          <a href="datenschutz.html?v=5faedb631735" style="text-decoration: none">Datenschutz</a>
+          <a href="versteigerungsbedingungen.html?v=5faedb631735" style="text-decoration: none">AGB</a>
         </div>
       </div>
     </div>
@@ -648,6 +648,6 @@ function upd(){var y=Math.min(innerHeight*.35,240),id='top';secs.forEach(functio
   if(id===cur)return;cur=id;links.forEach(function(a){if(a.dataset.spy===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 var q=false;addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(function(){q=false;upd()})}},{passive:true});upd();})();
 </script>
-<script src="js/inhalte.js?v=059663883e6c" defer></script>
+<script src="js/inhalte.js?v=5faedb631735" defer></script>
 </body>
 </html>

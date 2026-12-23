@@ -1,7 +1,7 @@
 /* Inhalte aus daten/*.json (gepflegt über /verwaltung/) in die Seiten einsetzen.
    - Startseite: Bildfolge (highlights.json), Auktionsdaten (vorschau.json),
      Vorschau-Laufband + Bildraster mit Vergrößerung (katalog.json)
-   - journal.html: neue Beiträge oben in der Liste und im Inhaltsverzeichnis */
+   - journal.html: CMS- und Archivbeiträge gemeinsam nach Jahr und Datum ordnen */
 (function () {
   'use strict';
   var english = document.documentElement.lang === 'en';
@@ -58,7 +58,7 @@
       b = b.trim();
       if (!b) return;
       var h = /^#{2,4}\s+(.*)$/.exec(b);
-      if (h && b.indexOf('\n') < 0) { out.push('<h3 class="j-sub">' + inline(h[1]) + '</h3>'); return; }
+      if (h && b.indexOf('\n') < 0) { out.push('<h4 class="j-sub">' + inline(h[1]) + '</h4>'); return; }
       if (/^[-*]\s+/.test(b)) {
         out.push('<ul class="j-ul">' + b.split(/\n(?=[-*]\s+)/).map(function (li) {
           return '<li>' + inline(li.replace(/^[-*]\s+/, '')) + '</li>';
@@ -465,32 +465,43 @@
       lightbox().open(items, +b.dataset.i, b.querySelector('img'));
     });
   }
-  // Das Bild liegt mit object-fit:contain im Ausschnitt. Die Begrenzung
-  // berücksichtigt deshalb das Seitenverhältnis des tatsächlichen Fotos.
+  // Fotos füllen den Ausschnitt mit object-fit:contain. Die Ergebnisblätter
+  // starten höchstens in Originalgröße und bieten zusätzlich die 1:1-Taste.
   function bildZoom(el, img, wechseln) {
-    const view = el.querySelector('.lb-viewport');
-    const minus = el.querySelector('.lb-minus'), plus = el.querySelector('.lb-plus');
-    const reset = el.querySelector('.lb-reset');
+    const sheet = el.classList.contains('tv-view');
+    const view = el.querySelector('.lb-viewport, .tv-stage');
+    const minus = el.querySelector('.lb-minus, .tv-minus'), plus = el.querySelector('.lb-plus, .tv-plus');
+    const reset = el.querySelector('.lb-reset, .tv-zoom');
     const fingers = new Map();
     let scale = 1, x = 0, y = 0, start = null, lastTap = null;
     const limit = (n, max) => Math.min(max, Math.max(-max, n));
-    const clamp = n => Math.max(1, Math.min(5, n));
+    const original = () => Math.max(1, img.naturalWidth / (view.clientWidth || 1), img.naturalHeight / (view.clientHeight || 1));
+    const maximum = () => sheet ? Math.max(12, original()) : 5;
+    const clamp = n => Math.max(1, Math.min(maximum(), n));
 
     function draw() {
       const w = view.clientWidth, h = view.clientHeight;
       const ratio = img.naturalWidth / img.naturalHeight || w / h;
-      x = limit(x, Math.max(0, (Math.min(w, h * ratio) * scale - w) / 2));
-      y = limit(y, Math.max(0, (Math.min(h, w / ratio) * scale - h) / 2));
+      const width = sheet ? img.naturalWidth / original() : Math.min(w, h * ratio);
+      const height = sheet ? img.naturalHeight / original() : Math.min(h, w / ratio);
+      x = limit(x, Math.max(0, (width * scale - w) / 2));
+      y = limit(y, Math.max(0, (height * scale - h) / 2));
       img.style.transition = 'none';
       img.style.transform = scale === 1 ? '' : 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + scale + ')';
       view.classList.toggle('is-zoomed', scale > 1);
-      const text = Math.round(scale * 100) + '%';
-      if (reset.textContent !== text) {
+      const text = sheet ? (scale > 1 ? (english ? 'Back' : 'Zurück') : original() > 1 ? '1:1' : '2×')
+                         : Math.round(scale * 100) + '%';
+      if (reset.textContent !== text || !minus.hasAttribute('aria-disabled')) {
         reset.textContent = text;
-        reset.setAttribute('aria-label', text + (english ? ' · Reset zoom' : ' · Zoom zurücksetzen'));
-        minus.setAttribute('aria-disabled', String(scale === 1));
-        plus.setAttribute('aria-disabled', String(scale === 5));
+        if (sheet) {
+          reset.title = scale > 1 ? (english ? 'Reset zoom' : 'Zoom zurücksetzen')
+            : original() > 1 ? (english ? 'Actual size' : 'Originalgröße') : (english ? 'Zoom in' : 'Zoom vergrößern');
+          reset.setAttribute('aria-label', reset.title);
+          reset.setAttribute('aria-pressed', String(scale > 1));
+        } else reset.setAttribute('aria-label', text + (english ? ' · Reset zoom' : ' · Zoom zurücksetzen'));
       }
+      minus.setAttribute('aria-disabled', String(scale === 1));
+      plus.setAttribute('aria-disabled', String(scale >= maximum()));
     }
     function clear() {
       fingers.clear();
@@ -509,12 +520,18 @@
       scale = next;
       draw();
     }
-    function step(direction) { zoom(scale + direction * .5); }
+    function step(direction) { zoom(sheet ? scale * Math.pow(1.5, direction) : scale + direction * .5); }
     minus.onclick = () => step(-1);
     plus.onclick = () => step(1);
-    reset.onclick = clear;
-    img.addEventListener('load', () => { if (scale > 1) draw(); });
-    new ResizeObserver(() => { if (scale > 1 && !el.hidden) draw(); }).observe(view);
+    reset.onclick = () => {
+      if (sheet && scale === 1) zoom(original() > 1 ? original() : 2);
+      else clear();
+    };
+    function resize() {
+      if (sheet ? el.open : scale > 1 && !el.hidden) draw();
+    }
+    img.addEventListener('load', resize);
+    new ResizeObserver(resize).observe(view);
     view.addEventListener('wheel', e => {
       if (!e.deltaY) return;
       e.preventDefault();
@@ -531,7 +548,7 @@
       if (e.button !== 0 || fingers.size >= 2) return;
       view.setPointerCapture(e.pointerId);
       fingers.set(e.pointerId, point(e));
-      start = fingers.size === 1 ? {...point(e),time:e.timeStamp,fit:scale===1} : null;
+      start = fingers.size === 1 ? {...point(e),time:e.timeStamp,fit:scale===1,background:sheet && e.target===view} : null;
       if (!start) lastTap = null;
     });
     view.addEventListener('pointermove', e => {
@@ -559,7 +576,10 @@
       if (first.fit && scale === 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
         wechseln(dx < 0 ? 1 : -1);
       } else if (distance(first,now) < 7 && e.timeStamp - first.time < 400) {
-        if (lastTap && e.timeStamp - lastTap.time < 330 && distance(lastTap,now) < 28) {
+        if (first.background && first.fit) el.close();
+        else if (sheet && e.pointerType === 'mouse') {
+          zoom(scale > 1 ? 1 : Math.max(2, Math.min(original(), 3)), now);
+        } else if (lastTap && e.timeStamp - lastTap.time < 330 && distance(lastTap,now) < 28) {
           zoom(scale > 1 ? 1 : 2, now);
           lastTap = null;
         } else lastTap = {...now, time:e.timeStamp};
@@ -571,11 +591,58 @@
       if (e.key === '+' || e.key === '=') step(1);
       else if (e.key === '-') step(-1);
       else if (e.key === '0') clear();
+      else if (sheet && scale > 1 && /^Arrow(Left|Right|Up|Down)$/.test(e.key)) {
+        x += e.key === 'ArrowLeft' ? 60 : e.key === 'ArrowRight' ? -60 : 0;
+        y += e.key === 'ArrowUp' ? 60 : e.key === 'ArrowDown' ? -60 : 0;
+        draw();
+      }
       else return false;
       return true;
     }
     return {clear, key, active:() => scale > 1};
   }
+
+  function ergebnisAnsicht(view) {
+    const archive = view.closest('.ab-wrap');
+    const image = view.querySelector('.tv-stage img');
+    const prev = view.querySelector('.tv-prev'), next = view.querySelector('.tv-next');
+    const zoom = bildZoom(view, image, delta => show(current + delta));
+    let sheets, current;
+    function show(index) {
+      if (!sheets[index]) return;
+      current = index;
+      const link = sheets[index];
+      image.src = link.href;
+      image.alt = link.querySelector('img').alt;
+      const year = link.closest('.tv-year').querySelector('h2').textContent;
+      view.querySelector('strong').textContent = year + ' · ' + (index + 1) + '/' + sheets.length;
+      prev.disabled = index === 0;
+      next.disabled = index === sheets.length - 1;
+      zoom.clear();
+    }
+    // Die Blätter werden erst nach dem Laden der CMS-Datei eingesetzt.
+    archive.addEventListener('click', event => {
+      const link = event.target.closest('.tv-sheet');
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      sheets = Array.from(archive.querySelectorAll('.tv-sheet'));
+      view.showModal();
+      show(sheets.indexOf(link));
+    });
+    view.querySelector('.tv-close').addEventListener('click', () => view.close());
+    prev.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show(current + 1));
+    view.addEventListener('keydown', event => {
+      if (zoom.key(event)) event.preventDefault();
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(current + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+  }
+  const ergebnisse = document.querySelector('.tv-view');
+  if (ergebnisse?.showModal) ergebnisAnsicht(ergebnisse);
+
   var lb = null;
   function lightbox() {
     if (lb) return lb;
@@ -679,6 +746,7 @@
   // erst beim Öffnen lesen, damit die aktuelle Sprachfassung angezeigt wird.
   function journalBilder(root) {
     root.querySelectorAll('.j-art img').forEach(function (foto) {
+      if (foto.closest('.j-watch')) return;
       var ausloeser = foto.closest('a');
       if (!ausloeser) {
         ausloeser = document.createElement('button');
@@ -706,18 +774,35 @@
   }
 
   function journalSeite(d) {
-    var liste = document.querySelector('main.j-list'), toc = document.querySelector('.j-toc');
-    var neu = journalSortiert(d);
-    if (!liste || !neu.length) return;
-    var frag = document.createDocumentFragment();
-    neu.forEach(function (b) {
+    var toc = document.querySelector('.j-toc'), spruenge = document.querySelector('.j-jump');
+    // Archiv und Verzeichnis haben dieselbe Reihenfolge, auch bei Nachträgen aus dem CMS.
+    journalSortiert(d).forEach(function (b) {
+      var tag = String(b.datum || '').slice(0, 10);
+      var jahr = /^\d{4}/.test(tag) ? tag.slice(0, 4) : (english ? 'New' : 'Neu');
+      var abschnitt = document.getElementById('jahr-' + jahr);
+      if (!abschnitt) {
+        var vor = Array.from(journal.children).findIndex(function (el) {
+          return el.id.slice(5) < jahr;
+        });
+        abschnitt = document.createElement('section');
+        abschnitt.className = 'j-period';
+        abschnitt.id = 'jahr-' + jahr;
+        abschnitt.setAttribute('aria-labelledby', 'historie-' + jahr);
+        abschnitt.innerHTML = '<h2 class="j-stamp" id="historie-' + jahr + '">' + jahr + '</h2><div class="j-entries"></div>';
+        var gruppe = document.createElement('div');
+        gruppe.className = 'j-year';
+        gruppe.innerHTML = '<h2>' + jahr + '</h2><ul></ul>';
+        journal.insertBefore(abschnitt, journal.children[vor] || null);
+        toc.insertBefore(gruppe, toc.children[vor] || null);
+      }
       var a = document.createElement('article');
       a.className = 'j-art';
       a.id = slug(b);
+      a.dataset.datum = tag;
       var angezeigtesDatum = b.nur_monat ? monat(b.datum) : datum(b.datum, true);
-      var kicker = [b.rubrik, b.quelle, angezeigtesDatum].filter(Boolean).map(uebersetzen).join(' · ');
+      var kicker = [b.rubrik, b.quelle, angezeigtesDatum.replace(/ \d{4}$/, '')].filter(Boolean).map(uebersetzen).join(' · ');
       a.innerHTML = '<p class="j-kicker">' + esc(kicker) + '</p>' +
-        '<h2 class="j-title">' + esc(b.titel) + '</h2>' +
+        '<h3 class="j-title">' + esc(b.titel) + '</h3>' +
         (b.untertitel ? '<p class="j-dek">' + esc(b.untertitel) + '</p>' : '') +
         (b.autor ? '<p class="j-by">' + (english ? 'By ' : 'Von ') + '<strong>' + esc(b.autor) + '</strong></p>' : '') +
         (b.kurztext ? '<p class="j-lead">' + esc(b.kurztext) + '</p>' : '') +
@@ -726,27 +811,27 @@
         md(b.text) +
         (b.quelle ? '<p class="j-source">' + (english ? 'Source: ' : 'Quelle: ') + esc(b.quelle) + (angezeigtesDatum ? ', ' + angezeigtesDatum : '') + '</p>' : '') +
         '<a class="j-top" href="#uebersicht">↑ Zur Übersicht</a>';
-      frag.appendChild(a);
+      journalBilder(a);
+      var inhalt = abschnitt.querySelector('.j-entries');
+      var danach = Array.from(inhalt.children).find(function (el) { return el.dataset.datum < tag; });
+      inhalt.insertBefore(a, danach || null);
 
-      if (toc) {
-        var jahr = String(b.datum || '').slice(0, 4) || 'Neu';
-        var gruppe = [].slice.call(toc.querySelectorAll('.j-year')).filter(function (g) { return g.querySelector('h2').textContent.trim() === jahr; })[0];
-        if (!gruppe) {
-          gruppe = document.createElement('div');
-          gruppe.className = 'j-year';
-          gruppe.innerHTML = '<h2>' + esc(jahr) + '</h2><ul></ul>';
-          var vor = [].slice.call(toc.querySelectorAll('.j-year')).filter(function (g) { return g.querySelector('h2').textContent.trim() < jahr; })[0];
-          toc.insertBefore(gruppe, vor || null);
-        }
-        var li = document.createElement('li');
-        li.innerHTML = '<a href="#' + a.id + '"><span class="j-toc-t">' + esc(b.titel) + '</span><span class="j-toc-m">' + esc([b.rubrik || b.quelle, monat(b.datum)].filter(Boolean).map(uebersetzen).join(' · ')) + '</span></a>';
-        li.dataset.neu = '1';
-        var ul = gruppe.querySelector('ul'), nach = [].slice.call(ul.children).filter(function (x) { return !x.dataset.neu; })[0];
-        ul.insertBefore(li, nach || null);
-      }
+      var ul = toc.children[Array.from(journal.children).indexOf(abschnitt)].querySelector('ul');
+      var li = document.createElement('li');
+      li.innerHTML = '<a href="#' + a.id + '"><span class="j-toc-t">' + esc(b.titel) + '</span><span class="j-toc-m">' +
+        esc([b.rubrik || b.quelle, monat(b.datum)].filter(Boolean).map(uebersetzen).join(' · ')) + '</span></a>';
+      var naechster = Array.from(ul.children).find(function (eintrag) {
+        return document.getElementById(eintrag.querySelector('a').hash.slice(1)).dataset.datum < tag;
+      });
+      ul.insertBefore(li, naechster || null);
     });
-    journalBilder(frag);
-    liste.insertBefore(frag, liste.firstChild);
+    Array.from(journal.children).forEach(function (abschnitt) {
+      var link = document.createElement('a');
+      link.href = '#' + abschnitt.id;
+      link.textContent = abschnitt.querySelector('.j-stamp').textContent;
+      spruenge.appendChild(link);
+    });
+    spruenge.hidden = false;
     if (location.hash) {
       var ziel = document.getElementById(decodeURIComponent(location.hash.slice(1)));
       if (ziel) ziel.scrollIntoView();
@@ -769,7 +854,7 @@
   var journal = document.querySelector('main.j-list');
   if (journal) {
     journalBilder(journal);
-    laden('journal').then(journalSeite).catch(function () {});
+    laden('journal').catch(function () { return null; }).then(journalSeite);
   }
   if (document.querySelector('.ah-termine')) aufbau.push(laden('auktionen').then(termine).catch(function (error) {
     console.error('Die Auktionen konnten nicht angezeigt werden.', error);
