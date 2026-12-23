@@ -118,6 +118,43 @@
   }
 
   /* ---------- Startseite: Auktionsdaten und Highlights ---------- */
+  // Bei den grauen Studioaufnahmen den freien Rand ermitteln. Die kleine
+  // Messfläche wird einmal beim Laden gelesen, angezeigt wird das Original.
+  function studioMotiv(img, rahmen) {
+    rahmen.classList.remove('is-studio');
+    if (img.naturalWidth * 9 !== img.naturalHeight * 16 || !CSS.supports('height', '1cqh')) return;
+    var probe = document.createElement('canvas'), w = probe.width = 480, h = probe.height = 270;
+    var ctx = probe.getContext('2d'), pixel;
+    if (!ctx) return;
+    try {
+      ctx.drawImage(img, 0, 0, w, h);
+      pixel = ctx.getImageData(0, 0, w, h).data;
+    } catch (e) { return; } // Fremde oder geschützte Fotos vollständig einpassen.
+
+    var links = w, rechts = 0, oben = h, unten = 0;
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        var i = (y * w + x) * 4;
+        var dunkel = Math.min(pixel[i], pixel[i + 1], pixel[i + 2]);
+        var hell = Math.max(pixel[i], pixel[i + 1], pixel[i + 2]);
+        if (pixel[i + 3] !== 255) return;
+        if (dunkel >= 205 && hell <= 243 && hell - dunkel <= 12) continue;
+        // Nur bei umlaufendem, neutralem Studiorand vergrößern.
+        if (x < 8 || x >= w - 8 || y < 5 || y >= h - 5) return;
+        links = Math.min(links, x); rechts = Math.max(rechts, x + 1);
+        oben = Math.min(oben, y); unten = Math.max(unten, y + 1);
+      }
+    }
+    if (rechts - links < w / 3 || unten - oben < h / 8) return;
+    // Breite oder Höhe begrenzt das Motiv inklusive der sichtbaren Spiegelung.
+    // Die Kachel berechnet beim Drehen und Verkleinern die Maße selbst neu.
+    rahmen.style.setProperty('--nach-breite', 92 * h / (rechts - links) + 'cqw');
+    rahmen.style.setProperty('--nach-hoehe', 91 * h / (unten - oben) + 'cqh');
+    rahmen.style.setProperty('--motiv-x', -50 * (links + rechts) / w + '%');
+    rahmen.style.setProperty('--motiv-y', -50 * (oben + unten) / h + '%');
+    rahmen.classList.add('is-studio');
+  }
+
   var kopfzeile = {};
   function zeigeKopf(daten) {
     Object.assign(kopfzeile, daten);
@@ -164,6 +201,7 @@
       function hintergrund() {
         if (!img.naturalHeight) return;
         rahmen.style.setProperty('--foto', 'url(' + JSON.stringify(img.currentSrc) + ')');
+        studioMotiv(img, rahmen);
       }
       img.addEventListener('load', hintergrund);
       img.className = 'hs-hero-img' + (k === 0 ? ' is-on' : '');
@@ -378,6 +416,10 @@
     try { gespeicherte = JSON.parse(bild.englisch || '{}') || {}; } catch (_) { /* frühere CMS-Daten */ }
     ['titel', 'alt', 'details', 'preis'].forEach(function (key) {
       if (typeof bild[key] !== 'string') return;
+      // Wie beim Speichern im CMS haben redaktionell geprüfte Begriffe
+      // Vorrang vor früher automatisch erzeugten Bildübersetzungen.
+      var fachtext = window.AHHS_EN && window.AHHS_EN[bild[key].trim()];
+      if (fachtext) { bild[key] = fachtext; return; }
       var eintrag = gespeicherte[key];
       bild[key] = eintrag && eintrag.de === bild[key].trim() && typeof eintrag.en === 'string'
         ? eintrag.en : uebersetzen(bild[key]);

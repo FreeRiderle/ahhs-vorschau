@@ -10,6 +10,10 @@
     'tenderlok':'tank engine', 'schlepptenderlokomotive':'tender locomotive',
     'personenwagen':'passenger coach', 'güterwagen':'goods wagon', 'gepäckwagen':'luggage van',
     'speisewagen':'dining car', 'kesselwagen':'tank wagon', 'güterzug':'goods train',
+    'panzerzug':'armoured train', 'amerikanischer panzerzug':'American armoured train',
+    'am. panzerzug':'American armoured train', 'kaiserwagen':'“Kaiser” coach',
+    'feuerspritze':'fire pumper', 'dampf-feuerspritze':'steam fire pumper',
+    'linienschiff':'battleship', 'limousine':'limousine',
     'stellwerk':'signal box', 'bahnsteig':'platform', 'bahnhof':'station',
     'kastenbrücke':'box girder bridge', 'lokomotive':'locomotive', 'lok':'locomotive',
     'dampfmaschine':'steam engine', 'blechspielzeug':'tinplate toy', 'raddampfer':'paddle steamer'
@@ -47,7 +51,7 @@
   async function translate(text) {
     // Freie Beschreibungen im Zusammenhang übersetzen. Bei Objektnamen
     // bleiben Hersteller, Spurweiten, Modellnummern und Schiffsnamen exakt.
-    const fixed = /\b(?:Märklin|Bing|Doll|Issmayer|Hausser|Kraus-Fandor|Schoenner)\b|\bSpur (?:H?0[emfi]?|\d+[emfi]?|N|Z|G|TT)\b|\bH0[emfi]?\b|„[^“]+“|"[^"]+"|\b(?:[A-Z]{1,4} )?\d[\d./-]*[A-Za-z]?\b/gu;
+    const fixed = /\b(?:Märklin|Bing|Doll|Issmayer|Hausser|Kraus-Fandor|Schoenner)\b|\bSpur (?:H?0[emfi]?|\d+[emfi]?|N|Z|G|TT)\b|\bH0[emfi]?\b|„[^“]+“|"[^"]+"|\b(?:[A-Z]{1,4} ?)?\d[\d./-]*[A-Za-z]?\b/gu;
     const pieces = [];
     let start = 0;
     for (const match of text.matchAll(fixed)) {
