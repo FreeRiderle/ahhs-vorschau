@@ -2,7 +2,7 @@
   "hero_kopf": "",
   "objekte": [
     {
-      "bild": "/bilder/uploads/1-170-highlight-2.webp",
+      "bild": "/bilder/uploads/1-170-highlight.webp",
       "titel": "Märklin Linienschiff 5121/74",
       "details": "",
       "los": "",
@@ -10,31 +10,34 @@
       "alt": ""
     },
     {
-      "bild": "/bilder/uploads/20261222_091549128_ios-highlight.webp",
-      "titel": "Märklin Spur 1 amerikanischer Panzerzug K 1021/2",
+      "bild": "/bilder/uploads/20261222_091549128_ios-highlight-1.webp",
+      "titel": "Märklin Spur 1 amerikanischer Panzerzug K1021/2",
+      "englisch": "{\"titel\":{\"de\":\"Märklin Spur 1 amerikanischer Panzerzug K1021/2\",\"en\":\"Märklin Gauge 1 American tank campaign K1021/2\"}}",
       "details": "",
       "los": "",
       "preis": "",
       "alt": ""
     },
     {
-      "bild": "/bilder/uploads/highlights/grau-logo/1-310-highlight.webp",
-      "titel": "Märklin Spur 1 Kaiserwagen 1843",
+      "bild": "/bilder/uploads/1-310-highlight.webp",
+      "titel": "Märklin Spur 1 Kaiserwagen",
+      "englisch": "{\"titel\":{\"de\":\"Märklin Spur 1 Kaiserwagen\",\"en\":\"Märklin Gauge 1 Kaiserwagen\"}}",
       "details": "",
       "los": "",
       "preis": "",
       "alt": ""
     },
     {
-      "bild": "/bilder/uploads/highlights/grau-logo/1-323-highlight.webp",
-      "titel": "Märklin Chauffeurlimousine",
+      "bild": "/bilder/uploads/1-323-highlight.webp",
+      "titel": "Märklin Limousine",
+      "englisch": "{\"titel\":{\"de\":\"Märklin Limousine\",\"en\":\"Märklin Limousine\"}}",
       "details": "",
       "los": "",
       "preis": "",
       "alt": ""
     },
     {
-      "bild": "/bilder/uploads/highlights/grau-logo/2-1-highlight.webp",
+      "bild": "/bilder/uploads/2-1-highlight.webp",
       "titel": "Märklin Bahnhof 2017",
       "details": "",
       "los": "",
@@ -42,7 +45,7 @@
       "alt": ""
     },
     {
-      "bild": "/bilder/uploads/highlights/grau-logo/2-3-highlight.webp",
+      "bild": "/bilder/uploads/2-3-highlight.webp",
       "titel": "Märklin Raddampfer \"Rotterdam\"",
       "details": "",
       "los": "",
@@ -50,8 +53,16 @@
       "alt": ""
     },
     {
-      "bild": "/bilder/uploads/highlights/grau-logo/2-12-highlight.webp",
+      "bild": "/bilder/uploads/2-12-highlight.webp",
       "titel": "Märklin Spur 3 Dampflok 4023",
+      "details": "",
+      "los": "",
+      "preis": "",
+      "alt": ""
+    },
+    {
+      "bild": "/bilder/uploads/2-8-highlight.webp",
+      "titel": "Märklin Feuerspritze",
       "details": "",
       "los": "",
       "preis": "",
