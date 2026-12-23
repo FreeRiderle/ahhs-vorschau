@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /verwaltung/
 
-Sitemap: https://auktion-hohenstaufen.staging.ctl.de/sitemap.xml
+Sitemap: https://auktion-hohenstaufen.de/sitemap.xml

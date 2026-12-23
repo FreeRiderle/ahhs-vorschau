@@ -4,7 +4,7 @@
   const email = 'mail@' + mailDomain;
   // Nur die HTTPS-Auftritte des Auktionshauses verwenden den eigenen PHP-Endpunkt.
   const direkt = location.protocol === 'https:' &&
-    ['auktion-hohenstaufen.staging.ctl.de', mailDomain, 'www.' + mailDomain].includes(location.hostname);
+    [mailDomain, 'www.' + mailDomain].includes(location.hostname);
   if (direkt) {
     const formular = document.querySelector('#einlieferung-dialog form');
     if (formular) formular.dataset.endpoint = 'einlieferung.php';

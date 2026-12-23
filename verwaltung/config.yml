@@ -10,10 +10,10 @@ backend:
     uploadMedia: "Bild hochgeladen: {{path}}"
     deleteMedia: "Bild gelöscht: {{path}}"
 
-site_url: https://auktion-hohenstaufen.staging.ctl.de/
-display_url: https://auktion-hohenstaufen.staging.ctl.de/
+site_url: https://auktion-hohenstaufen.de/
+display_url: https://auktion-hohenstaufen.de/
 logo:
-  src: https://auktion-hohenstaufen.staging.ctl.de/icon-192.png
+  src: https://auktion-hohenstaufen.de/icon-192.png
 
 media_folder: bilder/uploads
 public_folder: /bilder/uploads
